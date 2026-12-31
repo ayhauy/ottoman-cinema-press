@@ -16,12 +16,12 @@ Coordinate-anchored text blocks for *Sinema Haberleri* No. 67 (9 Dec 1914 / 26 T
 - `translit`: Selective scholarly transliteration from Ottoman script (`/` = typographic break; `[…]` = illegible; `[?]` = tentative reading; brackets in `B09` are printed in the original).
 - `tr`: Modern Turkish rendering (interpretive; original script remains authoritative in scan).
 - `en`: English translation (interpretive).
-- `note`: Epistemic, philological, and cross-reference note (e.g., citing `OCP-001`, `OCP-009`).
+- `note`: Source-critical, philological, and cross-reference note (e.g., citing `OCP-001`, `OCP-009`).
 - `review`: Verification state (`pending` = awaiting specialist human sign-off).
 
 ### 1.2 `pages.csv` (2 rows)
 - `issue`, `year`, `number`, `date_print`, `date_iso`: Bibliographic coordinates of `SH-1-67`.
-- `source`: Provenance code (`D173`, private research copy).
+- `source`: Data provenance code (`D173`, private research copy).
 - `pdf`, `printed_page`, `file`, `sha256`, `blocks`: Scan index, unverified printed page slot, source filename, SHA-256 digest of source PDF, and block count.
 
 ### 1.3 `programme.csv` (11 rows)
@@ -47,21 +47,21 @@ Coordinate-anchored text blocks for *Sinema Haberleri* No. 67 (9 Dec 1914 / 26 T
 - `corpus_sigla`: Attested pilot sigla (`SK67`, `F57`, `SY18`, `SM1`).
 - `linked_ocp_ids`: Cross-reference to `OCP-001`–`OCP-015` where lexical reading directly affects claim validity.
 - `etymology_status_en`, `etymology_note_tr`: Lexicographic verification state.
-- `prior_homer_proposal`, `homer_defined_in_vocab`: Initial HoMER mapping proposed before audit and whether that concept existed in the HoMER Vocabulary.
-- `alignment_decision_tr` / `alignment_decision_en`: Audited alignment decision:
+- `prior_homer_proposal`, `homer_defined_in_vocab`: Initial HoMER mapping proposed before review and whether that concept existed in the HoMER Vocabulary.
+- `alignment_decision_tr` / `alignment_decision_en`: Reviewed alignment decision:
   - `Broader` (`Üst kavram`): Map to a higher-level HoMER concept to avoid false specificity (e.g., `temâşâhâne → venues:Venue`).
   - `Contextual` (`Bağlama bağlı`): Conditional mapping depending on sense in context (`sinema → venues:Venue` only when designating a physical hall).
   - `Withdraw` (`Geri çek`): Reject mismatched HoMER concept (`operatör ↛ roles:Projectionist`; `halk ↛ audiences:Audience`; `müessis ↛ roles:Owner`).
   - `Local record` (`Yerel kayıt`) / `Local role` (`Yerel rol`): Retain in local Ottoman vocabulary without forcing an external HoMER match.
   - `Proper name` (`Özel ad`): Route to authority files rather than concept vocabulary.
-- `audited_homer_concept`, `homer_uri`, `rationale_tr`, `page_links`, `review_status`.
+- `reviewed_homer_concept`, `homer_uri`, `rationale_tr`, `page_links`, `review_status`.
 
-### 1.7 `ocp_epistemic_audit_en.csv` (15 rows; companion to verbatim `prior_review.csv`)
-- `ocp_id`: Audit record ID (`OCP-001`–`OCP-015`).
+### 1.7 `ocp_extraction_review_en.csv` (15 rows; companion to verbatim `prior_review.csv`)
+- `ocp_id`: Verification record ID (`OCP-001`–`OCP-015`).
 - `model_subject`, `model_predicate`, `model_object`, `model_confidence`, `model_proposed_type`: Original LLM-extracted claim from `Sinema_Haberleri_67_V1-A_Output_v1.0_04052026.json`.
-- `audit_decision_tr` / `audit_decision_en`: One of `Keep` (`Koru`), `Correct` (`Düzelt`), `Scope` (`Sınırla`), or `Withdraw` (`Geri çek`).
-- `audited_category_en`: Epistemically bounded claim category (e.g., `Reported screening`, `Promised screening`, `Editorial appraisal`, `Competition rhetoric`, `Laboratory dispatch`, `Business partnership`).
-- `audit_rationale_en`, `audit_rationale_tr`, `ai_visual_audit_batch`, `human_review` (`pending`).
+- `review_decision_tr` / `review_decision_en`: One of `Keep` (`Koru`), `Correct` (`Düzelt`), `Scope` (`Sınırla`), or `Withdraw` (`Geri çek`).
+- `reviewed_category_en`: Source-critically bounded claim category (e.g., `Reported screening`, `Promised screening`, `Editorial appraisal`, `Competition rhetoric`, `Laboratory dispatch`, `Business partnership`).
+- `review_rationale_en`, `review_rationale_tr`, `visual_verification_batch`, `human_review` (`pending`).
 
 ---
 
@@ -74,7 +74,7 @@ Coordinate-anchored text blocks for *Sinema Haberleri* No. 67 (9 Dec 1914 / 26 T
 - `languages`, `scripts`, `place_of_publication`, `associated_venue_or_org`, `editor_or_proprietor`.
 - `holding_institutions`, `call_numbers`, `known_surviving_issues_lit`.
 - `local_availability_status`: `present_in_local_collection` (13) or `missing_in_local_collection` (3).
-- `local_file_count`, `local_unique_issue_count`, `pilot_critical_edition`, `secondary_refs`, `epistemic_notes`, `review_status`.
+- `local_file_count`, `local_unique_issue_count`, `pilot_critical_edition`, `secondary_refs`, `source_notes`, `review_status`.
 
 ### 2.2 `issues.csv` (216 rows)
 - `inventory_id` (`OCP-FILE-001`–`OCP-FILE-216`), `record_type` (`periodical_issue_pdf`, `periodical_page_scan`, `periodical_photo_scan`, `archival_photo_misc`, `reference_literature`).
@@ -82,14 +82,14 @@ Coordinate-anchored text blocks for *Sinema Haberleri* No. 67 (9 Dec 1914 / 26 T
 - `holding_institution`, `call_number`, `local_relative_path`, `file_ext`, `file_bytes`, `sha256`.
 - `exact_duplicate_of`: Relative path of first occurrence when SHA-256 matches identically (4 duplicates flagged).
 - `public_pdf_redistributed`: Always `false` in public release.
-- `audit_note`, `review_status`.
+- `verification_note`, `review_status`.
 
 ### 2.3 `istanbul_venues_master.csv` & `istanbul_venues.geojson` (45 rows / features)
 - `venue_id` (`IST-VEN-01`–`IST-VEN-45`), `venue_name_canonical`, `multilingual_variants`.
 - `district`, `neighborhood_or_street`, `venue_category` (`dedicated_cinema`, `mixed_venue_or_theater`, `palace_or_institutional`, `open_air_or_garden`).
 - `first_attested_year`, `last_attested_year`, `source_layers`.
 - `lat`, `lon`, `coord_precision` (`street_approx` or `district_centroid`).
-- `epistemic_note`, `review_status`.
+- `source_note`, `review_status`.
 
 ### 2.4 `OCP_Holdings.csv` (67 rows; companion `OCP_Holdings_README.md`)
 Standardized issue-level holdings registry spanning 12 periodical series (65 reference issues + 2 additional visual witnesses `SP-1-01` and `OS-2-02`), cross-checked against Çimen, Alanka & Değirmenci (2022, DOI `10.29228/kesit.57266`) and Yılmaz (2021).
@@ -111,7 +111,7 @@ Provisional cross-issue source-line crosswalk linking 4 core pilot issues (`SH-1
 - `cover_section` (`Sinemalar` vs. `Tiyatrolar (Cinema Night)`).
 - `venue_id` (foreign key to `istanbul_venues_master.csv`), `venue_name_printed`, `district_approx`.
 - `programme_text_tr`, `stated_parts_or_format`.
-- `claim_type` (always `reported_programme`), `actual_screening_verified` (always `false`), `uncertain_reading` (`true`/`false`), `epistemic_note`.
+- `claim_type` (always `reported_programme`), `actual_screening_verified` (always `false`), `uncertain_reading` (`true`/`false`), `source_note`.
 - `source_institution` (`Millî Kütüphane`), `source_call_number` (`1974 SB 284`), `source_scan_file`, `review_status` (`pending`).
 
 ---

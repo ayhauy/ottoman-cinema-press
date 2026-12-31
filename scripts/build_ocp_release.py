@@ -40,7 +40,7 @@ def sha256_file(path: Path) -> str:
 
 
 # ============================================================================
-# 1. PILOT CRITICAL EDITION SH-1-67 (VERBATIM COPY + EN-GLOSSED AUDIT SUMMARIES)
+# 1. PILOT CRITICAL EDITION SH-1-67 (VERBATIM COPY + EN-GLOSSED REVIEW SUMMARIES)
 # ============================================================================
 PILOT_FILES = [
     "edition.json",
@@ -99,7 +99,7 @@ with open(pilot_out / "prior_candidates.csv", encoding="utf-8-sig") as f:
             "homer_defined_in_vocab": "yes" if row["tanimli"] == "evet" else ("no" if row["tanimli"] == "hayır" else ""),
             "alignment_decision_tr": row["karar"],
             "alignment_decision_en": DECISION_EN.get(row["karar"], row["karar"]),
-            "audited_homer_concept": row["incelenen"],
+            "reviewed_homer_concept": row["incelenen"],
             "homer_uri": row["uri"],
             "rationale_tr": row["gerekce"],
             "page_links": row["page_links"],
@@ -111,7 +111,7 @@ with open(pilot_out / "ocv_homer_alignment.csv", "w", encoding="utf-8", newline=
     w.writeheader()
     w.writerows(ocv_rows)
 
-# Build English-glossed OCP Epistemic AI-Audit table (derived from prior_review.csv)
+# Build English-glossed OCP Extraction Review table (derived from prior_review.csv)
 OCP_DECISION_EN = {
     "Koru": "Keep",
     "Düzelt": "Correct",
@@ -169,16 +169,16 @@ with open(pilot_out / "prior_review.csv", encoding="utf-8-sig") as f:
             "model_object": row["object"],
             "model_confidence": row["model_confidence"],
             "model_proposed_type": row["proposed_type"],
-            "audit_decision_tr": row["decision"],
-            "audit_decision_en": OCP_DECISION_EN.get(row["decision"], row["decision"]),
-            "audited_category_en": OCP_CAT_EN.get(row["proposed_category_tr"], row["proposed_category_tr"]),
-            "audit_rationale_en": OCP_NOTES_EN.get(oid, ""),
-            "audit_rationale_tr": row["review_note_tr"],
-            "ai_visual_audit_batch": row["review"],
+            "review_decision_tr": row["decision"],
+            "review_decision_en": OCP_DECISION_EN.get(row["decision"], row["decision"]),
+            "reviewed_category_en": OCP_CAT_EN.get(row["proposed_category_tr"], row["proposed_category_tr"]),
+            "review_rationale_en": OCP_NOTES_EN.get(oid, ""),
+            "review_rationale_tr": row["review_note_tr"],
+            "visual_verification_batch": row["review"],
             "human_review": row["human_review"],
         })
 
-with open(pilot_out / "ocp_epistemic_audit_en.csv", "w", encoding="utf-8", newline="") as f:
+with open(pilot_out / "ocp_extraction_review_en.csv", "w", encoding="utf-8", newline="") as f:
     w = csv.DictWriter(f, fieldnames=list(ocp_en_rows[0].keys()))
     w.writeheader()
     w.writerows(ocp_en_rows)
@@ -211,7 +211,7 @@ PERIODICALS = [
         "local_unique_issue_count": 0,
         "pilot_critical_edition": "no",
         "secondary_refs": "Odabaşı (2019) Juhis 2(2):317-350; Yılmaz (2021) TALİD 19(37):314,316",
-        "epistemic_notes": "Earliest surviving Turkish cinema periodical in the Ottoman Empire (concession 3 May 1914, No. 1 dated 24 Nisan 1330 / 7 May 1914). Distinct from 1927 Musavver Türk Sineması / Le Ciné-Turc.",
+        "source_notes": "Earliest surviving Turkish cinema periodical in the Ottoman Empire (concession 3 May 1914, No. 1 dated 24 Nisan 1330 / 7 May 1914). Distinct from 1927 Musavver Türk Sineması / Le Ciné-Turc.",
         "review_status": "verified_via_literature",
     },
     {
@@ -235,7 +235,7 @@ PERIODICALS = [
         "local_unique_issue_count": 0,
         "pilot_critical_edition": "no",
         "secondary_refs": "Odabaşı (2019) Juhis 2(2):317; Yılmaz (2021) TALİD 19(37):308,316",
-        "epistemic_notes": "Concession granted 7 May 1914, but actual publication and survival remain unverified.",
+        "source_notes": "Concession granted 7 May 1914, but actual publication and survival remain unverified.",
         "review_status": "verified_via_literature",
     },
     {
@@ -259,7 +259,7 @@ PERIODICALS = [
         "local_unique_issue_count": 1,
         "pilot_critical_edition": "yes (SH-1-67)",
         "secondary_refs": "Odabaşı (2018) Müteferrika 53:99-104; Yılmaz (2021) TALİD 19(37):317",
-        "epistemic_notes": "Anchor issue for OCP v1.0 pilot critical edition (SH-1-67). Contains primary testimony on Ayastefanos Russian monument demolition filming and Budapest lab dispatch.",
+        "source_notes": "Anchor issue for OCP v1.0 pilot critical edition (SH-1-67). Contains primary testimony on Ayastefanos Russian monument demolition filming and Budapest lab dispatch.",
         "review_status": "pending",
     },
     {
@@ -283,7 +283,7 @@ PERIODICALS = [
         "local_unique_issue_count": 1,
         "pilot_critical_edition": "no",
         "secondary_refs": "Özuyar (2008); Odabaşı (2018); Yılmaz (2021) TALİD 19(37):314,317",
-        "epistemic_notes": "Local scan folder 1974 SA 189 holds 4 single-page PDFs of Year 1 No. 62 (5 Feb 1915).",
+        "source_notes": "Local scan folder 1974 SA 189 holds 4 single-page PDFs of Year 1 No. 62 (5 Feb 1915).",
         "review_status": "pending",
     },
     {
@@ -307,7 +307,7 @@ PERIODICALS = [
         "local_unique_issue_count": 1,
         "pilot_critical_edition": "planned (F57 partial OCV)",
         "secondary_refs": "Özuyar (2008); Yılmaz (2021) TALİD 19(37):314,317",
-        "epistemic_notes": "Long believed to be the earliest Ottoman cinema periodical prior to discovery of Sinema and Türk Sineması (1914). Cross-referenced in OCV candidates under siglum F57.",
+        "source_notes": "Long believed to be the earliest Ottoman cinema periodical prior to discovery of Sinema and Türk Sineması (1914). Cross-referenced in OCV candidates under siglum F57.",
         "review_status": "pending",
     },
     {
@@ -331,7 +331,7 @@ PERIODICALS = [
         "local_unique_issue_count": 3,
         "pilot_critical_edition": "no",
         "secondary_refs": "Özuyar (2008); Yılmaz (2021) TALİD 19(37):314,317-318",
-        "epistemic_notes": "Local collection resolves previously untitled files: Untitled-2.pdf (== Untitled-3.pdf duplicate) = No. 2 (19 Dec 1923); 6. sayı.pdf & 1974 SB 249 = No. 6 (17 Jan 1924); 01920/1920A = bilingual No. 8.",
+        "source_notes": "Local collection resolves previously untitled files: Untitled-2.pdf (== Untitled-3.pdf duplicate) = No. 2 (19 Dec 1923); 6. sayı.pdf & 1974 SB 249 = No. 6 (17 Jan 1924); 01920/1920A = bilingual No. 8.",
         "review_status": "pending",
     },
     {
@@ -355,7 +355,7 @@ PERIODICALS = [
         "local_unique_issue_count": 0,
         "pilot_critical_edition": "no",
         "secondary_refs": "Evren (1993); Özuyar (2008):21; Yılmaz (2021) TALİD 19(37):314,318",
-        "epistemic_notes": "Note archival discrepancy: a typewriter title card photographed in local WhatsApp images labels a 1915 periodical 'Sinema Mecmuası 1915' (likely referring to 1914-1915 Sinema), whereas Evren/Yılmaz date Sinema Mecmuası to 1924. Kept distinct pending primary inspection.",
+        "source_notes": "Note archival discrepancy: a typewriter title card photographed in local WhatsApp images labels a 1915 periodical 'Sinema Mecmuası 1915' (likely referring to 1914-1915 Sinema), whereas Evren/Yılmaz date Sinema Mecmuası to 1924. Kept distinct pending primary inspection.",
         "review_status": "pending",
     },
     {
@@ -379,7 +379,7 @@ PERIODICALS = [
         "local_unique_issue_count": 6,
         "pilot_critical_edition": "sample_programmes (data/samples/sinema_rehberi_1924_programmes.csv)",
         "secondary_refs": "Özuyar (2013); Yılmaz (2021) TALİD 19(37):314,318",
-        "epistemic_notes": "Front covers of all 6 surviving issues systematically list daily programmes for 22 dedicated cinemas plus Kadıköy Mısırlıoğlu Halk Tiyatrosu (screening films) and 5-7 theaters. Transcribed into OCP v1.0 sample dataset.",
+        "source_notes": "Front covers of all 6 surviving issues systematically list daily programmes for 22 dedicated cinemas plus Kadıköy Mısırlıoğlu Halk Tiyatrosu (screening films) and 5-7 theaters. Transcribed into OCP v1.0 sample dataset.",
         "review_status": "pending",
     },
     {
@@ -403,7 +403,7 @@ PERIODICALS = [
         "local_unique_issue_count": 3,
         "pilot_critical_edition": "planned (SY18 partial OCV)",
         "secondary_refs": "Özuyar (2008); Yılmaz (2021) TALİD 19(37):314,318-319",
-        "epistemic_notes": "Cover of Untitled.pdf (identified as Year 1 No. 1) prints 20 Haziran 1340 (20 June 1924) and 10 kuruş, diverging from Yılmaz 2021 (12 June 1924, 5 kuruş) — preserved as open bibliographic check. Also referenced in OCV under siglum SY18.",
+        "source_notes": "Cover of Untitled.pdf (identified as Year 1 No. 1) prints 20 Haziran 1340 (20 June 1924) and 10 kuruş, diverging from Yılmaz 2021 (12 June 1924, 5 kuruş) — preserved as open bibliographic check. Also referenced in OCV under siglum SY18.",
         "review_status": "pending",
     },
     {
@@ -427,7 +427,7 @@ PERIODICALS = [
         "local_unique_issue_count": 3,
         "pilot_critical_edition": "no",
         "secondary_refs": "Özuyar (2008); Yılmaz (2021) TALİD 19(37):314,319",
-        "epistemic_notes": "Local folder 1962 SB 246 contains 25 single-page PDFs covering Year 1 Nos. 3 & 6 and Year 2 No. 1.",
+        "source_notes": "Local folder 1962 SB 246 contains 25 single-page PDFs covering Year 1 Nos. 3 & 6 and Year 2 No. 1.",
         "review_status": "pending",
     },
     {
@@ -451,7 +451,7 @@ PERIODICALS = [
         "local_unique_issue_count": 2,
         "pilot_critical_edition": "no",
         "secondary_refs": "Yılmaz (2021) TALİD 19(37):314,319",
-        "epistemic_notes": "Resolved Untitled-4.pdf as Year 1 No. 1 (17 Dec 1924, featuring Bağdad Hırsızı cinema story) and WhatsApp folder 15.40.34 as Year 1 No. 2 (24 Dec 1924; contains 3 exact duplicate JPEGs).",
+        "source_notes": "Resolved Untitled-4.pdf as Year 1 No. 1 (17 Dec 1924, featuring Bağdad Hırsızı cinema story) and WhatsApp folder 15.40.34 as Year 1 No. 2 (24 Dec 1924; contains 3 exact duplicate JPEGs).",
         "review_status": "pending",
     },
     {
@@ -475,7 +475,7 @@ PERIODICALS = [
         "local_unique_issue_count": 3,
         "pilot_critical_edition": "no",
         "secondary_refs": "Millî Kütüphane catalogue 1962 SA 117",
-        "epistemic_notes": "Exact publication year unverified on inspected cover pages; dated provisionally to mid-1920s pending full colophon review.",
+        "source_notes": "Exact publication year unverified on inspected cover pages; dated provisionally to mid-1920s pending full colophon review.",
         "review_status": "pending",
     },
     {
@@ -499,7 +499,7 @@ PERIODICALS = [
         "local_unique_issue_count": 6,
         "pilot_critical_edition": "no",
         "secondary_refs": "Özuyar (2008); Yılmaz (2021) TALİD 19(37):315,319-320",
-        "epistemic_notes": "Bilingual paired PDFs in İBB Atatürk Kitaplığı digital archive: 00590_* (Ottoman Turkish half) + 0590A_* (French Le Film half).",
+        "source_notes": "Bilingual paired PDFs in İBB Atatürk Kitaplığı digital archive: 00590_* (Ottoman Turkish half) + 0590A_* (French Le Film half).",
         "review_status": "pending",
     },
     {
@@ -523,7 +523,7 @@ PERIODICALS = [
         "local_unique_issue_count": 1,
         "pilot_critical_edition": "planned (SM1 partial OCV)",
         "secondary_refs": "Yılmaz (2021) TALİD 19(37):315,320",
-        "epistemic_notes": "Identified from WhatsApp folder 15.34.10 16 (cover: Mme Sandra Milovanoff, 11 Mart 1926, 10 kuruş). Cross-referenced in OCV under siglum SM1.",
+        "source_notes": "Identified from WhatsApp folder 15.34.10 16 (cover: Mme Sandra Milovanoff, 11 Mart 1926, 10 kuruş). Cross-referenced in OCV under siglum SM1.",
         "review_status": "pending",
     },
     {
@@ -547,7 +547,7 @@ PERIODICALS = [
         "local_unique_issue_count": 18,
         "pilot_critical_edition": "no",
         "secondary_refs": "Özuyar (2008); Yılmaz (2021) TALİD 19(37):315,320-321",
-        "epistemic_notes": "Includes bilingual paired İBB scans 01530_00026_1928M0321 & 1530A_00026_1928M0321 (Year 2 No. 26, 21 March 1928) plus 17 issue PDFs and 1 WhatsApp cover photo of No. 8.",
+        "source_notes": "Includes bilingual paired İBB scans 01530_00026_1928M0321 & 1530A_00026_1928M0321 (Year 2 No. 26, 21 March 1928) plus 17 issue PDFs and 1 WhatsApp cover photo of No. 8.",
         "review_status": "pending",
     },
     {
@@ -571,7 +571,7 @@ PERIODICALS = [
         "local_unique_issue_count": 3,
         "pilot_critical_edition": "no",
         "secondary_refs": "Özuyar (2008); Yılmaz (2021) TALİD 19(37):308,315",
-        "epistemic_notes": "Distinct from the 1914 Türk Sineması / Cinéma-Turc newspaper.",
+        "source_notes": "Distinct from the 1914 Türk Sineması / Cinéma-Turc newspaper.",
         "review_status": "pending",
     },
 ]
@@ -716,7 +716,7 @@ for root, dirs, files in os.walk(SRC_PERIODICALS):
             "sha256": digest,
             "exact_duplicate_of": dup_of,
             "public_pdf_redistributed": "false",
-            "audit_note": note,
+            "verification_note": note,
             "review_status": "pending",
         })
 
@@ -964,7 +964,7 @@ for issue_id, iss_num, iso_dt, print_dt, scan_fn in SR_ISSUES:
             "claim_type": "reported_programme",
             "actual_screening_verified": "false",
             "uncertain_reading": "true" if unc else "false",
-            "epistemic_note": note,
+            "source_note": note,
             "source_institution": "Millî Kütüphane",
             "source_call_number": "1974 SB 284",
             "source_scan_file": scan_fn,
@@ -994,7 +994,7 @@ VENUES = [
     ("IST-VEN-07", "Lüksemburg (Luxembourg) Sineması", "Lüksemburg; Cinéma Luxembourg", "Beyoğlu", "Grand-Rue de Péra", "dedicated_cinema", 1914, 1926, "SR-1924; BOA/BCA; Gallica", 41.0348, 28.9800, "street_approx", "Major Pera cinema attested in Sinema Rehberi 1924 and BOA/BCA."),
     ("IST-VEN-08", "Ekler (Éclair) Sineması", "Ekler; Ciné Éclair; Éclair", "Beyoğlu", "Grand-Rue de Péra", "dedicated_cinema", 1911, 1926, "SR-1924; Gallica; BOA/BCA", 41.0335, 28.9780, "street_approx", "Attested in Francophone press, BOA/BCA, and Sinema Rehberi 1924."),
     ("IST-VEN-09", "Şark Sineması", "Şark; Şark Sineması", "Fatih", "Şehzadebaşı / Direklerarası", "dedicated_cinema", 1914, 1928, "SR-1924; BOA/BCA", 41.0138, 28.9585, "street_approx", "Historic peninsula cinema attested in Sinema Rehberi 1924 and BOA/BCA."),
-    ("IST-VEN-10", "Palas (Palace) Sineması", "Palas; Sinema Palas; Ciné-Palace", "Beyoğlu", "Pera / Beyoğlu", "dedicated_cinema", 1914, 1928, "SR-1924; BOA/BCA; Gallica", 41.0352, 28.9805, "street_approx", "Note: multiple Istanbul venues bore 'Palas/Palace' (incl. Divanyolu Sinema Palas 1914); keep Pera and Divanyolu records distinct pending deed audit."),
+    ("IST-VEN-10", "Palas (Palace) Sineması", "Palas; Sinema Palas; Ciné-Palace", "Beyoğlu", "Pera / Beyoğlu", "dedicated_cinema", 1914, 1928, "SR-1924; BOA/BCA; Gallica", 41.0352, 28.9805, "street_approx", "Note: multiple Istanbul venues bore 'Palas/Palace' (incl. Divanyolu Sinema Palas 1914); keep Pera and Divanyolu records distinct pending archival deed verification."),
     ("IST-VEN-11", "Anfi (Amphithéâtre / Pathé) Sineması", "Anfi; Pathé-Théâtre; Cinéma Pathé; Amphithéâtre de Péra; Cinémathéâtre de Péra (context)", "Beyoğlu", "Tepebaşı (Petits-Champs)", "dedicated_cinema", 1908, 1928, "La Turquie; Gallica; SR-1924; BOA/BCA", 41.0312, 28.9742, "street_approx", "Direct continuity with the landmark 1908 Tepebaşı Pathé / Amphithéâtre permanent cinema hall; verified in La Turquie 1908-1911 and Sinema Rehberi 1924."),
     ("IST-VEN-12", "Majestik (Majestic) Sineması", "Majestik; Ciné Majestic; Majestic", "Beyoğlu", "Grand-Rue de Péra", "dedicated_cinema", 1914, 1928, "SR-1924; Gallica; BOA/BCA", 41.0345, 28.9795, "street_approx", "Prominent Beyoğlu cinema attested across Sinema Rehberi 1924, Gallica, and BOA/BCA."),
     ("IST-VEN-13", "Elhamra (Alhambra) Sineması", "Elhamra; Ciné Alhambra; Alhambra", "Beyoğlu", "Grand-Rue de Péra (İstiklal Cad.)", "dedicated_cinema", 1922, 1928, "SR-1924; Gallica; BOA/BCA", 41.0332, 28.9772, "street_approx", "Flagship Beyoğlu cinema (İpekçi context) attested across Sinema Rehberi 1924, Gallica, and BCA."),
@@ -1010,7 +1010,7 @@ VENUES = [
     ("IST-VEN-23", "Mısırlıoğlu Halk Tiyatrosu / Sineması", "Mısırlıoğlu Halk Tiyatrosu; Mısırlıoğlu Halk Sineması", "Kadıköy", "Kadıköy (Mısırlıoğlu)", "mixed_venue_or_theater", 1924, 1924, "SR-1924", 40.9905, 29.0265, "district_centroid", "Hybrid Kadıköy theater listed under Tiyatrolar in Sinema Rehberi 1924 with explicit note 'Bu gece sinemadır'."),
     # Landmark Early Venues from Gallica, La Turquie, Periodicals, and BOA/BCA
     ("IST-VEN-24", "Salle Sponeck (Brasserie Sponeck)", "Salle Sponeck; İsponek Salonu; Brasserie Sponeck", "Beyoğlu", "Grand-Rue de Péra (Galatasaray)", "mixed_venue_or_theater", 1896, 1897, "Gallica (Le Stamboul 12 Dec 1896)", 41.0328, 28.9778, "street_approx", "Site of the earliest verified public cinematograph screenings in Istanbul (Le Stamboul, 12 Dec 1896: 'Photographie vivante. Projections animées de grandeur naturelle')."),
-    ("IST-VEN-25", "Cinémathéâtre de Péra (Weinberg & Pappadopoulos)", "Cinémathéâtre de Péra; Pathé Péra (1908)", "Beyoğlu", "Pera / Tepebaşı", "dedicated_cinema", 1908, 1908, "La Turquie (22 Sep 1908)", 41.0315, 28.9748, "street_approx", "Front-page La Turquie (22 Sep 1908) documents audience protest & ticket refund dispute involving Sigmund Weinberg & Stavro Pappadopoulos. Kept distinct from later Anfi until property continuity is fully audited."),
+    ("IST-VEN-25", "Cinémathéâtre de Péra (Weinberg & Pappadopoulos)", "Cinémathéâtre de Péra; Pathé Péra (1908)", "Beyoğlu", "Pera / Tepebaşı", "dedicated_cinema", 1908, 1908, "La Turquie (22 Sep 1908)", 41.0315, 28.9748, "street_approx", "Front-page La Turquie (22 Sep 1908) documents audience protest & ticket refund dispute involving Sigmund Weinberg & Stavro Pappadopoulos. Kept distinct from later Anfi until property continuity is verified."),
     ("IST-VEN-26", "Cinéma de Rome (Kadıköy)", "Cinéma de Rome; Roma Sineması (Kadıköy)", "Kadıköy", "Kadıköy", "dedicated_cinema", 1908, 1911, "La Turquie (1908-1911)", 40.9895, 29.0270, "district_centroid", "Early Anatolian-side cinema visually verified in La Turquie (1908-1911)."),
     ("IST-VEN-27", "Théâtre Odéon (Pera)", "Odéon; Odeon; Théâtre Odéon", "Beyoğlu", "Grand-Rue de Péra", "mixed_venue_or_theater", 1897, 1914, "La Turquie; Gallica; BOA/BCA", 41.0340, 28.9788, "street_approx", "Major Pera theater hosting early cinematograph/projected entertainments; attested in La Turquie, Gallica, and BOA."),
     ("IST-VEN-28", "Théâtre des Variétés (Pera)", "Variétés; Théâtre des Variétés", "Beyoğlu", "Grand-Rue de Péra", "mixed_venue_or_theater", 1897, 1914, "La Turquie; Gallica; BOA/BCA", 41.0320, 28.9760, "street_approx", "Pera variety theater hosting cinematograph programmes and charity galas."),
@@ -1036,7 +1036,7 @@ VENUES = [
 venue_fieldnames = [
     "venue_id", "venue_name_canonical", "multilingual_variants", "district", "neighborhood_or_street",
     "venue_category", "first_attested_year", "last_attested_year", "source_layers",
-    "lat", "lon", "coord_precision", "epistemic_note", "review_status"
+    "lat", "lon", "coord_precision", "source_note", "review_status"
 ]
 venue_rows = []
 geojson_features = []
@@ -1056,7 +1056,7 @@ for v in VENUES:
         "lat": lat,
         "lon": lon,
         "coord_precision": prec,
-        "epistemic_note": note,
+        "source_note": note,
         "review_status": "pending",
     }
     venue_rows.append(row)
@@ -1075,7 +1075,7 @@ geojson_obj = {
     "type": "FeatureCollection",
     "name": "ottoman_cinema_press_istanbul_venues_1896_1928",
     "metadata": {
-        "epistemic_warning": "All coordinates are street_approx or district_centroid approximations. Exact cadastral parcel mapping is pending archival blueprint verification.",
+        "precision_note": "All coordinates are street_approx or district_centroid approximations. Exact cadastral parcel mapping is pending archival blueprint verification.",
         "source": "Ottoman Cinema Press (OCP) v1.0",
         "repository": "https://github.com/ayhauy/ottoman-cinema-press",
     },
@@ -1200,11 +1200,11 @@ summary = {
         "pilot_blocks": 20,
         "pilot_programme_items": 11,
         "pilot_ocv_homer_candidates": len(ocv_rows),
-        "pilot_ocp_audit_decisions": len(ocp_en_rows),
+        "pilot_ocp_review_decisions": len(ocp_en_rows),
         "periodicals_catalogued": len(PERIODICALS),
         "periodicals_present_locally": sum(1 for p in PERIODICALS if p["local_availability_status"] == "present_in_local_collection"),
         "periodicals_missing_locally": sum(1 for p in PERIODICALS if p["local_availability_status"] == "missing_in_local_collection"),
-        "local_files_audited": len(issue_rows),
+        "local_files_verified": len(issue_rows),
         "exact_sha256_duplicates_flagged": dup_count,
         "sinema_rehberi_1924_programme_rows": len(sr_rows),
         "istanbul_venues_master": len(venue_rows),

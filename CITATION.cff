@@ -1,17 +1,18 @@
 cff-version: 1.2.0
-message: "If you use the Ottoman Cinema Press (OCP) dataset, vocabulary alignment, or open agent protocols, please cite this release."
+message: "If you use the Ottoman Cinema Press (OCP) dataset, vocabulary alignment, or open research protocols, please cite this release."
 type: dataset
-title: "Ottoman Cinema Press (OCP): A Multi-Scale, Epistemically Audited Resource Dataset and Open Agentic Workflow (1896–1928)"
+title: "Ottoman Cinema Press (OCP): A Source-Critical, Multi-Scale Dataset for Early Cinema History in Istanbul (1896–1928)"
 version: "1.0.0"
 doi: "10.5281/zenodo.25715652"
 date-released: "2026-12-29"
 abstract: >-
-  Ottoman Cinema Press (OCP) v1.0 is an open, multi-scale Digital Humanities dataset,
-  epistemic auditing benchmark, and reusable agentic workflow for early cinema history
-  in Istanbul and the late Ottoman Empire / early Republic of Turkey (1896–1928). It
+  Ottoman Cinema Press (OCP) v1.0 is an open, source-critical, multi-scale Digital
+  Humanities dataset and reusable research workflow for early cinema history in Istanbul
+  and the late Ottoman Empire / early Republic of Turkey (1896–1928). Grounded in digital
+  source criticism, tool criticism, corpus criticism, and data provenance principles, it
   integrates (1) a block-coordinate pilot critical edition of Sinema Haberleri No. 67
   (9 December 1914) with 58 OCV-to-HoMER Network Vocabulary alignment candidates and 15
-  documented LLM/OCR epistemic audit decisions; (2) a bibliographic corpus inventory of
+  documented LLM/OCR extraction review decisions; (2) a bibliographic corpus inventory of
   16 Ottoman-script and bilingual cinema periodicals (1914–1928), a 6-day multi-venue
   programme sample from Sinema Rehberi (April 1924), and a cross-linked 45-venue
   Istanbul GeoJSON gazetteer; (3) three macro archival catalogs uniting BnF Gallica
@@ -40,10 +41,11 @@ keywords:
   - new-cinema-history
   - ottoman-cinema
   - istanbul
-  - epistemic-auditing
+  - digital-source-criticism
+  - tool-criticism
+  - data-provenance
+  - corpus-criticism
   - homer-network
   - historical-periodicals
   - multilingual-archives
   - frictionless-data
-  - open-protocols
-  - llm-hallucination-audit

@@ -9,7 +9,7 @@ This release uses a dual licensing scheme to separate open scholarly data and do
 All structured datasets (`data/**/*.csv`, `data/**/*.json`, `data/**/*.geojson`, `datapackage.json`) and scholarly documentation (`README.md`, `CONTRIBUTING.md`, `docs/*.md`, `errata/*.md`, `ZENODO_RELEASE_GUIDE.md`) created by Aynülhayat Uybadın / the Ottoman Cinema Press project are licensed under the **Creative Commons Attribution 4.0 International License (CC BY 4.0)**.
 
 - Full license text: https://creativecommons.org/licenses/by/4.0/legalcode
-- You are free to **Share** (copy and redistribute) and **Adapt** (remix, transform, and build upon) the data for any purpose, provided you give appropriate attribution, link to the license, and indicate if changes were made — including preserving provenance and epistemic review flags (`review: pending`, `claim_type`).
+- You are free to **Share** (copy and redistribute) and **Adapt** (remix, transform, and build upon) the data for any purpose, provided you give appropriate attribution, link to the license, and indicate if changes were made — including preserving data provenance and review flags (`review: pending`, `claim_type`).
 
 ---
 

@@ -1,7 +1,7 @@
-# Open Errata & Epistemic Correction Log (`errata/ERRATA_LOG.md`)
+# Open Errata & Verification Log (`errata/ERRATA_LOG.md`)
 
-**Principle:** *Uncertainty is data, not failure — and documented error is scholarship.*  
-In low-resource Perso-Arabic / Ottoman Turkish Digital Humanities, silently overwriting OCR or LLM hallucinations destroys critical methodological evidence. Every major misreading discovered during visual and philological auditing of the Ottoman Cinema Press (OCP) pipeline is logged permanently here, preserving what went wrong, how it was caught, and how the schema evolved in response.
+**Principle:** *Uncertainty is data, not failure — and documented error is digital tool criticism.*  
+In low-resource Perso-Arabic / Ottoman Turkish Digital Humanities, silently overwriting OCR or LLM misreadings destroys critical methodological evidence. Following the principles of **digital source criticism** (Fickers & Tatarinov, 2022) and **digital tool criticism** (Koolen, van Gorp, & van Ossenbruggen, 2019), every major misreading discovered during visual and philological review of the Ottoman Cinema Press (OCP) workflow is logged permanently here, preserving what went wrong, how it was caught, and how the schema evolved in response.
 
 ---
 
@@ -18,8 +18,8 @@ In low-resource Perso-Arabic / Ottoman Turkish Digital Humanities, silently over
 
 ---
 
-## ERR-002 — Hallucinated Venue District: "Bahçekapı" (`OCP-001`, *Sinema Haberleri* No. 67)
-- **Date Logged:** 24 December 2026 (`data/pilot_edition_sh67/prior_review.csv` & `ocp_epistemic_audit_en.csv`)
+## ERR-002 — Fabricated Venue District: "Bahçekapı" (`OCP-001`, *Sinema Haberleri* No. 67)
+- **Date Logged:** 24 December 2026 (`data/pilot_edition_sh67/prior_review.csv` & `ocp_extraction_review_en.csv`)
 - **What Went Wrong:** LLM extraction (`V1-A`) emitted `Ali Efendi Sineması — located_in — Bahçekapı` with `strong` confidence, fabricating quote `'Bâġçeḳapı'da... millî bir temâşâ-ḫâne'`.
 - **Correction:** Visual inspection of `SH-1-67` Block `A02` confirms the opening praise actually reads: `Pâyitaḫtımızda, sevgili İstanbulumuzda... millî bir temâşâḫâne vardır.` The actual venue address (*Bâb-ı Âlî Caddesinde Sabâh Matbaası karşısında*) appears separately on scan 2 (Block `B01`).
 - **Decision:** `Correct` (`Düzelt`).

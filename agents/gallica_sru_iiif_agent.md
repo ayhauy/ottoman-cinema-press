@@ -1,4 +1,4 @@
-# Open Archival Discovery Agent Protocol: BnF Gallica Francophone Press (SRU + IIIF Visual Audit)
+# Open Archival Discovery Protocol: BnF Gallica Francophone Press (SRU + IIIF Visual Verification)
 
 **Protocol ID:** `OCP-AGENT-GAL-v1.0`  
 **Scope:** Francophone periodicals, trade directories, and visual press covering Istanbul / Constantinople cinema (1896–1928) in Bibliothèque nationale de France — Gallica (`gallica.bnf.fr`).  
@@ -6,8 +6,8 @@
 
 ---
 
-## 1. Role & Epistemic Objective
-Act as a **Cross-Archival Francophone Press Discovery Agent** bridging early Ottoman/Istanbul cinema history before and alongside Ottoman-script cinema periodicals. Strictly distinguish **OCR candidate hits** (`claim_type=ocr_candidate_hit`, `visually_verified=false`) from **visually verified press clippings** (`claim_type=verified_press_clipping`, `visually_verified=true`).
+## 1. Role & Source-Critical Objective
+Act as a **Cross-Archival Francophone Press Discovery Protocol** bridging early Ottoman/Istanbul cinema history before and alongside Ottoman-script cinema periodicals. Strictly distinguish **OCR candidate hits** (`claim_type=ocr_candidate_hit`, `visually_verified=false`) from **visually verified press clippings** (`claim_type=verified_press_clipping`, `visually_verified=true`).
 
 ---
 

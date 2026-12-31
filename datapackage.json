@@ -1,14 +1,14 @@
 {
   "profile": "tabular-data-package",
   "name": "ottoman-cinema-press",
-  "title": "Ottoman Cinema Press (OCP): A Multi-Scale, Epistemically Audited Resource Dataset and Open Agentic Workflow (1896–1928)",
+  "title": "Ottoman Cinema Press (OCP): A Source-Critical, Multi-Scale Dataset for Early Cinema History in Istanbul (1896–1928)",
   "version": "1.0.0",
   "doi": "10.5281/zenodo.25715652",
   "created": "2026-12-29",
   "homepage": "https://ayhauy.github.io/ottoman-cinema-press/",
   "id": "https://doi.org/10.5281/zenodo.25715652",
   "repository": "https://github.com/ayhauy/ottoman-cinema-press",
-  "description": "A multi-scale Digital Humanities dataset and epistemic audit benchmark documenting early cinema exhibition, periodicals, vocabularies, and archival records in Istanbul and the late Ottoman Empire / early Republic of Turkey (1896–1928). Integrates a block-coordinate pilot critical edition (Sinema Haberleri No. 67, 1914) with HoMER Network Vocabulary alignment and LLM hallucination audit decisions, a 16-title Ottoman cinema periodical corpus inventory, a 6-day multi-venue programme matrix (Sinema Rehberi, April 1924), a 45-venue cross-linked Istanbul spatial dataset, and three macro archival catalogs (BnF Gallica, La Turquie, BOA/BCA).",
+  "description": "A source-critical, multi-scale Digital Humanities dataset documenting early cinema exhibition, periodicals, controlled vocabularies, and archival records in Istanbul and the late Ottoman Empire / early Republic of Turkey (1896–1928). Grounded in digital source criticism, tool criticism, corpus criticism, and data provenance, it integrates a block-coordinate pilot critical edition (Sinema Haberleri No. 67, 1914) with HoMER Network Vocabulary alignment and LLM/OCR extraction review decisions, a 16-title Ottoman cinema periodical corpus inventory, a 6-day multi-venue programme matrix (Sinema Rehberi, April 1924), a 45-venue cross-linked Istanbul spatial dataset, and three macro archival catalogs (BnF Gallica, La Turquie, BOA/BCA).",
   "licenses": [
     {
       "name": "CC-BY-4.0",
@@ -25,7 +25,7 @@
     {
       "title": "Aynülhayat Uybadın",
       "role": "author",
-      "path": "https://github.com/ayhauy/ottoman-cinema-press"
+      "path": "https://orcid.org/0000-0001-6564-7241"
     }
   ],
   "keywords": [
@@ -34,7 +34,10 @@
     "ottoman-cinema",
     "istanbul",
     "homer-network",
-    "epistemic-auditing",
+    "digital-source-criticism",
+    "tool-criticism",
+    "data-provenance",
+    "corpus-criticism",
     "historical-periodicals",
     "multilingual-archives"
   ],
@@ -118,7 +121,7 @@
     },
     {
       "name": "pilot_sh67_prior_review",
-      "title": "Pilot SH-1-67 Raw OCP AI-Audit Decisions (Verbatim)",
+      "title": "Pilot SH-1-67 Raw OCP Extraction Review Decisions (Verbatim)",
       "path": "data/pilot_edition_sh67/prior_review.csv",
       "format": "csv",
       "mediatype": "text/csv",
@@ -133,9 +136,9 @@
       "encoding": "utf-8"
     },
     {
-      "name": "pilot_sh67_ocp_audit_en",
-      "title": "OCP Epistemic AI-Audit Decisions (EN/TR)",
-      "path": "data/pilot_edition_sh67/ocp_epistemic_audit_en.csv",
+      "name": "pilot_sh67_ocp_review_en",
+      "title": "OCP Extraction Review & Tool-Criticism Decisions (EN/TR)",
+      "path": "data/pilot_edition_sh67/ocp_extraction_review_en.csv",
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8"
@@ -159,7 +162,7 @@
     },
     {
       "name": "corpus_issues",
-      "title": "SHA-256 Audited Issue & File Inventory (Metadata Only)",
+      "title": "SHA-256 Verified Issue & File Inventory (Metadata Only)",
       "path": "data/corpus/issues.csv",
       "format": "csv",
       "mediatype": "text/csv",
@@ -235,7 +238,7 @@
     },
     {
       "name": "protocol_9_distinctions",
-      "title": "V1-A Nine Analytical Panes and Epistemic Distinctions",
+      "title": "V1-A Nine Analytical Panes and Source-Critical Distinctions",
       "path": "data/protocols/pano_basliklari_9_distinctions.csv",
       "format": "csv",
       "mediatype": "text/csv",
@@ -243,8 +246,8 @@
     },
     {
       "name": "protocol_20_questions",
-      "title": "20-Question Epistemic Source/Comparison/Schema Inventory (4 Periodicals)",
-      "path": "data/protocols/sorular_20_epistemic_questions.csv",
+      "title": "20-Question Source/Comparison/Schema Research Inventory (4 Periodicals)",
+      "path": "data/protocols/sorular_20_research_questions.csv",
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8"

@@ -1,0 +1,261 @@
+{
+  "profile": "tabular-data-package",
+  "name": "ottoman-cinema-press",
+  "title": "Ottoman Cinema Press (OCP): A Multi-Scale, Epistemically Audited Resource Dataset and Open Agentic Workflow (1896–1928)",
+  "version": "1.0.0",
+  "doi": "10.5281/zenodo.25715652",
+  "created": "2026-12-29",
+  "homepage": "https://ayhauy.github.io/ottoman-cinema-press/",
+  "id": "https://doi.org/10.5281/zenodo.25715652",
+  "repository": "https://github.com/ayhauy/ottoman-cinema-press",
+  "description": "A multi-scale Digital Humanities dataset and epistemic audit benchmark documenting early cinema exhibition, periodicals, vocabularies, and archival records in Istanbul and the late Ottoman Empire / early Republic of Turkey (1896–1928). Integrates a block-coordinate pilot critical edition (Sinema Haberleri No. 67, 1914) with HoMER Network Vocabulary alignment and LLM hallucination audit decisions, a 16-title Ottoman cinema periodical corpus inventory, a 6-day multi-venue programme matrix (Sinema Rehberi, April 1924), a 45-venue cross-linked Istanbul spatial dataset, and three macro archival catalogs (BnF Gallica, La Turquie, BOA/BCA).",
+  "licenses": [
+    {
+      "name": "CC-BY-4.0",
+      "title": "Creative Commons Attribution 4.0 International",
+      "path": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    {
+      "name": "MIT",
+      "title": "MIT License (Code & Portal)",
+      "path": "https://opensource.org/licenses/MIT"
+    }
+  ],
+  "contributors": [
+    {
+      "title": "Aynülhayat Uybadın",
+      "role": "author",
+      "path": "https://github.com/ayhauy/ottoman-cinema-press"
+    }
+  ],
+  "keywords": [
+    "digital-humanities",
+    "new-cinema-history",
+    "ottoman-cinema",
+    "istanbul",
+    "homer-network",
+    "epistemic-auditing",
+    "historical-periodicals",
+    "multilingual-archives"
+  ],
+  "sources": [
+    {
+      "title": "Sinema Haberleri No. 67 (9 December 1914, private research copy D173)"
+    },
+    {
+      "title": "Millî Kütüphane, İBB Atatürk Kitaplığı, and Hakkı Tarık Us Ottoman Cinema Periodicals Holdings (1914–1928)"
+    },
+    {
+      "title": "Bibliothèque nationale de France — Gallica (including La Turquie cb32882325b and Le Stamboul)",
+      "path": "https://gallica.bnf.fr/"
+    },
+    {
+      "title": "Presidency of the Republic of Turkey, Directorate of State Archives (BOA & BCA)",
+      "path": "https://katalog.devletarsivleri.gov.tr/"
+    },
+    {
+      "title": "HoMER Network Controlled Vocabulary",
+      "path": "https://homernetwork.github.io/vocabulary/"
+    }
+  ],
+  "resources": [
+    {
+      "name": "pilot_sh67_blocks",
+      "title": "Pilot SH-1-67 Coordinate-Anchored Text Blocks",
+      "path": "data/pilot_edition_sh67/blocks.csv",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "description": "20 xyxy-bounded blocks across 2 scans of Sinema Haberleri No. 67 (9 Dec 1914) with transliteration, modern Turkish, English, editorial note, and review status."
+    },
+    {
+      "name": "pilot_sh67_pages",
+      "title": "Pilot SH-1-67 Page Provenance",
+      "path": "data/pilot_edition_sh67/pages.csv",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8"
+    },
+    {
+      "name": "pilot_sh67_programme",
+      "title": "Pilot SH-1-67 Announced Programme (9–10 Dec 1914)",
+      "path": "data/pilot_edition_sh67/programme.csv",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8"
+    },
+    {
+      "name": "pilot_sh67_prices",
+      "title": "Pilot SH-1-67 Ticket Tariffs",
+      "path": "data/pilot_edition_sh67/prices.csv",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8"
+    },
+    {
+      "name": "pilot_sh67_entities",
+      "title": "Pilot SH-1-67 Selected Entities",
+      "path": "data/pilot_edition_sh67/entities.csv",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8"
+    },
+    {
+      "name": "pilot_sh67_contexts",
+      "title": "Pilot SH-1-67 Lexical Usage Contexts",
+      "path": "data/pilot_edition_sh67/contexts.csv",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8"
+    },
+    {
+      "name": "pilot_sh67_prior_candidates",
+      "title": "Pilot SH-1-67 Raw OCV Candidates (Verbatim)",
+      "path": "data/pilot_edition_sh67/prior_candidates.csv",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8"
+    },
+    {
+      "name": "pilot_sh67_prior_review",
+      "title": "Pilot SH-1-67 Raw OCP AI-Audit Decisions (Verbatim)",
+      "path": "data/pilot_edition_sh67/prior_review.csv",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8"
+    },
+    {
+      "name": "pilot_sh67_ocv_homer_alignment",
+      "title": "OCV to HoMER Network Vocabulary Alignment Summary (EN/TR)",
+      "path": "data/pilot_edition_sh67/ocv_homer_alignment.csv",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8"
+    },
+    {
+      "name": "pilot_sh67_ocp_audit_en",
+      "title": "OCP Epistemic AI-Audit Decisions (EN/TR)",
+      "path": "data/pilot_edition_sh67/ocp_epistemic_audit_en.csv",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8"
+    },
+    {
+      "name": "pilot_sh67_edition_json",
+      "title": "Pilot SH-1-67 Structured Edition Bundle (JSON)",
+      "path": "data/pilot_edition_sh67/edition.json",
+      "format": "json",
+      "mediatype": "application/json",
+      "encoding": "utf-8"
+    },
+    {
+      "name": "corpus_periodicals",
+      "title": "Ottoman & Early Republican Cinema Periodicals Master Registry (1914–1928)",
+      "path": "data/corpus/periodicals.csv",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "description": "16 cinema periodicals (13 held in local scan archive + 3 documented gaps including 7 May 1914 Türk Sineması / Cinéma-Turc)."
+    },
+    {
+      "name": "corpus_issues",
+      "title": "SHA-256 Audited Issue & File Inventory (Metadata Only)",
+      "path": "data/corpus/issues.csv",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "description": "216 inventoried local files with resolved titles, call numbers, SHA-256 checksums, and 4 exact duplicate flags; no institutional PDFs redistributed."
+    },
+    {
+      "name": "corpus_ocp_holdings",
+      "title": "OCP Standardized 67-Issue Holdings & Adopt-an-Issue Registry",
+      "path": "data/corpus/OCP_Holdings.csv",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "description": "67 standardized issue-level IDs across 12 series (50 PDF match, 15 unlocated Film issues, 2 additional visual witnesses) cross-checked against Çimen, Alanka & Değirmenci (2022) and Yılmaz (2021)."
+    },
+    {
+      "name": "corpus_ocv_issue_links",
+      "title": "Provisional Cross-Issue OCV Term Links (4 Periodicals)",
+      "path": "data/corpus/OCV_Issue_Links.csv",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "description": "25 explicit source-line crosswalk links connecting SH-1-67, F-1-57, SY-1-03, and SM-1-01 to OCV lexical IDs (including Ferah 57 gendered audience addresses OCV-0017 & OCV-0018)."
+    },
+    {
+      "name": "corpus_istanbul_venues_master",
+      "title": "Cross-Linked Istanbul Cinema & Screening Venues (1896–1928)",
+      "path": "data/corpus/istanbul_venues_master.csv",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8"
+    },
+    {
+      "name": "corpus_istanbul_venues_geojson",
+      "title": "Istanbul Cinema & Screening Venues (1896–1928) GeoJSON",
+      "path": "data/corpus/istanbul_venues.geojson",
+      "format": "geojson",
+      "mediatype": "application/geo+json",
+      "encoding": "utf-8"
+    },
+    {
+      "name": "sample_sinema_rehberi_1924_programmes",
+      "title": "Sinema Rehberi (19–25 April 1924) Multi-Venue Programme Matrix",
+      "path": "data/samples/sinema_rehberi_1924_programmes.csv",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "description": "138 reported venue-day programme entries across 23 venues and 6 surviving Ramadan issues (Millî Kütüphane 1974 SB 284)."
+    },
+    {
+      "name": "archive_gallica_francophone_press",
+      "title": "BnF Gallica Francophone Press Istanbul Cinema Catalog (1896–1928)",
+      "path": "data/archives/gallica_francophone_press_1896_1928.csv",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8"
+    },
+    {
+      "name": "archive_la_turquie_1908_1911",
+      "title": "La Turquie (1908–1911) Istanbul Early Cinema Catalog",
+      "path": "data/archives/la_turquie_1908_1911.csv",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8"
+    },
+    {
+      "name": "archive_state_boa_bca",
+      "title": "Turkish State Archives (BOA & BCA) Cinema Catalog (1896–1928)",
+      "path": "data/archives/state_archives_boa_bca_1896_1928.csv",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8"
+    },
+    {
+      "name": "protocol_9_distinctions",
+      "title": "V1-A Nine Analytical Panes and Epistemic Distinctions",
+      "path": "data/protocols/pano_basliklari_9_distinctions.csv",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8"
+    },
+    {
+      "name": "protocol_20_questions",
+      "title": "20-Question Epistemic Source/Comparison/Schema Inventory (4 Periodicals)",
+      "path": "data/protocols/sorular_20_epistemic_questions.csv",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8"
+    },
+    {
+      "name": "protocol_confidence_divergence",
+      "title": "Model Confidence vs. Film-Criterion Verification Table (Tablo 3)",
+      "path": "data/protocols/tablo3_confidence_divergence.csv",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8"
+    }
+  ]
+}

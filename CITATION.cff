@@ -1,0 +1,49 @@
+cff-version: 1.2.0
+message: "If you use the Ottoman Cinema Press (OCP) dataset, vocabulary alignment, or open agent protocols, please cite this release."
+type: dataset
+title: "Ottoman Cinema Press (OCP): A Multi-Scale, Epistemically Audited Resource Dataset and Open Agentic Workflow (1896–1928)"
+version: "1.0.0"
+doi: "10.5281/zenodo.25715652"
+date-released: "2026-12-29"
+abstract: >-
+  Ottoman Cinema Press (OCP) v1.0 is an open, multi-scale Digital Humanities dataset,
+  epistemic auditing benchmark, and reusable agentic workflow for early cinema history
+  in Istanbul and the late Ottoman Empire / early Republic of Turkey (1896–1928). It
+  integrates (1) a block-coordinate pilot critical edition of Sinema Haberleri No. 67
+  (9 December 1914) with 58 OCV-to-HoMER Network Vocabulary alignment candidates and 15
+  documented LLM/OCR epistemic audit decisions; (2) a bibliographic corpus inventory of
+  16 Ottoman-script and bilingual cinema periodicals (1914–1928), a 6-day multi-venue
+  programme sample from Sinema Rehberi (April 1924), and a cross-linked 45-venue
+  Istanbul GeoJSON gazetteer; (3) three macro archival catalogs uniting BnF Gallica
+  (552), La Turquie 1908–1911 (90), and Turkish State Archives BOA/BCA (1,125); and
+  (4) open reusable reading and archival discovery protocols (V3-S, V3-T, V1-A v1.1,
+  Glossary v1.1, Gallica SRU/IIIF, BOA/BCA multi-calendar) with a public errata log.
+authors:
+  - family-names: "Uybadın"
+    given-names: "Aynülhayat"
+    alias: "ayhauy"
+    affiliation: "Sakarya University, Faculty of Communication"
+    email: "auybadin@sakarya.edu.tr"
+    orcid: "https://orcid.org/0000-0001-6564-7241"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25715652"
+    description: "Primary Zenodo archival deposit for OCP v1.0.0"
+  - type: url
+    value: "https://ayhauy.github.io/ottoman-cinema-press/"
+    description: "Interactive GitHub Pages portal"
+repository-code: "https://github.com/ayhauy/ottoman-cinema-press"
+url: "https://ayhauy.github.io/ottoman-cinema-press/"
+license: CC-BY-4.0
+keywords:
+  - digital-humanities
+  - new-cinema-history
+  - ottoman-cinema
+  - istanbul
+  - epistemic-auditing
+  - homer-network
+  - historical-periodicals
+  - multilingual-archives
+  - frictionless-data
+  - open-protocols
+  - llm-hallucination-audit

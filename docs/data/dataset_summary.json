@@ -1,0 +1,30 @@
+{
+  "dataset_version": "1.0.0",
+  "doi": "10.5281/zenodo.25715652",
+  "doi_url": "https://doi.org/10.5281/zenodo.25715652",
+  "repository_url": "https://github.com/ayhauy/ottoman-cinema-press",
+  "portal_url": "https://ayhauy.github.io/ottoman-cinema-press/",
+  "temporal_coverage": "1896-1928",
+  "counts": {
+    "pilot_blocks": 20,
+    "pilot_programme_items": 11,
+    "pilot_ocv_homer_candidates": 58,
+    "pilot_ocp_audit_decisions": 15,
+    "periodicals_catalogued": 16,
+    "periodicals_present_locally": 13,
+    "periodicals_missing_locally": 3,
+    "ocp_holdings_issues": 67,
+    "ocv_issue_links": 25,
+    "local_files_audited": 216,
+    "exact_sha256_duplicates_flagged": 4,
+    "sinema_rehberi_1924_programme_rows": 138,
+    "istanbul_venues_master": 45,
+    "gallica_francophone_records": 552,
+    "la_turquie_records": 90,
+    "la_turquie_verified_clippings": 18,
+    "state_archives_boa_bca_records": 1125,
+    "state_archives_boa": 1089,
+    "state_archives_bca": 36,
+    "total_structured_rows": 2415
+  }
+}

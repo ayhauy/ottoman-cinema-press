@@ -1,0 +1,998 @@
+{
+  "glossary_metadata": {
+    "title": "Ottoman Cinema Periodicals Glossary",
+    "version": "1.1",
+    "date": "2026-11-13",
+    "status": "current — bu dosya geçerli sürümdür; v1.0 yalnızca arşiv",
+    "licence": "CC BY 4.0",
+    "alignment_target": "HoMER Vocabulary of Moviegoing (SKOS)",
+    "alignment_url": "https://homernetwork.github.io/vocabulary/",
+    "description": "Controlled vocabulary of Ottoman Turkish terminology from cinema and entertainment periodicals (1914–1928). Used as reference file for V3-T semantic processing and cinema analytics skill files.",
+    "changelog": [
+      {
+        "version": "1.1",
+        "date": "2026-11-13",
+        "changes": [
+          "venues: 'Vizyon / Vision Cinema' (Kadıköy) kaydı silindi — salon değil, dağıtım terimi; commerce_distribution altına 'vizyon' olarak eklendi (SY18 taramasında yeniden okundu).",
+          "venues: Majik Sineması — yazım ve transliterasyon taramaya göre düzeltildi (مأزريق/Mâjrîḳ → ماژيق/Mâjîḳ); 'Beyoğlu (probable)' konumu kaldırıldı, sayfada konum yok; dış kaynak bilgisi external_reference alanına alındı.",
+          "venues: Ferah Tiyatrosu — V3-S yakalama hatası düzeltildi (فرع/Fer' → فرح/Feraḥ); external_reference eklendi.",
+          "venues: Ali Efendi Sineması — external_reference eklendi (bugünkü adres, açılış tarihi).",
+          "Yeni alan: external_reference — sayfada yazmayan, dış kaynaktan gelen konum/tarih/kişi bilgisi yalnızca burada ve kaynağıyla tutulur; 'location' alanı yalnızca sayfada yazanı taşır."
+        ]
+      }
+    ],
+    "supersedes": "ottoman_cinema_periodicals_glossary_v1.0.json"
+  },
+  "sources": [
+    {
+      "code": "SY18",
+      "periodical": "Sinema Yıldızı",
+      "issue": "18-3",
+      "date_gregorian": "c. 1924"
+    },
+    {
+      "code": "F57",
+      "periodical": "Ferah",
+      "issue": "57",
+      "date_gregorian": "1915-02-11"
+    },
+    {
+      "code": "SK67",
+      "periodical": "Sinema Haberleri",
+      "issue": "67",
+      "date_gregorian": "1914-12-09"
+    }
+  ],
+  "categories": {
+    "cinema_exhibition": {
+      "homer_alignment": "venues + roles concept schemes",
+      "terms": [
+        {
+          "ottoman_script": "سينما",
+          "transliteration": "sînemâ",
+          "modern_turkish": "sinema",
+          "english": "cinema",
+          "homer_concept": "venues:Cinema_theatre",
+          "etymology": "French cinéma",
+          "notes": "By 1920s replaces earlier sînematoġrâf",
+          "sources": [
+            "SY18"
+          ]
+        },
+        {
+          "ottoman_script": "سينماتوغراف",
+          "transliteration": "sînematoġrâf",
+          "modern_turkish": "sinematograf",
+          "english": "cinematograph",
+          "homer_concept": "venues:Cinematograph_theatre",
+          "etymology": "French cinématographe",
+          "notes": "Earlier term, used in Ferah (1915) masthead, archaic by 1924",
+          "sources": [
+            "F57"
+          ]
+        },
+        {
+          "ottoman_script": "فيلم",
+          "transliteration": "fîlm",
+          "modern_turkish": "film",
+          "english": "film",
+          "homer_concept": null,
+          "etymology": "French/English film",
+          "notes": null,
+          "sources": [
+            "SY18"
+          ]
+        },
+        {
+          "ottoman_script": "سينه ما رومانى",
+          "transliteration": "sînemâ romanı",
+          "modern_turkish": "sinema romanı",
+          "english": "cinema novel",
+          "homer_concept": null,
+          "etymology": "Ottoman compound: sînemâ (French) + roman (French) + -ı (Turkish possessive)",
+          "notes": "Genre term for adventure serials/feature films. Indicates literary framing of cinematic experience",
+          "sources": [
+            "SY18"
+          ]
+        },
+        {
+          "ottoman_script": "پروغرام",
+          "transliteration": "proġram",
+          "modern_turkish": "program",
+          "english": "programme",
+          "homer_concept": null,
+          "etymology": "French programme",
+          "notes": "Screening programme or film programme",
+          "sources": [
+            "SY18"
+          ]
+        },
+        {
+          "ottoman_script": "اكران",
+          "transliteration": "ekrân",
+          "modern_turkish": "ekran",
+          "english": "screen",
+          "homer_concept": null,
+          "etymology": "French écran",
+          "notes": null,
+          "sources": []
+        },
+        {
+          "ottoman_script": "رژيسور",
+          "transliteration": "rejîsör",
+          "modern_turkish": "rejisör",
+          "english": "director",
+          "homer_concept": "roles:Director",
+          "etymology": "French régisseur",
+          "notes": null,
+          "sources": []
+        },
+        {
+          "ottoman_script": "سناريو",
+          "transliteration": "senâryo",
+          "modern_turkish": "senaryo",
+          "english": "screenplay",
+          "homer_concept": null,
+          "etymology": "French scénario",
+          "notes": null,
+          "sources": []
+        },
+        {
+          "ottoman_script": "فوتوغراف",
+          "transliteration": "fotoġrâf",
+          "modern_turkish": "fotoğraf",
+          "english": "photograph",
+          "homer_concept": null,
+          "etymology": "French photographie",
+          "notes": null,
+          "sources": []
+        },
+        {
+          "ottoman_script": "شريط",
+          "transliteration": "şerîṭ",
+          "modern_turkish": "şerit",
+          "english": "film strip / reel",
+          "homer_concept": null,
+          "etymology": "Arabic šarīṭ (strip, band)",
+          "notes": "Used for film reels/strips in early cinema press. Also used for newsreel footage",
+          "sources": [
+            "SK67"
+          ]
+        },
+        {
+          "ottoman_script": "تماشا خانه",
+          "transliteration": "temâşâḫâne",
+          "modern_turkish": "temaşahane",
+          "english": "spectacle hall / cinema hall",
+          "homer_concept": "venues:Cinema_theatre",
+          "etymology": "Arabic temâşâ (spectacle) + Persian ḫâne (house)",
+          "notes": "Ottoman compound meaning 'house of spectacle.' Used for cinema venues in early press",
+          "sources": [
+            "SK67"
+          ]
+        },
+        {
+          "ottoman_script": "اوبراتور",
+          "transliteration": "operatör",
+          "modern_turkish": "operatör",
+          "english": "cameraman / projectionist",
+          "homer_concept": "roles:Projectionist",
+          "etymology": "French opérateur",
+          "notes": "In early cinema context, refers to the person operating the camera (filming) rather than projection",
+          "sources": [
+            "SK67"
+          ]
+        }
+      ]
+    },
+    "venues": {
+      "homer_alignment": "venues concept scheme",
+      "terms": [
+        {
+          "ottoman_script": "ماژيق سينه ماسى",
+          "transliteration": "Mâjîḳ Sînemâsı",
+          "modern_turkish": "Majik Sineması",
+          "english": "Magic Cinema",
+          "homer_concept": "venues:Cinema_theatre",
+          "location": null,
+          "period_attested": "c. 1924",
+          "notes": "SY18'de 'mezkûr fîlmiñ ṣâḥibi' (filmin sahibi) olarak geçer: salon aynı zamanda filmi kiraya veren taraf. Sayfa konum vermez. v1.0'daki yazım (مأزريق) sütunları karışmış 23.04.2026 V3-S çıktısından geliyordu.",
+          "sources": [
+            "SY18"
+          ],
+          "external_reference": {
+            "source": "GKM",
+            "gokmen_no": 10,
+            "name_as_given": "Majik (Magic)",
+            "address": "Taksim, Sıraselviler Cad. 37",
+            "opened": "1914",
+            "owner": "Hasan Tahsin Aker",
+            "operator": "Halil Kâmil",
+            "later_names": [
+              "Türk (1933)",
+              "Taksim (1938)"
+            ]
+          }
+        },
+        {
+          "ottoman_script": "فرح تياتروسى",
+          "transliteration": "Feraḥ Tiyatrosu",
+          "modern_turkish": "Ferah Tiyatrosu",
+          "english": "Ferah Theatre",
+          "homer_concept": "venues:Cinema_theatre",
+          "location": "Şehzâdebaşı, Istanbul",
+          "period_attested": "1915",
+          "notes": "Theatre venue with gender-segregated performances; in Istanbul's entertainment district. V3-S satır 30'da 'فرع' yakaladı (ع/ح karışması); doğru biçim süreli başlığındaki gibi 'فرح'. V3-T çıktısındaki '1880'lerden beri etkin' bilgisi sayfada yoktur.",
+          "sources": [
+            "F57"
+          ],
+          "external_reference": {
+            "source": "GKM",
+            "gokmen_no": 55,
+            "name_as_given": "Ferah",
+            "address": "Şehzadebaşı Cad. 14",
+            "built": "1911",
+            "later_names": [
+              "Şehzade Sineması"
+            ]
+          }
+        },
+        {
+          "ottoman_script": "على افندى سينه ماسى",
+          "transliteration": "Ali Efendi Sînemâsı",
+          "modern_turkish": "Ali Efendi Sineması",
+          "english": "Ali Efendi Cinema",
+          "homer_concept": "venues:Cinema_theatre",
+          "location": "Bahçekapı, Istanbul",
+          "period_attested": "1914",
+          "notes": "Turkish-owned national cinema venue. Described as competing with all Istanbul cinemas. Screened WWI newsreels and nationalist demonstration footage",
+          "sources": [
+            "SK67"
+          ],
+          "external_reference": {
+            "source": "GKM",
+            "gokmen_no": 12,
+            "name_as_given": "Ali Efendi",
+            "address": "Sirkeci, Ankara Cad. 173 (Gökmen'in verdiği sonraki adres; sayfadaki 'Bahçekapı' dönem adlandırması)",
+            "opened": "1914-05-27"
+          }
+        },
+        {
+          "ottoman_script": "تياترو",
+          "transliteration": "tiyâtro",
+          "modern_turkish": "tiyatro",
+          "english": "theatre",
+          "homer_concept": "venues:Venue",
+          "location": null,
+          "period_attested": "1915–1928",
+          "notes": "From Italian/French teatro/théâtre. In early periodicals, theatre and cinema share venues and terminology",
+          "sources": [
+            "F57"
+          ]
+        }
+      ]
+    },
+    "audiences_spectatorship": {
+      "homer_alignment": "audiences concept scheme",
+      "terms": [
+        {
+          "ottoman_script": "بك افنديلر",
+          "transliteration": "bey efendiler",
+          "modern_turkish": "beyefendiler",
+          "english": "gentlemen",
+          "homer_concept": "audiences:Audience_by_gender",
+          "notes": "Male audience. Performances 'for gentlemen' = men-only evening shows",
+          "sources": [
+            "F57"
+          ]
+        },
+        {
+          "ottoman_script": "خانم افنديلر",
+          "transliteration": "ḫânım efendiler",
+          "modern_turkish": "hanımefendiler",
+          "english": "ladies",
+          "homer_concept": "audiences:Audience_by_gender",
+          "notes": "Female audience. 'Ḫânım efendilere maḫṣûṣ' = exclusively for ladies — typically Friday matinée",
+          "sources": [
+            "F57"
+          ]
+        },
+        {
+          "ottoman_script": "خلق",
+          "transliteration": "ḫalḳ",
+          "modern_turkish": "halk",
+          "english": "the public / the people",
+          "homer_concept": "audiences:Audience",
+          "notes": "General audience; implies popular/mass audience as opposed to elite",
+          "sources": [
+            "SY18",
+            "SK67"
+          ]
+        },
+        {
+          "ottoman_script": "چوجقلر",
+          "transliteration": "çocuḳlar",
+          "modern_turkish": "çocuklar",
+          "english": "children",
+          "homer_concept": "audiences:Audience_by_age",
+          "notes": "Children as cinema audience — mentioned as rushing to see 'American novels'",
+          "sources": [
+            "SY18"
+          ]
+        },
+        {
+          "ottoman_script": "تماشا",
+          "transliteration": "temâşâ",
+          "modern_turkish": "temaşa",
+          "english": "spectatorship / viewing",
+          "homer_concept": null,
+          "notes": "The act of watching a performance. 'Temâşâ buyurmak' = to be pleased to watch (honorific)",
+          "sources": [
+            "F57"
+          ]
+        },
+        {
+          "ottoman_script": "مسامره",
+          "transliteration": "müsâmere",
+          "modern_turkish": "müsamere",
+          "english": "entertainment / performance",
+          "homer_concept": null,
+          "notes": "An evening of entertainment; from Arabic. Used for special performance events",
+          "sources": [
+            "F57"
+          ]
+        }
+      ]
+    },
+    "roles_personnel": {
+      "homer_alignment": "roles concept scheme",
+      "terms": [
+        {
+          "ottoman_script": "آرتيست",
+          "transliteration": "ârtist",
+          "modern_turkish": "artist",
+          "english": "artist / performer",
+          "homer_concept": "roles:Actor",
+          "etymology": "French artiste",
+          "notes": "Used for film actors in 1920s cinema press",
+          "sources": [
+            "SY18"
+          ]
+        },
+        {
+          "ottoman_script": "اكتور",
+          "transliteration": "aktör",
+          "modern_turkish": "aktör",
+          "english": "actor (m.)",
+          "homer_concept": "roles:Actor",
+          "etymology": "French acteur",
+          "notes": "Less common than 'ârtist' in Ottoman cinema press",
+          "sources": []
+        },
+        {
+          "ottoman_script": "اكتريس",
+          "transliteration": "aktrîs",
+          "modern_turkish": "aktris",
+          "english": "actress (f.)",
+          "homer_concept": "roles:Actor",
+          "etymology": "French actrice",
+          "notes": null,
+          "sources": []
+        },
+        {
+          "ottoman_script": "قهرمان",
+          "transliteration": "ḳahraman",
+          "modern_turkish": "kahraman",
+          "english": "hero",
+          "homer_concept": null,
+          "etymology": "Persian qahraman",
+          "notes": "Used as genre/role descriptor: 'ḳahraman rolleri' = hero roles. Ottoman cultural category applied to Western film stars",
+          "sources": [
+            "SY18"
+          ]
+        },
+        {
+          "ottoman_script": "ممثل",
+          "transliteration": "mümes̱s̱il",
+          "modern_turkish": "mümessil",
+          "english": "representative / agent",
+          "homer_concept": "roles:Distributor",
+          "etymology": "Arabic mumaththil",
+          "notes": "Film distribution agent. Not an actor despite Arabic root meaning 'one who represents'",
+          "sources": [
+            "SY18"
+          ]
+        },
+        {
+          "ottoman_script": "وكيل",
+          "transliteration": "vekîl",
+          "modern_turkish": "vekil",
+          "english": "agent / proxy",
+          "homer_concept": "roles:Distributor",
+          "etymology": "Arabic wakīl",
+          "notes": "Distribution agent; Ottoman legal/commercial term",
+          "sources": [
+            "SY18"
+          ]
+        },
+        {
+          "ottoman_script": "فابريقه",
+          "transliteration": "fâbrîḳa",
+          "modern_turkish": "fabrika",
+          "english": "studio / factory",
+          "homer_concept": null,
+          "etymology": "French fabrique",
+          "notes": "Used for film production companies — 'sînemâ fâbrîḳası' = film studio. Industrial production metaphor is notable",
+          "sources": [
+            "SY18"
+          ]
+        },
+        {
+          "ottoman_script": "مؤسس",
+          "transliteration": "mü'essis",
+          "modern_turkish": "müessis",
+          "english": "founder / proprietor",
+          "homer_concept": "roles:Owner",
+          "etymology": "Arabic mu'assis",
+          "notes": "Cinema venue founder/owner. 'Ġayretli mü'essisler' = dedicated founders",
+          "sources": [
+            "SK67"
+          ]
+        }
+      ]
+    },
+    "press_publishing": {
+      "homer_alignment": null,
+      "terms": [
+        {
+          "ottoman_script": "غزته",
+          "transliteration": "gazete",
+          "modern_turkish": "gazete",
+          "english": "newspaper",
+          "etymology": "Italian/French gazzetta/gazette",
+          "notes": "Ferah and Sinema Haberleri describe themselves as 'gazete'",
+          "sources": [
+            "F57",
+            "SK67"
+          ]
+        },
+        {
+          "ottoman_script": "صاحب امتياز",
+          "transliteration": "ṣâḥib-i imtiyâz",
+          "modern_turkish": "sahib-i imtiyaz",
+          "english": "licence holder",
+          "etymology": "Arabic ṣāḥib (owner) + imtiyāz (privilege)",
+          "notes": "Legal owner of publishing permit under Ottoman press law",
+          "sources": [
+            "F57"
+          ]
+        },
+        {
+          "ottoman_script": "صاحب ومدير",
+          "transliteration": "ṣâḥib ve müdîr",
+          "modern_turkish": "sahip ve müdür",
+          "english": "owner and editor",
+          "etymology": "Arabic ṣāḥib (owner) + mudīr (director)",
+          "notes": "Combined owner-editor role. Used in Sinema Haberleri — M. Kemal held both roles",
+          "sources": [
+            "SK67"
+          ]
+        },
+        {
+          "ottoman_script": "مدير مسئول",
+          "transliteration": "müdîr-i mes'ûl",
+          "modern_turkish": "müdür-ü mesul",
+          "english": "responsible editor",
+          "etymology": "Arabic mudīr (director) + mas'ūl (responsible)",
+          "notes": "Person legally liable for published content under Ottoman press law",
+          "sources": [
+            "F57"
+          ]
+        },
+        {
+          "ottoman_script": "مطبعه",
+          "transliteration": "maṭba'a",
+          "modern_turkish": "matbaa",
+          "english": "printing house / press",
+          "etymology": "Arabic maṭba'a (place of printing)",
+          "notes": "Sancaḳyân Maṭba'ası = Sancakyan Press (Armenian-owned, Bâb-ı Âlî Street)",
+          "sources": [
+            "F57"
+          ]
+        },
+        {
+          "ottoman_script": "نسخه",
+          "transliteration": "nüsḫa",
+          "modern_turkish": "nüsha",
+          "english": "copy / issue",
+          "etymology": "Arabic nuskha",
+          "notes": "'Bir nüsḫası 5 pâredır' = one copy costs 5 para",
+          "sources": [
+            "F57",
+            "SK67"
+          ]
+        },
+        {
+          "ottoman_script": "عدد",
+          "transliteration": "'aded",
+          "modern_turkish": "adet",
+          "english": "issue number",
+          "etymology": "Arabic 'adad (number)",
+          "notes": null,
+          "sources": [
+            "F57"
+          ]
+        },
+        {
+          "ottoman_script": "نومرو",
+          "transliteration": "nûmero",
+          "modern_turkish": "numara",
+          "english": "number",
+          "etymology": "French numéro",
+          "notes": "French-origin alternative to Arabic 'aded for issue numbering",
+          "sources": [
+            "SK67"
+          ]
+        }
+      ]
+    },
+    "commerce_distribution": {
+      "homer_alignment": "organizations concept scheme (partial)",
+      "terms": [
+        {
+          "ottoman_script": "كيرا",
+          "transliteration": "kirâ",
+          "modern_turkish": "kira",
+          "english": "rental / hire",
+          "notes": "Film rental — 'kirâlamak' = to rent a film for exhibition",
+          "sources": [
+            "SY18"
+          ]
+        },
+        {
+          "ottoman_script": "سرمايه دار",
+          "transliteration": "sermâyedâr",
+          "modern_turkish": "sermayedar",
+          "english": "capitalist / investor",
+          "notes": "Independent film importer who rents films on his own account",
+          "sources": [
+            "SY18"
+          ]
+        },
+        {
+          "ottoman_script": "قوميسيون",
+          "transliteration": "ḳomisyon",
+          "modern_turkish": "komisyon",
+          "english": "commission",
+          "etymology": "French commission",
+          "notes": "Distributor's commission on film rentals",
+          "sources": [
+            "SY18"
+          ]
+        },
+        {
+          "ottoman_script": "ادخال",
+          "transliteration": "idḫâl",
+          "modern_turkish": "ithal",
+          "english": "import",
+          "notes": "Film importation — 'idḫâl olunur' = [films are] imported",
+          "sources": [
+            "SY18"
+          ]
+        },
+        {
+          "ottoman_script": "فيأت",
+          "transliteration": "fî'ât",
+          "modern_turkish": "fiyat",
+          "english": "price",
+          "notes": "'Bahâlı bir fî'ât' = expensive price; 'yüksek fî'ât' = high price",
+          "sources": [
+            "SY18"
+          ]
+        },
+        {
+          "ottoman_script": "حق",
+          "transliteration": "ḥaḳḳ",
+          "modern_turkish": "hak",
+          "english": "right / entitlement",
+          "notes": "Exhibition rights — 'kirâlamaḳ ḥaḳḳı' = rental rights",
+          "sources": [
+            "SY18"
+          ]
+        },
+        {
+          "ottoman_script": "ويزيون",
+          "transliteration": "vîzyon",
+          "modern_turkish": "vizyon",
+          "english": "run / release (a film's exhibition run within a given zone)",
+          "etymology": "French vision (première vision, seconde vision)",
+          "notes": "Dönem kullanımı: kelime c. 1924'te Osmanlıca sinema basınında ticari terim olarak dolaşımdadır; yazar açıklama gereği duymadan kullanır, yalnızca parantezle yabancı kelime olduğunu işaretler. Fransızca dağıtım jargonunun (première vision / seconde vision) doğrudan aktarımıdır ve ekran, program, rejisör, senaryo, komisyon gibi Fransızca kökenli terimlerle aynı katmana aittir: sinema ticaretinin dili İstanbul'a Fransızca üzerinden yerleşmiştir. Bugünkü 'vizyona girmek' deyimi bu kullanımın devamıdır. Tanıklık: SY18 — 'Ḳâḍıköy (vîzyon)una yeni diye yüksek bir fiyât ṭaleb etmekdedir' (Kadıköy gösterim devresi için). Düzeltme: v1.0'da yanlışlıkla 'Vision Cinema' adlı salon olarak kaydedilmişti. NER kuralı: parantez tek başına özel ad kanıtı sayılmaz. İngilizce karşılık (run / release) geçicidir; HoMER hizalaması açık.",
+          "sources": [
+            "SY18"
+          ],
+          "period_attested": "c. 1924",
+          "language_contact": "French loanword — trade vocabulary"
+        }
+      ]
+    },
+    "protocol_honorifics": {
+      "homer_alignment": null,
+      "terms": [
+        {
+          "ottoman_script": "بك",
+          "transliteration": "beg / bey",
+          "modern_turkish": "bey",
+          "english": "Mr. / sir",
+          "notes": "Ottoman male honorific",
+          "sources": [
+            "F57",
+            "SY18",
+            "SK67"
+          ]
+        },
+        {
+          "ottoman_script": "افندى",
+          "transliteration": "efendi",
+          "modern_turkish": "efendi",
+          "english": "gentleman / sir",
+          "notes": "Ottoman male honorific, lower register than bey",
+          "sources": [
+            "F57",
+            "SY18",
+            "SK67"
+          ]
+        },
+        {
+          "ottoman_script": "خانم افندى",
+          "transliteration": "ḫânım efendi",
+          "modern_turkish": "hanımefendi",
+          "english": "lady / madam",
+          "notes": "Ottoman female honorific",
+          "sources": [
+            "F57"
+          ]
+        },
+        {
+          "ottoman_script": "جنابلرى",
+          "transliteration": "cenâbları",
+          "modern_turkish": "cenapları",
+          "english": "Excellency",
+          "notes": "Used for high-ranking officials (e.g., Admiral Souchon)",
+          "sources": [
+            "F57"
+          ]
+        },
+        {
+          "ottoman_script": "مشاراليه",
+          "transliteration": "müşârun-ileyh",
+          "modern_turkish": "müşarünileyh",
+          "english": "the above-mentioned (hon.)",
+          "notes": "High-protocol reference term for a person of rank",
+          "sources": [
+            "F57"
+          ]
+        },
+        {
+          "ottoman_script": "حضرتلرى",
+          "transliteration": "ḥażretleri",
+          "modern_turkish": "hazretleri",
+          "english": "His/Her Excellency",
+          "notes": "Honorific suffix for high-ranking persons",
+          "sources": [
+            "F57"
+          ]
+        }
+      ]
+    },
+    "calendar_date": {
+      "homer_alignment": null,
+      "terms": [
+        {
+          "ottoman_script": "رومى",
+          "transliteration": "Rûmî",
+          "modern_turkish": "Rumi",
+          "english": "Rumi (Ottoman fiscal calendar)",
+          "notes": "Solar calendar, 13 days behind Gregorian. Year offset: +584. Year begins 1 March. Dominant in secular press until 1926",
+          "sources": [
+            "F57",
+            "SK67"
+          ]
+        },
+        {
+          "ottoman_script": "هجرى",
+          "transliteration": "Hicrî",
+          "modern_turkish": "Hicri",
+          "english": "Hijri (Islamic calendar)",
+          "notes": "Lunar calendar. Appears in some mastheads and religious datelines",
+          "sources": []
+        },
+        {
+          "ottoman_script": "ميلادى",
+          "transliteration": "Milâdî",
+          "modern_turkish": "Miladi",
+          "english": "Gregorian",
+          "notes": "Increasingly common after 1925, mandatory after 1926 reform",
+          "sources": []
+        },
+        {
+          "ottoman_script": "كانون ثانى",
+          "transliteration": "Kânûn-ı S̱ânî",
+          "modern_turkish": "Ocak",
+          "english": "January",
+          "notes": "Rumi month name. Literally 'second Kânûn.' Kânûn-ı Evvel = December",
+          "sources": [
+            "F57"
+          ]
+        },
+        {
+          "ottoman_script": "تشرين ثانى",
+          "transliteration": "Teşrîn-i S̱ânî",
+          "modern_turkish": "Kasım",
+          "english": "November",
+          "notes": "Rumi month name. Literally 'second Teşrîn.' Teşrîn-i Evvel = October",
+          "sources": [
+            "SK67"
+          ]
+        },
+        {
+          "ottoman_script": "چهارشنبه",
+          "transliteration": "Çehârşenbe",
+          "modern_turkish": "Çarşamba",
+          "english": "Wednesday",
+          "notes": "From Persian çahârşanbe (fourth day)",
+          "sources": [
+            "SK67"
+          ]
+        },
+        {
+          "ottoman_script": "پنجشنبه",
+          "transliteration": "Perşembe",
+          "modern_turkish": "Perşembe",
+          "english": "Thursday",
+          "notes": "From Persian pençşenbe (fifth day)",
+          "sources": [
+            "F57"
+          ]
+        },
+        {
+          "ottoman_script": "جمعه",
+          "transliteration": "Cum'a",
+          "modern_turkish": "Cuma",
+          "english": "Friday",
+          "notes": "Arabic. Friday = traditional day for women's matinées",
+          "sources": [
+            "F57"
+          ]
+        }
+      ]
+    },
+    "place_names": {
+      "homer_alignment": "identifiers (Wikidata_ID, Location_Point)",
+      "terms": [
+        {
+          "ottoman_script": "بك اوغلى",
+          "transliteration": "Beyoġlu",
+          "modern_turkish": "Beyoğlu",
+          "english": "Beyoğlu / Pera",
+          "category": "cinema_district",
+          "notes": "Primary first-run cinema district in Istanbul. Cosmopolitan, European-facing",
+          "sources": [
+            "SY18"
+          ]
+        },
+        {
+          "ottoman_script": "قاضى كوى",
+          "transliteration": "Ḳâḍıköy",
+          "modern_turkish": "Kadıköy",
+          "english": "Kadıköy",
+          "category": "cinema_district",
+          "notes": "Secondary cinema market, Anatolian (Asian) side of Istanbul",
+          "sources": [
+            "SY18"
+          ]
+        },
+        {
+          "ottoman_script": "استانبول",
+          "transliteration": "İstanbul",
+          "modern_turkish": "İstanbul (sur içi)",
+          "english": "Istanbul (old city)",
+          "category": "cinema_district",
+          "notes": "Third-tier cinema market; the walled city / historical peninsula",
+          "sources": [
+            "SY18"
+          ]
+        },
+        {
+          "ottoman_script": "باغچه قپو",
+          "transliteration": "Bâġçeḳapu",
+          "modern_turkish": "Bahçekapı",
+          "english": "Bahçekapı",
+          "category": "cinema_district",
+          "notes": "Location of Ali Efendi Cinema. In the old city, near Eminönü",
+          "sources": [
+            "SK67"
+          ]
+        },
+        {
+          "ottoman_script": "شهزاده باشى",
+          "transliteration": "Şehzâdebaşı",
+          "modern_turkish": "Şehzadebaşı",
+          "english": "Şehzadebaşı",
+          "category": "entertainment_district",
+          "notes": "Theatre and entertainment quarter in the old city",
+          "sources": [
+            "F57"
+          ]
+        },
+        {
+          "ottoman_script": "باب عالى",
+          "transliteration": "Bâb-ı 'Âlî",
+          "modern_turkish": "Babıâli",
+          "english": "Sublime Porte",
+          "category": "press_district",
+          "notes": "Istanbul's press and government district; location of printing houses",
+          "sources": [
+            "F57",
+            "SK67"
+          ]
+        },
+        {
+          "ottoman_script": "فندقلى",
+          "transliteration": "Fındıḳlı",
+          "modern_turkish": "Fındıklı",
+          "english": "Fındıklı",
+          "category": "neighbourhood",
+          "notes": "Bosphorus-shore district; article author's location",
+          "sources": [
+            "F57"
+          ]
+        },
+        {
+          "ottoman_script": "آناطولى",
+          "transliteration": "Anâṭolî",
+          "modern_turkish": "Anadolu",
+          "english": "Anatolia",
+          "category": "region",
+          "notes": "Provincial/rural market for cinema — contrasted with Istanbul",
+          "sources": [
+            "SY18"
+          ]
+        },
+        {
+          "ottoman_script": "توركيا",
+          "transliteration": "Türkiye",
+          "modern_turkish": "Türkiye",
+          "english": "Turkey",
+          "category": "country",
+          "notes": "Part of post-Ottoman distribution territory",
+          "sources": [
+            "SY18"
+          ]
+        },
+        {
+          "ottoman_script": "يونانستان",
+          "transliteration": "Yûnânistân",
+          "modern_turkish": "Yunanistan",
+          "english": "Greece",
+          "category": "country",
+          "notes": "Part of post-Ottoman distribution territory",
+          "sources": [
+            "SY18"
+          ]
+        },
+        {
+          "ottoman_script": "مصر",
+          "transliteration": "Mıṣır",
+          "modern_turkish": "Mısır",
+          "english": "Egypt",
+          "category": "country",
+          "notes": "Part of post-Ottoman distribution territory",
+          "sources": [
+            "SY18"
+          ]
+        },
+        {
+          "ottoman_script": "سوريه",
+          "transliteration": "Sûriye",
+          "modern_turkish": "Suriye",
+          "english": "Syria",
+          "category": "country",
+          "notes": "Part of post-Ottoman distribution territory",
+          "sources": [
+            "SY18"
+          ]
+        }
+      ]
+    },
+    "wartime_nationalist": {
+      "homer_alignment": null,
+      "terms": [
+        {
+          "ottoman_script": "جهاد",
+          "transliteration": "cihâd",
+          "modern_turkish": "cihat",
+          "english": "jihad / holy war",
+          "notes": "Declaration of jihad against Entente powers, November 1914. Filmed and screened as newsreel",
+          "sources": [
+            "SK67"
+          ]
+        },
+        {
+          "ottoman_script": "تظاهرات مليه",
+          "transliteration": "teẓâhürât-ı milliye",
+          "modern_turkish": "milli tezahürat",
+          "english": "national demonstrations",
+          "notes": "Nationalist demonstrations filmed and screened at Ali Efendi Cinema",
+          "sources": [
+            "SK67"
+          ]
+        },
+        {
+          "ottoman_script": "حرب عمومى",
+          "transliteration": "ḥarb-i 'umûmî",
+          "modern_turkish": "umumi harp",
+          "english": "World War / Great War",
+          "notes": "WWI. War footage screened at cinemas as newsreels",
+          "sources": [
+            "SK67"
+          ]
+        },
+        {
+          "ottoman_script": "ملى",
+          "transliteration": "millî",
+          "modern_turkish": "milli",
+          "english": "national",
+          "notes": "'Millî sînemâ' = national cinema; 'millî bir temâşâḫâne' = a national spectacle house. Nationalist framing of cinema ownership",
+          "sources": [
+            "SK67"
+          ]
+        }
+      ]
+    }
+  },
+  "homer_proposed_new_concepts": [
+    {
+      "concept": "Gender-segregated screening",
+      "scheme": "audiences",
+      "definition": "Performance scheduled exclusively for one gender, with separate times for men and women",
+      "justification": "Standard Ottoman/Turkish practice (attested F57); not in current HoMER vocabulary"
+    },
+    {
+      "concept": "Post-imperial distribution territory",
+      "scheme": "organizations",
+      "definition": "Commercial distribution zone following former imperial boundaries (e.g., Turkey–Greece–Egypt–Syria)",
+      "justification": "Documented in SY18; captures persistence of Ottoman-era trade networks"
+    },
+    {
+      "concept": "Entertainment periodical",
+      "scheme": "new_scheme_proposed",
+      "definition": "Periodical covering theatre, cinema, fine arts, and/or music as a combined cultural field",
+      "justification": "Ottoman cinema periodicals are often multi-art entertainment publications"
+    },
+    {
+      "concept": "Vertically integrated venue-distributor",
+      "scheme": "organizations",
+      "definition": "A venue that also controls distribution rights, functioning as both exhibitor and distributor",
+      "justification": "Attested for Majik Cinema (SY18)"
+    },
+    {
+      "concept": "National cinema venue",
+      "scheme": "venues",
+      "definition": "Cinema explicitly framed as nationally-owned and operated, in contrast to foreign-owned venues",
+      "justification": "Ali Efendi Cinema described as 'millî bir temâşâḫâne' in SK67. Nationalist cinema ownership discourse"
+    },
+    {
+      "concept": "Wartime newsreel screening",
+      "scheme": "venues or audiences",
+      "definition": "Screening of filmed war footage and nationalist demonstrations as cinema programming",
+      "justification": "Documented in SK67 (1914). War footage as cinema content and nationalist mobilization tool"
+    }
+  ],
+  "external_sources": [
+    {
+      "code": "GKM",
+      "reference": "Gökmen, Başlangıçtan 1950'ye Kadar Sinema Tarihi, 'Eski İstanbul Sinemaları' listesi",
+      "note": "Envanter dökümü: documentation/Gokmen_Istanbul_Salon_Envanteri_v1.0_13112026.csv. Gökmen bu korpustaki bazı sürelileri (Sinema Postası 1923, Sinema Yıldızı 1924, Artistik Sinema 1926) kaynak olarak kullanır; bağımsız doğrulama sayılmamalı."
+    }
+  ]
+}

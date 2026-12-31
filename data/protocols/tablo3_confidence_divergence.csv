@@ -1,0 +1,8 @@
+﻿source_line;subject;subject_type;object;confidence;Film ölçütü;Yüksek güven
+32;[Fî Nîs] (comedy);film;Efrâ/Opera(?) Sineması;moderate;1;0
+34;Ossi Oswalda;film_personnel;Efrâ/Opera(?) Sineması;strong;0;1
+36;Mâtilde;film;Efrâ/Opera(?) Sineması;moderate;1;0
+41;[Kîm Dormusı] (Pierre Benoit's work);film;Melek Sineması;moderate;1;0
+43;Raquel Meller;film_personnel;Melek Sineması;strong;0;1
+44;Les Misérables (Sefîle);film;Aurora Sineması;strong;1;1
+48;Comédie-Française;institution;Frânse Tiyâtrosu (French Theatre);strong;0;1

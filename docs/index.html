@@ -1,0 +1,1513 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ottoman Cinema Press (OCP) v1.0 — Multi-Scale, Epistemically Audited Dataset (1896–1928)</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%2314383d'/><text x='16' y='22' text-anchor='middle' font-family='Georgia,serif' font-size='15' font-weight='bold' fill='%23f2cf8d'>OCP</text></svg>">
+  <meta name="description" content="Ottoman Cinema Press (OCP) v1.0: A multi-scale, epistemically audited Digital Humanities dataset for early cinema history in Istanbul and the late Ottoman Empire (1896–1928).">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+  <style>
+    :root {
+      --bg: #f6f2e8;
+      --paper: #fdfbf6;
+      --ink: #172a2e;
+      --muted: #556568;
+      --teal: #14383d;
+      --teal-soft: #e6f0ef;
+      --vermilion: #a13b27;
+      --vermilion-soft: #faeae6;
+      --gold: #9a6e22;
+      --gold-soft: #faf3e1;
+      --line: #d9d0be;
+      --shadow: 0 4px 18px rgba(20, 56, 61, 0.06);
+      --radius: 10px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-size: 15px;
+      line-height: 1.6;
+    }
+    h1, h2, h3, .serif {
+      font-family: 'Playfair Display', Georgia, serif;
+      letter-spacing: -0.01em;
+    }
+    a { color: var(--teal); }
+    a:hover { color: var(--vermilion); }
+
+    /* Top Masthead */
+    .topbar {
+      background: var(--teal);
+      color: #f6f2e8;
+      font-size: 13px;
+      border-bottom: 3px solid var(--gold);
+    }
+    .topbar-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 10px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .badge-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      background: rgba(255,255,255,0.12);
+      color: #fdfbf6;
+    }
+    .pill.gold { background: var(--gold); color: #fff; }
+    .lang-toggle {
+      display: inline-flex;
+      border: 1px solid rgba(255,255,255,0.3);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+    .lang-toggle button {
+      border: 0;
+      background: transparent;
+      color: #f6f2e8;
+      padding: 4px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .lang-toggle button.active { background: #f6f2e8; color: var(--teal); }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #102e32 0%, #19454b 60%, #26413c 100%);
+      color: #fdfbf6;
+      padding: 42px 24px 36px;
+      border-bottom: 1px solid var(--line);
+    }
+    .hero-inner { max-width: 1320px; margin: 0 auto; }
+    .kicker {
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      font-size: 12px;
+      color: #f2cf8d;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .hero h1 {
+      font-size: clamp(30px, 4.4vw, 50px);
+      line-height: 1.1;
+      margin: 0 0 12px;
+      color: #fff;
+    }
+    .hero h1 em { color: #f2cf8d; font-weight: 500; }
+    .hero-lead {
+      max-width: 860px;
+      font-size: 16px;
+      color: rgba(253, 251, 246, 0.9);
+      margin: 0 0 22px;
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 16px;
+      border-radius: 7px;
+      font-size: 13.5px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.15s ease;
+    }
+    .btn-primary { background: var(--vermilion); color: #fff; }
+    .btn-primary:hover { background: #852e1d; color: #fff; }
+    .btn-ghost { background: rgba(255,255,255,0.1); color: #fff; border-color: rgba(255,255,255,0.28); }
+    .btn-ghost:hover { background: rgba(255,255,255,0.2); color: #fff; }
+    .btn-outline { background: var(--paper); color: var(--teal); border-color: var(--line); }
+    .btn-outline:hover { border-color: var(--teal); background: var(--teal-soft); }
+
+    /* Sticky Tab Navigation */
+    .tabs-bar {
+      position: sticky;
+      top: 0;
+      z-index: 900;
+      background: rgba(253, 251, 246, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
+      box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+    }
+    .tabs-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 0 20px;
+      display: flex;
+      gap: 4px;
+      overflow-x: auto;
+    }
+    .tab-btn {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 600;
+      padding: 14px 16px;
+      cursor: pointer;
+      white-space: nowrap;
+      border-bottom: 3px solid transparent;
+      transition: color 0.15s, border-color 0.15s;
+    }
+    .tab-btn:hover { color: var(--ink); }
+    .tab-btn.active { color: var(--vermilion); border-bottom-color: var(--vermilion); }
+
+    /* Main Layout */
+    .container { max-width: 1320px; margin: 0 auto; padding: 28px 24px 60px; }
+    .panel { display: none; }
+    .panel.active { display: block; animation: fadeIn 0.2s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+
+    /* Cards & Grids */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+      gap: 14px;
+      margin-bottom: 26px;
+    }
+    .kpi {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-top: 3px solid var(--teal);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      box-shadow: var(--shadow);
+    }
+    .kpi.accent { border-top-color: var(--vermilion); }
+    .kpi.gold { border-top-color: var(--gold); }
+    .kpi-num { font-family: 'Playfair Display', Georgia, serif; font-size: 30px; font-weight: 700; color: var(--teal); line-height: 1.1; }
+    .kpi.accent .kpi-num { color: var(--vermilion); }
+    .kpi-label { font-size: 12.5px; font-weight: 600; color: var(--ink); margin-top: 5px; }
+    .kpi-sub { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+
+    .card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow);
+    }
+    .card h2 { margin: 0 0 10px; font-size: 24px; color: var(--teal); }
+    .card h3 { margin: 18px 0 8px; font-size: 18px; color: var(--ink); }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 18px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 16px; }
+
+    .callout {
+      border-left: 4px solid var(--vermilion);
+      background: var(--vermilion-soft);
+      padding: 14px 16px;
+      border-radius: 0 8px 8px 0;
+      margin: 14px 0;
+      font-size: 14px;
+    }
+    .callout.teal { border-left-color: var(--teal); background: var(--teal-soft); }
+    .callout.gold { border-left-color: var(--gold); background: var(--gold-soft); }
+
+    /* Tags & Decision Chips */
+    .tag {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .tag-keep { background: #e1f2e4; color: #1d5a29; }
+    .tag-correct { background: #fde4e1; color: #9c2317; }
+    .tag-scope { background: #fdf1d6; color: #85570d; }
+    .tag-withdraw { background: #f3d7e4; color: #7e1c4a; }
+    .tag-broader { background: #e2ecf7; color: #1d4a7a; }
+    .tag-contextual { background: #ece5f8; color: #4c2b85; }
+    .tag-local { background: #eceae3; color: #48463e; }
+    .tag-pending { background: #fff3cd; color: #7a5800; border: 1px solid #e6cb7a; }
+    .tag-verified { background: #d9f0e4; color: #155736; }
+    .tag-missing { background: #f7dfdf; color: #8c2626; }
+
+    /* Controls & Tables */
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin: 14px 0;
+    }
+    .controls input, .controls select {
+      padding: 8px 12px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: #fff;
+      font-size: 13.5px;
+      color: var(--ink);
+    }
+    .controls input[type="search"] { min-width: 240px; flex: 1; max-width: 420px; }
+    .chip-group { display: flex; flex-wrap: wrap; gap: 6px; }
+    .chip {
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: #fff;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .chip.active, .chip:hover { background: var(--teal); color: #fff; border-color: var(--teal); }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+    th {
+      background: #efeadd;
+      color: var(--teal);
+      text-align: left;
+      padding: 10px 11px;
+      font-weight: 700;
+      border-bottom: 2px solid var(--line);
+      white-space: nowrap;
+    }
+    td {
+      padding: 9px 11px;
+      border-bottom: 1px solid #ece6d9;
+      vertical-align: top;
+    }
+    tr:hover td { background: #faf8f2; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; }
+    .rtl { direction: rtl; font-size: 16px; font-family: 'Geeza Pro', 'Amiri', serif; }
+
+    /* Timeline Chart */
+    .timeline { display: flex; flex-direction: column; gap: 7px; margin: 14px 0; }
+    .tl-row { display: grid; grid-template-columns: 230px 1fr 78px; gap: 10px; align-items: center; font-size: 13px; }
+    .tl-track { position: relative; height: 22px; background: #efeadd; border-radius: 4px; overflow: hidden; }
+    .tl-bar {
+      position: absolute;
+      top: 3px;
+      bottom: 3px;
+      border-radius: 3px;
+      background: var(--teal);
+      min-width: 10px;
+    }
+    .tl-bar.missing { background: repeating-linear-gradient(45deg, #c66, #c66 4px, #a44 4px, #a44 8px); }
+    .tl-bar.pilot { background: var(--vermilion); }
+    .tl-axis { display: grid; grid-template-columns: 230px 1fr 78px; gap: 10px; font-size: 11px; color: var(--muted); margin-bottom: 4px; }
+    .tl-years { display: flex; justify-content: space-between; }
+
+    /* Pilot iframe */
+    .pilot-frame {
+      width: 100%;
+      height: 760px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #f7f4eb;
+    }
+
+    /* Map */
+    #map {
+      width: 100%;
+      height: 480px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      z-index: 1;
+    }
+
+    /* IIIF Visual Gallery Strip */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 14px;
+      margin-top: 14px;
+    }
+    .gal-card {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .gal-card:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+    .gal-thumb {
+      height: 155px;
+      background: #ebe5d6;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .gal-thumb img { width: 100%; height: 100%; object-fit: cover; }
+    .gal-body { padding: 11px 12px; font-size: 12.5px; flex: 1; display: flex; flex-direction: column; gap: 5px; }
+    .gal-title { font-weight: 700; color: var(--teal); line-height: 1.3; }
+
+    /* Download & Citation */
+    pre.cite-box {
+      background: #172a2e;
+      color: #f4efe3;
+      padding: 15px;
+      border-radius: 8px;
+      overflow-x: auto;
+      font-size: 12.5px;
+      line-height: 1.5;
+      margin: 8px 0 14px;
+    }
+    .dl-card {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .pager { display: flex; align-items: center; gap: 10px; margin-top: 12px; font-size: 13px; }
+    .pager button { padding: 5px 11px; border: 1px solid var(--line); background: #fff; border-radius: 5px; cursor: pointer; }
+    .pager button:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    footer.site-footer {
+      border-top: 1px solid var(--line);
+      background: var(--paper);
+      padding: 26px 24px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .footer-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    @media (max-width: 760px) {
+      .tl-row, .tl-axis { grid-template-columns: 140px 1fr 56px; }
+      .pilot-frame { height: 540px; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="badge-row">
+      <span class="pill gold">Open Research Ecosystem · Method at the Periphery</span>
+      <span class="pill">v1.0.0 · 1896–1928</span>
+      <a class="pill" href="https://doi.org/10.5281/zenodo.25715652" target="_blank" rel="noopener" style="text-decoration:none">DOI: 10.5281/zenodo.25715652 ↗</a>
+      <span class="pill">Frictionless Data · HoMER Aligned</span>
+    </div>
+    <div class="badge-row">
+      <a href="https://github.com/ayhauy/ottoman-cinema-press" target="_blank" rel="noopener" style="color:#f2cf8d;text-decoration:none;font-weight:600">GitHub ↗</a>
+      <div class="lang-toggle" role="group" aria-label="Language switch">
+        <button id="btn-en" class="active" onclick="setLang('en')">EN</button>
+        <button id="btn-tr" onclick="setLang('tr')">TR</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="kicker" data-en="OTTOMAN CINEMA PRESS (OCP) · OPEN DIGITAL HUMANITIES DATASET" data-tr="OTTOMAN CINEMA PRESS (OCP) · AÇIK DİJİTAL İNSANBİLİMLERİ VERİ SETİ">OTTOMAN CINEMA PRESS (OCP) · OPEN DIGITAL HUMANITIES DATASET</div>
+    <h1>Ottoman Cinema Press <em>(1896–1928)</em></h1>
+    <p class="hero-lead"
+       data-en="A multi-scale, epistemically audited resource dataset uniting a block-coordinate pilot critical edition of Sinema Haberleri No. 67 (1914), HoMER Network Vocabulary alignment, LLM hallucination auditing, a 16-periodical Ottoman cinema press corpus, a 1924 multi-venue programme matrix, and cross-archival BnF Gallica, La Turquie, and BOA/BCA catalogs."
+       data-tr="Sinema Haberleri No. 67 (1914) blok-koordinatlı pilot kritik edisyonunu, HoMER Network Vocabulary terim hizalamasını, LLM halüsinasyon denetimini, 16 süreli yayınlık Osmanlı sinema basını envanterini, 1924 çok salonlu program matrisini ve BnF Gallica, La Turquie ile BOA/BCA arşiv kataloglarını birleştiren çok ölçekli, epistemik denetimli veri seti.">
+      A multi-scale, epistemically audited resource dataset uniting a block-coordinate pilot critical edition of <em>Sinema Haberleri</em> No. 67 (1914), HoMER Network Vocabulary alignment, LLM hallucination auditing, a 16-periodical Ottoman cinema press corpus, a 1924 multi-venue programme matrix, and cross-archival BnF Gallica, <em>La Turquie</em>, and BOA/BCA catalogs.
+    </p>
+    <div class="hero-actions">
+      <button class="btn btn-primary" onclick="switchTab('pilot')" data-en="Inspect Pilot Edition & Audit" data-tr="Pilot Edisyon & Denetimi İncele">Inspect Pilot Edition &amp; Audit</button>
+      <button class="btn btn-ghost" onclick="switchTab('archives')" data-en="Explore Istanbul Map & Archives" data-tr="İstanbul Haritası & Arşivleri Tara">Explore Istanbul Map &amp; Archives</button>
+      <button class="btn btn-ghost" onclick="switchTab('download')" data-en="Download Data & Cite" data-tr="Veriyi İndir & Atıf Yap">Download Data &amp; Cite</button>
+      <a class="btn btn-ghost" href="https://github.com/ayhauy/ottoman-cinema-press" target="_blank" rel="noopener">GitHub Repository ↗</a>
+    </div>
+  </div>
+</header>
+
+<nav class="tabs-bar" aria-label="Portal sections">
+  <div class="tabs-inner">
+    <button class="tab-btn active" data-tab="overview" onclick="switchTab('overview')" data-en="1. Overview & Impact" data-tr="1. Genel Bakış & Etki">1. Overview &amp; Impact</button>
+    <button class="tab-btn" data-tab="pilot" onclick="switchTab('pilot')" data-en="2. Pilot Edition (SH-1-67) & Audit" data-tr="2. Pilot Edisyon (SH-1-67) & Denetim">2. Pilot Edition (SH-1-67) &amp; Audit</button>
+    <button class="tab-btn" data-tab="corpus" onclick="switchTab('corpus')" data-en="3. Periodicals Corpus (1914–1928)" data-tr="3. Süreli Yayınlar Külliyatı (1914–1928)">3. Periodicals Corpus (1914–1928)</button>
+    <button class="tab-btn" data-tab="archives" onclick="switchTab('archives')" data-en="4. Cross-Archive Explorer & Map" data-tr="4. Çapraz Arşiv Tarayıcı & Harita">4. Cross-Archive Explorer &amp; Map</button>
+    <button class="tab-btn" data-tab="download" onclick="switchTab('download')" data-en="5. Download, Protocols & Collaborate" data-tr="5. İndir, Protokoller & İşbirliği">5. Download, Protocols &amp; Collaborate</button>
+  </div>
+</nav>
+
+<main class="container">
+
+  <!-- ======================= TAB 1: OVERVIEW ======================= -->
+  <section id="tab-overview" class="panel active">
+    <div class="kpi-grid" id="kpi-grid">
+      <div class="kpi accent"><div class="kpi-num" id="kpi-total">2,323</div><div class="kpi-label" data-en="Audited Structured Rows" data-tr="Denetimli Yapılandırılmış Satır">Audited Structured Rows</div><div class="kpi-sub">1896–1928 · 4 evidentiary scales</div></div>
+      <div class="kpi"><div class="kpi-num" id="kpi-per">16</div><div class="kpi-label" data-en="Ottoman Cinema Periodicals" data-tr="Osmanlı Sinema Süreli Yayını">Ottoman Cinema Periodicals</div><div class="kpi-sub">13 local + 3 documented gaps · 216 SHA-256 files</div></div>
+      <div class="kpi gold"><div class="kpi-num" id="kpi-audit">58 + 15</div><div class="kpi-label" data-en="OCV–HoMER & OCP Decisions" data-tr="OCV–HoMER & OCP Kararı">OCV–HoMER &amp; OCP Decisions</div><div class="kpi-sub">Controlled vocab + LLM hallucination audit</div></div>
+      <div class="kpi"><div class="kpi-num" id="kpi-venues">45</div><div class="kpi-label" data-en="Cross-Linked Istanbul Venues" data-tr="Çapraz Bağlı İstanbul Mekânı">Cross-Linked Istanbul Venues</div><div class="kpi-sub">GeoJSON · explicit coord_precision</div></div>
+      <div class="kpi"><div class="kpi-num" id="kpi-sr">138</div><div class="kpi-label" data-en="1924 Programme Entries" data-tr="1924 Program Kaydı">1924 Programme Entries</div><div class="kpi-sub">Sinema Rehberi · 23 venues · 6 days</div></div>
+      <div class="kpi"><div class="kpi-num" id="kpi-macro">1,767</div><div class="kpi-label" data-en="Cross-Archival Catalog Rows" data-tr="Çapraz Arşiv Katalog Kaydı">Cross-Archival Catalog Rows</div><div class="kpi-sub">552 Gallica · 90 La Turquie · 1,125 BOA/BCA</div></div>
+    </div>
+
+    <div class="card">
+      <h2 data-en="Why Epistemic Auditing Matters for Ottoman Film History" data-tr="Osmanlı Film Tarihi İçin Epistemik Denetim Neden Kritik?">Why Epistemic Auditing Matters for Ottoman Film History</h2>
+      <p data-en="Early cinema scholarship in Turkey and the post-Ottoman Mediterranean faces a dual challenge: sources are scattered across Arabic-script periodicals, bilingual Ottoman–French trade magazines, Francophone Levant newspapers, and three-calendar Ottoman/Republican state archives (Hijri, Rumi, Gregorian), while modern LLM/OCR pipelines routinely hallucinate place names, misread single Arabic-script diacritics, and flatten promotional ads into 'facts'."
+         data-tr="Türkiye ve Osmanlı sonrası Akdeniz'de erken sinema tarihçiliği çifte bir zorlukla karşı karşıyadır: kaynaklar Arap harfli Osmanlıca süreli yayınlar, iki dilli dergiler, Frankofon Levant gazeteleri ve üç takvimli (Hicri, Rumi, Miladi) devlet arşivleri arasında dağınıktır; buna karşılık modern LLM/OCR boru hatları yer adlarını uydurmakta, tek noktalı Osmanlıca harfleri karıştırmakta ve reklamları 'olgu'ya dönüştürmektedir.">
+        Early cinema scholarship in Turkey and the post-Ottoman Mediterranean faces a dual challenge: sources are scattered across Arabic-script periodicals, bilingual Ottoman–French trade magazines, Francophone Levant newspapers, and three-calendar Ottoman/Republican state archives (Hijri, Rumi, Gregorian), while modern LLM/OCR pipelines routinely hallucinate place names, misread single Arabic-script diacritics, and flatten promotional ads into "facts".
+      </p>
+
+      <div class="callout">
+        <strong data-en="Five Non-Negotiable Epistemic Rules Enforced Across OCP v1.0:" data-tr="OCP v1.0 Boyunca Uygulanan Beş Temel Epistemik Kural:">Five Non-Negotiable Epistemic Rules Enforced Across OCP v1.0:</strong>
+        <ol style="margin:8px 0 0;padding-left:20px">
+          <li><strong>Advertised / Promised ≠ Actual Screening:</strong> <em>Sinema Haberleri</em> No. 67 (Block <code>B07</code>) itself prints a disclaimer reserving management's right to alter the programme. All programme tables are coded <code>reported_programme</code> or <code>promised_screening</code> (<code>actual_screening_verified=false</code>).</li>
+          <li><strong>Editorial Appraisal ≠ Measured Fact:</strong> Praise such as <em>"millî bir temâşâhâne"</em> or <em>"salonu erkenden doluyor"</em> is tagged <code>appraisal</code> / <code>competition_rhetoric</code>, never box-office or market-network fact.</li>
+          <li><strong>No Premature Entity Resolution:</strong> Initials (<code>M. Kemâl</code>), phonetic variants (<code>Mösyö Mordo</code>), and operator vs. venue building distinctions remain unmerged until independent authority proof exists.</li>
+          <li><strong>Visible Uncertainty &amp; <code>review: pending</code>:</strong> Specialist verification status, <code>uncertain_reading</code> flags, and <code>coord_precision</code> (<code>street_approx</code> / <code>district_centroid</code>) are exposed openly in every table.</li>
+          <li><strong>Critical Interoperability with HoMER:</strong> Instead of forcing non-Western Ottoman terms into Eurocentric categories, <code>ocv_homer_alignment.csv</code> documents <code>Broader</code>, <code>Contextual</code>, and <code>Withdraw</code> decisions alongside local Ottoman concepts.</li>
+        </ol>
+      </div>
+
+      <h3 data-en="Signature LLM Hallucinations Caught by Visual Epistemic Auditing (SH-1-67)" data-tr="Görsel Epistemik Denetimle Yakalanan Üç Örnek LLM Halüsinasyonu (SH-1-67)">Signature LLM Hallucinations Caught by Visual Epistemic Auditing (SH-1-67)</h3>
+      <div class="grid-3">
+        <div class="callout gold" style="margin:0">
+          <div><span class="tag tag-correct">OCP-001 · Correct</span></div>
+          <p style="margin:8px 0 0"><strong>Invented "Bahçekapı" Location:</strong> LLM extracted <code>Ali Efendi Sineması — located_in — Bahçekapı</code> with <em>strong</em> confidence. Visual inspection confirms the opening sentence actually reads <em>"Pâyitahtımızda, sevgili İstanbulumuzda"</em>; the venue's Bâbıâli Caddesi address appears separately on scan 2 (<code>B01</code>).</p>
+        </div>
+        <div class="callout gold" style="margin:0">
+          <div><span class="tag tag-correct">OCP-012 · Correct</span></div>
+          <p style="margin:8px 0 0"><strong>"Vodayna (?)" → Budapest:</strong> Model misread the European laboratory destination of the Ayastefanos monument film reels as unidentified <em>"Vodayna"</em>. Visual audit confirms <strong>Budapeşte</strong> (Budapest) for film developing (<em>développement</em>), while keeping return &amp; screening unverified.</p>
+        </div>
+        <div class="callout gold" style="margin:0">
+          <div><span class="tag tag-correct">OCP-013 · Correct</span></div>
+          <p style="margin:8px 0 0"><strong>One-Dot Misread (<em>şerîki</em> vs. <em>şerîti</em>):</strong> Misreading شريكى (<em>şerîki</em>, "partner") as شريطى (<em>şerîti</em>, "reel") led the LLM to invent a commissioning claim. Visual audit restores <strong>partnership</strong> between camera operator Ali Fuad Bey and Ali Efendi Cinema.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 data-en="Multi-Scale Dataset Architecture" data-tr="Çok Ölçekli Veri Seti Mimarisi">Multi-Scale Dataset Architecture</h2>
+      <div class="grid-2">
+        <div class="dl-card">
+          <div>
+            <span class="tag tag-verified">Scale 1 · Micro</span>
+            <h3 style="margin-top:8px">Pilot Critical Edition (<code>SH-1-67</code>)</h3>
+            <p style="margin:0;color:var(--muted)"><em>Sinema Haberleri</em> No. 67 (9 Dec 1914): 20 <code>xyxy</code>-anchored blocks (transliteration, modern TR, EN, notes), 11 announced programme items, 4 tariff tiers, 58 OCV–HoMER candidates, and 15 OCP AI-audit records preserved verbatim.</p>
+          </div>
+          <button class="btn btn-outline" onclick="switchTab('pilot')">Open SH-1-67 &amp; Audit →</button>
+        </div>
+        <div class="dl-card">
+          <div>
+            <span class="tag tag-broader">Scale 2 · Meso</span>
+            <h3 style="margin-top:8px">Periodicals Corpus &amp; 1924 Programmes</h3>
+            <p style="margin:0;color:var(--muted)">16 catalogued Ottoman/bilingual cinema periodicals (1914–1928, including 3 documented gaps), 216 SHA-256 audited archive files (zero institutional PDFs redistributed), and 138 venue-day entries from <em>Sinema Rehberi</em> (19–25 April 1924).</p>
+          </div>
+          <button class="btn btn-outline" onclick="switchTab('corpus')">Explore Periodicals Corpus →</button>
+        </div>
+        <div class="dl-card">
+          <div>
+            <span class="tag tag-contextual">Scale 3 · Spatial</span>
+            <h3 style="margin-top:8px">Cross-Linked Istanbul Venues (GeoJSON)</h3>
+            <p style="margin:0;color:var(--muted)">45 Istanbul screening venues (1896–1928) unifying <code>SH-1-67</code>, <em>Sinema Rehberi</em> 1924, <em>La Turquie</em>, Gallica, and BOA/BCA — with multilingual name variants and explicit <code>street_approx</code> / <code>district_centroid</code> precision labels.</p>
+          </div>
+          <button class="btn btn-outline" onclick="switchTab('archives')">Open Interactive Map →</button>
+        </div>
+        <div class="dl-card">
+          <div>
+            <span class="tag tag-scope">Scale 4 · Macro</span>
+            <h3 style="margin-top:8px">Tri-Archival Discovery Catalogs</h3>
+            <p style="margin:0;color:var(--muted)">552 BnF Gallica Francophone press records (with clickable IIIF thumbnails), 90 <em>La Turquie</em> (1908–1911) entries (18 visually verified clippings), and 1,125 BOA/BCA Ottoman &amp; Republican state archival abstracts.</p>
+          </div>
+          <button class="btn btn-outline" onclick="switchTab('archives')">Search Macro Archives →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= TAB 2: PILOT SH-1-67 ======================= -->
+  <section id="tab-pilot" class="panel">
+    <div class="card">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px">
+        <div>
+          <h2 style="margin-bottom:4px" data-en="Pilot Critical Edition: Sinema Haberleri No. 67 (9 December 1914)" data-tr="Pilot Kritik Edisyon: Sinema Haberleri No. 67 (9 Aralık 1914)">Pilot Critical Edition: <em>Sinema Haberleri</em> No. 67 (9 December 1914)</h2>
+          <p style="margin:0;color:var(--muted)">Interactive block-coordinate reader (<code>SH-1-67</code> · <code>D173</code>) with Ottoman transliteration, modern Turkish, English translation, crop/full-page canvas zoom, and uncertain-reading filter.</p>
+        </div>
+        <a class="btn btn-primary" href="./pilot_sh67.html" target="_blank" rel="noopener">Open Fullscreen Reader ↗</a>
+      </div>
+      <div class="callout teal" style="margin-top:14px">
+        <strong>Rights &amp; Provenance Notice (<code>D173</code>):</strong> The underlying 1914 Ottoman newspaper print is over 110 years old. Digital scan <code>D173</code> derives from a private research copy; printed page numbers and physical completeness remain unverified, and all blocks carry <code>review: pending</code> awaiting final specialist sign-off.
+      </div>
+      <iframe class="pilot-frame" src="./pilot_sh67.html" title="Sinema Haberleri No. 67 Interactive Critical Edition" loading="lazy"></iframe>
+    </div>
+
+    <div class="card">
+      <h2>OCP Epistemic AI-Extraction Audit (15 Decisions)</h2>
+      <p style="color:var(--muted);margin-top:0">Auditing LLM-extracted relations (<code>V1-A</code>) against the visual scan of <em>Sinema Haberleri</em> No. 67. All rows retain <code>human_review: pending</code>.</p>
+      <div class="controls">
+        <div class="chip-group" id="ocp-chips">
+          <button class="chip active" onclick="filterOcp('ALL', this)">All (15)</button>
+          <button class="chip" onclick="filterOcp('Keep', this)">Keep (7)</button>
+          <button class="chip" onclick="filterOcp('Scope', this)">Scope (5)</button>
+          <button class="chip" onclick="filterOcp('Correct', this)">Correct (3)</button>
+        </div>
+        <input type="search" id="ocp-search" placeholder="Search subject, object, rationale..." oninput="renderOcpTable()">
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Decision</th>
+              <th>LLM Extracted Triple (Conf.)</th>
+              <th>Audited Category</th>
+              <th>Epistemic Rationale (EN / TR)</th>
+              <th>Human</th>
+            </tr>
+          </thead>
+          <tbody id="ocp-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>OCV ↔ HoMER Network Vocabulary Alignment (58 Candidates)</h2>
+      <p style="color:var(--muted);margin-top:0">Critical alignment of Ottoman cinema terminology (<code>OCV</code>) with the <a href="https://homernetwork.github.io/vocabulary/" target="_blank" rel="noopener">HoMER Controlled Vocabulary</a>. Note: these are candidate records, not corpus-wide lexical frequency counts.</p>
+      <div class="controls">
+        <div class="chip-group" id="ocv-chips">
+          <button class="chip active" onclick="filterOcv('ALL', this)">All (58)</button>
+          <button class="chip" onclick="filterOcv('Broader', this)">Broader (2)</button>
+          <button class="chip" onclick="filterOcv('Contextual', this)">Contextual (1)</button>
+          <button class="chip" onclick="filterOcv('Withdraw', this)">Withdraw (3)</button>
+          <button class="chip" onclick="filterOcv('Proper name', this)">Proper name (5)</button>
+          <button class="chip" onclick="filterOcv('Local role', this)">Local role (3)</button>
+          <button class="chip" onclick="filterOcv('Local record', this)">Local record (44)</button>
+        </div>
+        <input type="search" id="ocv-search" placeholder="Filter Ottoman form, English gloss, HoMER URI..." oninput="renderOcvTable()">
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>OCV ID</th>
+              <th>Ottoman / Translit</th>
+              <th>Modern TR / English</th>
+              <th>Decision</th>
+              <th>Prior → Audited HoMER</th>
+              <th>Rationale &amp; Sigla</th>
+            </tr>
+          </thead>
+          <tbody id="ocv-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= TAB 3: PERIODICALS CORPUS ======================= -->
+  <section id="tab-corpus" class="panel">
+    <div class="card">
+      <h2 data-en="Ottoman & Early Republican Cinema Periodicals Timeline (1914–1928)" data-tr="Osmanlı & Erken Cumhuriyet Sinema Süreli Yayınları Zaman Çizelgesi (1914–1928)">Ottoman &amp; Early Republican Cinema Periodicals Timeline (1914–1928)</h2>
+      <p style="color:var(--muted);margin-top:0">All 16 known Turkish / bilingual cinema periodicals from 7 May 1914 (<em>Türk Sineması / Cinéma-Turc</em>) to the 1928 Alphabet Reform. Dashed crimson bars explicitly document archival gaps missing from the local scan collection.</p>
+      <div style="display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;margin-bottom:10px">
+        <span><span style="display:inline-block;width:14px;height:10px;background:var(--vermilion);border-radius:2px;margin-right:5px"></span>Pilot Critical Edition (<code>SH-1-67</code>)</span>
+        <span><span style="display:inline-block;width:14px;height:10px;background:var(--teal);border-radius:2px;margin-right:5px"></span>Present in Local Scan Archive (metadata &amp; SHA-256 audited; raw PDFs not redistributed)</span>
+        <span><span style="display:inline-block;width:14px;height:10px;background:repeating-linear-gradient(45deg,#c66,#c66 3px,#a44 3px,#a44 6px);border-radius:2px;margin-right:5px"></span>Documented Archival Gap (Missing Locally)</span>
+      </div>
+      <div class="tl-axis">
+        <div>Periodical</div>
+        <div class="tl-years"><span>1914</span><span>1916</span><span>1918</span><span>1920</span><span>1922</span><span>1924</span><span>1926</span><span>1928</span></div>
+        <div style="text-align:right">Span</div>
+      </div>
+      <div class="timeline" id="per-timeline"></div>
+    </div>
+
+    <div class="card">
+      <h2>Master Periodicals Registry (16 Titles · 216 Audited Local Files)</h2>
+      <div class="controls">
+        <div class="chip-group" id="per-chips">
+          <button class="chip active" onclick="filterPer('ALL', this)">All (16)</button>
+          <button class="chip" onclick="filterPer('present_in_local_collection', this)">Local Collection (13)</button>
+          <button class="chip" onclick="filterPer('missing_in_local_collection', this)">Documented Gaps (3)</button>
+          <button class="chip" onclick="filterPer('bilingual', this)">Bilingual OT/FR</button>
+        </div>
+        <input type="search" id="per-search" placeholder="Search title, editor, call number, venue..." oninput="renderPerTable()">
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Title (OT / FR)</th>
+              <th>Years</th>
+              <th>Languages</th>
+              <th>Status &amp; Files</th>
+              <th>Institution &amp; Call Number</th>
+              <th>Epistemic / Bibliographic Notes</th>
+            </tr>
+          </thead>
+          <tbody id="per-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><em>Sinema Rehberi</em> (19–25 April 1924) — Multi-Venue Programme Matrix</h2>
+      <p style="color:var(--muted);margin-top:0">138 venue-day entries transcribed from the 6 surviving Ramadan front covers of <em>Sinema Rehberi</em> (Millî Kütüphane <code>1974 SB 284</code>, Nos. 14–18 &amp; 20; No. 19 absent).</p>
+      <div class="callout gold">
+        <strong>Epistemic Label:</strong> Every row is explicitly tagged <code>claim_type=reported_programme</code>, <code>actual_screening_verified=false</code>, and <code>review_status=pending</code>. Uncertain orthography is flagged with <code>[?]</code>.
+      </div>
+      <div class="controls">
+        <select id="sr-date" onchange="renderSrTable()">
+          <option value="ALL">All 6 Surviving Dates (19–25 Apr 1924)</option>
+          <option value="1924-04-19">No. 14 · 1924-04-19 (Sat)</option>
+          <option value="1924-04-20">No. 15 · 1924-04-20 (Sun)</option>
+          <option value="1924-04-21">No. 16 · 1924-04-21 (Mon)</option>
+          <option value="1924-04-22">No. 17 · 1924-04-22 (Tue)</option>
+          <option value="1924-04-23">No. 18 · 1924-04-23 (Wed)</option>
+          <option value="1924-04-25">No. 20 · 1924-04-25 (Fri)</option>
+        </select>
+        <select id="sr-venue" onchange="renderSrTable()">
+          <option value="ALL">All 23 Venues</option>
+        </select>
+        <input type="search" id="sr-search" placeholder="Search film title (e.g. Şarlo, Koenigsmark, Boğaziçi)..." oninput="renderSrTable()">
+        <span id="sr-count" class="mono" style="color:var(--muted)"></span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Date / Issue</th>
+              <th>Venue (Printed)</th>
+              <th>District</th>
+              <th>Reported Programme</th>
+              <th>Parts / Format</th>
+              <th>Epistemic Note &amp; Status</th>
+            </tr>
+          </thead>
+          <tbody id="sr-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Standardized 67-Issue Holdings &amp; <em>Adopt-an-Issue</em> Registry (<code>OCP_Holdings.csv</code>)</h2>
+      <p style="color:var(--muted);margin-top:0">67 tracked issues across 12 series (50 <code>PDF var</code>, 15 <code>Bulunamadı</code> unlocated <em>Film</em> issues, 2 <code>Ek görsel</code>), cross-checked against Çimen, Alanka &amp; Değirmenci (2022) and Yılmaz (2021). Use any canonical ID to adopt an issue under <code>CONTRIBUTING.md</code>.</p>
+      <div class="controls">
+        <div class="chip-group" id="hold-chips">
+          <button class="chip active" onclick="filterHold('ALL', this)">All (67)</button>
+          <button class="chip" onclick="filterHold('PDF var', this)">PDF Match (50)</button>
+          <button class="chip" onclick="filterHold('Bulunamadı', this)">Unlocated (15)</button>
+          <button class="chip" onclick="filterHold('Ek görsel', this)">Visual Witness (2)</button>
+        </div>
+        <input type="search" id="hold-search" placeholder="Search issue ID (SH-1-67, F-1-57, SY-1-03), title, date..." oninput="renderHoldTable()">
+        <span id="hold-count" class="mono" style="color:var(--muted)"></span>
+      </div>
+      <div class="table-wrap" style="max-height:360px;overflow-y:auto">
+        <table>
+          <thead>
+            <tr>
+              <th>Issue ID</th>
+              <th>Series / Title</th>
+              <th>Date (ISO)</th>
+              <th>Status</th>
+              <th>Locator</th>
+              <th>OCV Links &amp; Notes</th>
+            </tr>
+          </thead>
+          <tbody id="hold-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Cross-Issue OCV Term Links (<code>OCV_Issue_Links.csv</code> · 25 Source-Line Anchors)</h2>
+      <p style="color:var(--muted);margin-top:0">Provisional crosswalk linking <code>SH-1-67</code>, <code>F-1-57</code> (incl. gendered audience addresses <code>OCV-0017</code> &amp; <code>OCV-0018</code>), <code>SY-1-03</code>, and <code>SM-1-01</code> to canonical OCV lexical IDs.</p>
+      <div class="table-wrap" style="max-height:320px;overflow-y:auto">
+        <table>
+          <thead>
+            <tr>
+              <th>Issue ID</th>
+              <th>Periodical &amp; Locator</th>
+              <th>Observed Form</th>
+              <th>OCV ID → Lexicon Form</th>
+              <th>Review Status</th>
+            </tr>
+          </thead>
+          <tbody id="ocvlinks-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= TAB 4: CROSS-ARCHIVE EXPLORER ======================= -->
+  <section id="tab-archives" class="panel">
+    <div class="card">
+      <h2>Cross-Linked Istanbul Cinema Venues Map (1896–1928 · 45 Venues)</h2>
+      <p style="color:var(--muted);margin-top:0">Unifying venues attested across <code>SH-1-67</code>, <em>Sinema Rehberi</em> (1924), <em>La Turquie</em> (1908–1911), BnF Gallica, and BOA/BCA State Archives.</p>
+      <div class="callout teal">
+        <strong>Cartographic Precision Notice:</strong> Coordinates represent <code>street_approx</code> or <code>district_centroid</code> historical approximations — never unverified cadastral footprints.
+      </div>
+      <div class="controls">
+        <div class="chip-group" id="map-chips">
+          <button class="chip active" onclick="filterMap('ALL', this)">All Layers (45)</button>
+          <button class="chip" onclick="filterMap('SR-1924', this)">Sinema Rehberi 1924</button>
+          <button class="chip" onclick="filterMap('La Turquie', this)">La Turquie 1908–11</button>
+          <button class="chip" onclick="filterMap('Gallica', this)">BnF Gallica</button>
+          <button class="chip" onclick="filterMap('BOA/BCA', this)">BOA / BCA</button>
+          <button class="chip" onclick="filterMap('SH-1-67', this)">SH-1-67</button>
+        </div>
+        <span id="map-count" class="mono" style="color:var(--muted)"></span>
+      </div>
+      <div id="map"></div>
+      <div class="table-wrap" style="margin-top:16px;max-height:320px;overflow-y:auto">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Canonical Name &amp; Variants</th>
+              <th>District</th>
+              <th>Category</th>
+              <th>Years</th>
+              <th>Source Layers</th>
+              <th>Precision</th>
+            </tr>
+          </thead>
+          <tbody id="venues-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>BnF Gallica &amp; <em>La Turquie</em> (1896–1928) — Verified IIIF Visual Clippings</h2>
+      <p style="color:var(--muted);margin-top:0">Click any thumbnail or link to inspect the original public-domain scan directly on BnF Gallica via permanent ARK / IIIF URLs. Showing visually verified highlights from <em>Le Stamboul</em> (12 Dec 1896, Salle Sponeck) and <em>La Turquie</em> (1908–1911).</p>
+      <div class="controls">
+        <div class="chip-group" id="gal-chips">
+          <button class="chip active" onclick="filterGallery('verified', this)">Visually Verified Highlights</button>
+          <button class="chip" onclick="filterGallery('laturquie_all', this)">All La Turquie (90)</button>
+          <button class="chip" onclick="filterGallery('gallica_all', this)">BnF Gallica Catalog (552)</button>
+        </div>
+        <input type="search" id="gal-search" placeholder="Search Sponeck, Weinberg, Pathé, Kadıköy, Péra..." oninput="renderGallery()">
+        <span id="gal-count" class="mono" style="color:var(--muted)"></span>
+      </div>
+      <div class="gallery-grid" id="gal-grid"></div>
+      <div class="pager" id="gal-pager"></div>
+    </div>
+
+    <div class="card">
+      <h2>Turkish State Archives (BOA &amp; BCA, 1896–1928) — 1,125 Catalog Abstracts</h2>
+      <p style="color:var(--muted);margin-top:0">Deduplicated catalog entries spanning Hijri (1313–1347), Rumi (1311–1344), and Gregorian (1896–1928) calendars across 1,073 Ottoman (BOA) and 52 Republican (BCA) dossiers. All rows are labeled <code>claim_type=archival_catalog_abstract</code> and <code>full_document_inspected=false</code>.</p>
+      <div class="controls">
+        <select id="boa-archive" onchange="boaPage=1;renderBoaTable()">
+          <option value="ALL">All Archives (1,125)</option>
+          <option value="BOA">BOA — Ottoman Archives (1,073)</option>
+          <option value="BCA">BCA — Republican Archives (52)</option>
+        </select>
+        <select id="boa-scope" onchange="boaPage=1;renderBoaTable()">
+          <option value="ALL">All Geographic Scopes</option>
+          <option value="Istanbul / Central Administration">Istanbul / Central Administration</option>
+          <option value="Provincial / External">Provincial / External</option>
+          <option value="Unspecified / General">Unspecified / General</option>
+        </select>
+        <input type="search" id="boa-search" placeholder="Search fonds (DH.EUM, ZB, Y.PRK, 030.18), venue, keyword..." oninput="boaPage=1;renderBoaTable()">
+        <span id="boa-count" class="mono" style="color:var(--muted)"></span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Archive</th>
+              <th>Est. Year</th>
+              <th>Original Date</th>
+              <th>Fonds / Locator</th>
+              <th>Scope</th>
+              <th>Catalog Abstract (TR)</th>
+            </tr>
+          </thead>
+          <tbody id="boa-tbody"></tbody>
+        </table>
+      </div>
+      <div class="pager" id="boa-pager"></div>
+    </div>
+  </section>
+
+  <!-- ======================= TAB 5: DOWNLOAD & CITE ======================= -->
+  <section id="tab-download" class="panel">
+    <div class="card">
+      <h2>Download Open Datasets &amp; Documentation (CC BY 4.0 / MIT)</h2>
+      <p style="color:var(--muted);margin-top:0">All links use relative paths directly inside the GitHub Pages release. No institutional raw PDFs are redistributed.</p>
+      <div class="grid-3">
+        <div class="dl-card">
+          <div>
+            <strong>Frictionless Data &amp; Metadata</strong>
+            <p style="font-size:13px;color:var(--muted);margin:6px 0">Machine-readable package descriptor, KPI summary, datasheet, codebook, and methodology.</p>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;font-size:13px">
+            <a href="./data/dataset_summary.json" download>dataset_summary.json</a> ·
+            <a href="https://github.com/ayhauy/ottoman-cinema-press/blob/main/datapackage.json" target="_blank" rel="noopener">datapackage.json</a> ·
+            <a href="https://github.com/ayhauy/ottoman-cinema-press/blob/main/docs/DATASHEET.md" target="_blank" rel="noopener">DATASHEET.md</a> ·
+            <a href="https://github.com/ayhauy/ottoman-cinema-press/blob/main/docs/CODEBOOK.md" target="_blank" rel="noopener">CODEBOOK.md</a> ·
+            <a href="https://github.com/ayhauy/ottoman-cinema-press/blob/main/docs/METHODOLOGY_EPISTEMIC_AUDIT.md" target="_blank" rel="noopener">METHODOLOGY.md</a>
+          </div>
+        </div>
+        <div class="dl-card">
+          <div>
+            <strong>Pilot Critical Edition (<code>SH-1-67</code>)</strong>
+            <p style="font-size:13px;color:var(--muted);margin:6px 0">All 10 verbatim pilot files + bilingual EN/TR HoMER &amp; OCP audit tables.</p>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;font-size:13px">
+            <a href="./data/pilot_edition_sh67/blocks.csv" download>blocks.csv</a> ·
+            <a href="./data/pilot_edition_sh67/programme.csv" download>programme.csv</a> ·
+            <a href="./data/pilot_edition_sh67/prices.csv" download>prices.csv</a> ·
+            <a href="./data/pilot_edition_sh67/entities.csv" download>entities.csv</a> ·
+            <a href="./data/pilot_edition_sh67/ocv_homer_alignment.csv" download>ocv_homer_alignment.csv</a> ·
+            <a href="./data/pilot_edition_sh67/ocp_epistemic_audit_en.csv" download>ocp_epistemic_audit_en.csv</a> ·
+            <a href="./data/pilot_edition_sh67/edition.json" download>edition.json</a>
+          </div>
+        </div>
+        <div class="dl-card">
+          <div>
+            <strong>Corpus, Holdings (67), Programmes &amp; Venues GeoJSON</strong>
+            <p style="font-size:13px;color:var(--muted);margin:6px 0">16 periodicals, 67 standardized issue IDs (<code>OCP_Holdings</code>), 25 cross-issue OCV links, 216 SHA-256 files, 138 <em>Sinema Rehberi</em> 1924 rows, 45 Istanbul venues.</p>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;font-size:13px">
+            <a href="./data/corpus/periodicals.csv" download>periodicals.csv</a> ·
+            <a href="./data/corpus/OCP_Holdings.csv" download>OCP_Holdings.csv</a> ·
+            <a href="./data/corpus/OCV_Issue_Links.csv" download>OCV_Issue_Links.csv</a> ·
+            <a href="./data/corpus/issues.csv" download>issues.csv</a> ·
+            <a href="./data/corpus/istanbul_venues_master.csv" download>istanbul_venues_master.csv</a> ·
+            <a href="./data/corpus/istanbul_venues.geojson" download>istanbul_venues.geojson</a> ·
+            <a href="./data/samples/sinema_rehberi_1924_programmes.csv" download>sinema_rehberi_1924_programmes.csv</a>
+          </div>
+        </div>
+        <div class="dl-card">
+          <div>
+            <strong>Macro Archival Catalogs (1896–1928)</strong>
+            <p style="font-size:13px;color:var(--muted);margin:6px 0">BnF Gallica (552), <em>La Turquie</em> (90), and BOA/BCA State Archives (1,125).</p>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;font-size:13px">
+            <a href="./data/archives/gallica_francophone_press_1896_1928.csv" download>gallica_francophone_press_1896_1928.csv</a> ·
+            <a href="./data/archives/la_turquie_1908_1911.csv" download>la_turquie_1908_1911.csv</a> ·
+            <a href="./data/archives/state_archives_boa_bca_1896_1928.csv" download>state_archives_boa_bca_1896_1928.csv</a>
+          </div>
+        </div>
+        <div class="dl-card">
+          <div>
+            <strong>Open Protocols, Errata &amp; Collaboration</strong>
+            <p style="font-size:13px;color:var(--muted);margin:6px 0">Reusable <code>V3-S → V3-T → V1-A</code> Ottoman protocols, Glossary v1.1, Gallica &amp; BOA/BCA agents, open errata log (<em>Vizyon Sineması</em>, <code>OCP-001/012/013</code>), and <em>Adopt an Issue / Fonds / Term</em> guide.</p>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;font-size:13px">
+            <a href="https://github.com/ayhauy/ottoman-cinema-press/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">CONTRIBUTING.md</a> ·
+            <a href="https://github.com/ayhauy/ottoman-cinema-press/blob/main/errata/ERRATA_LOG.md" target="_blank" rel="noopener">ERRATA_LOG.md</a> ·
+            <a href="https://github.com/ayhauy/ottoman-cinema-press/tree/main/skills" target="_blank" rel="noopener">skills/ (V3-S/T, V1-A)</a> ·
+            <a href="https://github.com/ayhauy/ottoman-cinema-press/tree/main/agents" target="_blank" rel="noopener">agents/</a> ·
+            <a href="./data/protocols/pano_basliklari_9_distinctions.csv" download>9 Distinctions CSV</a> ·
+            <a href="./data/protocols/sorular_20_epistemic_questions.csv" download>20 Questions CSV</a>
+          </div>
+        </div>
+        <div class="dl-card">
+          <div>
+            <strong>Full Release Archive &amp; Zenodo DOI</strong>
+            <p style="font-size:13px;color:var(--muted);margin:6px 0">Primary archival package <code>ottoman-cinema-press-v1.0.0.zip</code> archived on Zenodo (<code>10.5281/zenodo.25715652</code>) and mirrored on GitHub.</p>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px">
+            <a class="btn btn-primary" href="https://doi.org/10.5281/zenodo.25715652" target="_blank" rel="noopener">Zenodo Deposit (DOI) ↗</a>
+            <a class="btn btn-outline" href="https://github.com/ayhauy/ottoman-cinema-press/archive/refs/heads/main.zip" target="_blank" rel="noopener">GitHub ZIP ↗</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Cite Ottoman Cinema Press (OCP) v1.0</h2>
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <h3 style="margin:0">BibTeX</h3>
+        <button class="btn btn-outline" onclick="copyText('cite-bib', this)">Copy BibTeX</button>
+      </div>
+      <pre class="cite-box" id="cite-bib">@dataset{uybadin_2026_ocp_v1,
+  author       = {Uybadın, Aynülhayat},
+  title        = {{Ottoman Cinema Press (OCP): A Multi-Scale, Epistemically Audited Resource Dataset and Open Agentic Workflow (1896--1928)}},
+  year         = 2026,
+  version      = {1.0.0},
+  publisher    = {Zenodo},
+  doi          = {10.5281/zenodo.25715652},
+  url          = {https://doi.org/10.5281/zenodo.25715652},
+  note         = {Repository: https://github.com/ayhauy/ottoman-cinema-press | Portal: https://ayhauy.github.io/ottoman-cinema-press/}
+}</pre>
+
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <h3 style="margin:0">APA (7th Edition)</h3>
+        <button class="btn btn-outline" onclick="copyText('cite-apa', this)">Copy APA</button>
+      </div>
+      <pre class="cite-box" id="cite-apa">Uybadın, A. (2026). Ottoman Cinema Press (OCP): A multi-scale, epistemically audited resource dataset and open agentic workflow (1896–1928) (Version 1.0.0) [Data set]. Zenodo. https://doi.org/10.5281/zenodo.25715652</pre>
+
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <h3 style="margin:0">CITATION.cff</h3>
+        <button class="btn btn-outline" onclick="copyText('cite-cff', this)">Copy CFF</button>
+      </div>
+      <pre class="cite-box" id="cite-cff">cff-version: 1.2.0
+type: dataset
+title: "Ottoman Cinema Press (OCP): A Multi-Scale, Epistemically Audited Resource Dataset and Open Agentic Workflow (1896–1928)"
+authors:
+  - family-names: "Uybadın"
+    given-names: "Aynülhayat"
+version: "1.0.0"
+doi: "10.5281/zenodo.25715652"
+date-released: "2026-12-29"
+repository-code: "https://github.com/ayhauy/ottoman-cinema-press"
+url: "https://ayhauy.github.io/ottoman-cinema-press/"
+license: CC-BY-4.0</pre>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div>
+      <strong>Ottoman Cinema Press (OCP) v1.0</strong> · Aynülhayat Uybadın · Open Research Ecosystem (1896–1928)<br>
+      Data &amp; Docs: <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> · Code &amp; Protocols: MIT · Zero institutional PDFs redistributed.
+    </div>
+    <div>
+      <a href="https://doi.org/10.5281/zenodo.25715652" target="_blank" rel="noopener">doi:10.5281/zenodo.25715652</a> ·
+      <a href="https://github.com/ayhauy/ottoman-cinema-press" target="_blank" rel="noopener">github.com/ayhauy/ottoman-cinema-press</a> ·
+      <a href="https://ayhauy.github.io/ottoman-cinema-press/" target="_blank" rel="noopener">ayhauy.github.io/ottoman-cinema-press</a>
+    </div>
+  </div>
+</footer>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+<script>
+// ==================== UTILITIES & RFC-4180 CSV PARSER ====================
+function parseCSV(text) {
+  const rows = [];
+  let row = [], val = '', inQ = false;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i], n = text[i + 1];
+    if (inQ) {
+      if (c === '"' && n === '"') { val += '"'; i++; }
+      else if (c === '"') inQ = false;
+      else val += c;
+    } else {
+      if (c === '"') inQ = true;
+      else if (c === ',') { row.push(val); val = ''; }
+      else if (c === '\n' || c === '\r') {
+        if (c === '\r' && n === '\n') i++;
+        row.push(val);
+        if (row.length > 1 || row[0] !== '') rows.push(row);
+        row = []; val = '';
+      } else val += c;
+    }
+  }
+  if (val.length || row.length) { row.push(val); rows.push(row); }
+  if (!rows.length) return [];
+  const headers = rows[0].map(h => h.replace(/^\uFEFF/, '').trim());
+  return rows.slice(1).map(r => {
+    const obj = {};
+    headers.forEach((h, idx) => obj[h] = (r[idx] || '').trim());
+    return obj;
+  });
+}
+
+function esc(s) {
+  return String(s || '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+}
+
+async function fetchCSV(path) {
+  const res = await fetch(path);
+  if (!res.ok) throw new Error(`HTTP ${res.status} for ${path}`);
+  return parseCSV(await res.text());
+}
+
+// ==================== LANGUAGE & TABS ====================
+let currentLang = 'en';
+function setLang(lang) {
+  currentLang = lang;
+  document.documentElement.lang = lang;
+  document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+  document.getElementById('btn-tr').classList.toggle('active', lang === 'tr');
+  document.querySelectorAll('[data-en]').forEach(el => {
+    el.textContent = el.getAttribute('data-' + lang) || el.textContent;
+  });
+}
+
+let mapInitialized = false;
+function switchTab(id) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + id).classList.add('active');
+  document.querySelector(`.tab-btn[data-tab="${id}"]`).classList.add('active');
+  if (id === 'archives' && !mapInitialized && state.venuesGeo) {
+    initMap();
+  } else if (id === 'archives' && leafletMap) {
+    setTimeout(() => leafletMap.invalidateSize(), 120);
+  }
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function copyText(elId, btn) {
+  const txt = document.getElementById(elId).textContent;
+  navigator.clipboard.writeText(txt).then(() => {
+    const old = btn.textContent;
+    btn.textContent = 'Copied!';
+    setTimeout(() => btn.textContent = old, 1400);
+  });
+}
+
+// ==================== GLOBAL STATE ====================
+const state = {
+  ocp: [], ocpFilter: 'ALL',
+  ocv: [], ocvFilter: 'ALL',
+  per: [], perFilter: 'ALL',
+  sr: [],
+  venuesGeo: null, mapFilter: 'ALL',
+  gallica: [], laturquie: [], galMode: 'verified', galPage: 1,
+  boa: []
+};
+let boaPage = 1;
+const PAGE_SIZE = 30;
+let leafletMap = null, markersLayer = null;
+
+// ==================== RENDERERS ====================
+function decisionTag(d) {
+  const map = {
+    'Keep': 'tag-keep', 'Correct': 'tag-correct', 'Scope': 'tag-scope', 'Withdraw': 'tag-withdraw',
+    'Broader': 'tag-broader', 'Contextual': 'tag-contextual',
+    'Proper name': 'tag-scope', 'Local role': 'tag-local', 'Local record': 'tag-local'
+  };
+  return `<span class="tag ${map[d] || 'tag-local'}">${esc(d)}</span>`;
+}
+
+function filterOcp(val, btn) {
+  state.ocpFilter = val;
+  document.querySelectorAll('#ocp-chips .chip').forEach(c => c.classList.remove('active'));
+  btn.classList.add('active');
+  renderOcpTable();
+}
+
+function renderOcpTable() {
+  const q = (document.getElementById('ocp-search').value || '').toLowerCase();
+  const rows = state.ocp.filter(r => {
+    if (state.ocpFilter !== 'ALL' && r.audit_decision_en !== state.ocpFilter) return false;
+    if (q && !Object.values(r).join(' ').toLowerCase().includes(q)) return false;
+    return true;
+  });
+  document.getElementById('ocp-tbody').innerHTML = rows.map(r => `
+    <tr>
+      <td class="mono"><strong>${esc(r.ocp_id)}</strong><br><span style="color:var(--muted)">p.${esc(r.pdf_page)} · ${esc(r.zone_tr)}</span></td>
+      <td>${decisionTag(r.audit_decision_en)}<br><span style="font-size:11px;color:var(--muted)">${esc(r.audit_decision_tr)}</span></td>
+      <td><code>${esc(r.model_subject)}</code> → <em>${esc(r.model_predicate)}</em> → <code>${esc(r.model_object)}</code><br><span style="font-size:11.5px;color:var(--muted)">conf: ${esc(r.model_confidence)} · ${esc(r.model_proposed_type)}</span></td>
+      <td><strong>${esc(r.audited_category_en)}</strong></td>
+      <td><div>${esc(r.audit_rationale_en)}</div><div style="font-size:12px;color:var(--muted);margin-top:4px">${esc(r.audit_rationale_tr)}</div></td>
+      <td><span class="tag tag-pending">${esc(r.human_review)}</span></td>
+    </tr>
+  `).join('');
+}
+
+function filterOcv(val, btn) {
+  state.ocvFilter = val;
+  document.querySelectorAll('#ocv-chips .chip').forEach(c => c.classList.remove('active'));
+  btn.classList.add('active');
+  renderOcvTable();
+}
+
+function renderOcvTable() {
+  const q = (document.getElementById('ocv-search').value || '').toLowerCase();
+  const rows = state.ocv.filter(r => {
+    if (state.ocvFilter !== 'ALL' && r.alignment_decision_en !== state.ocvFilter) return false;
+    if (q && !Object.values(r).join(' ').toLowerCase().includes(q)) return false;
+    return true;
+  });
+  document.getElementById('ocv-tbody').innerHTML = rows.map(r => `
+    <tr>
+      <td class="mono"><strong>${esc(r.ocv_id)}</strong>${r.linked_ocp_ids ? '<br><span style="color:var(--vermilion)">' + esc(r.linked_ocp_ids) + '</span>' : ''}</td>
+      <td><strong>${esc(r.attested_form_translit)}</strong>${r.ottoman_script ? '<div class="rtl">' + esc(r.ottoman_script) + '</div>' : ''}</td>
+      <td>${esc(r.modern_turkish)}<br><span style="color:var(--muted);font-size:12px">${esc(r.english_gloss)}</span></td>
+      <td>${decisionTag(r.alignment_decision_en)}<br><span style="font-size:11px;color:var(--muted)">${esc(r.alignment_decision_tr)}</span></td>
+      <td class="mono">${r.prior_homer_proposal ? '<span style="color:var(--muted)">' + esc(r.prior_homer_proposal) + '</span> → ' : ''}${r.homer_uri ? `<a href="${esc(r.homer_uri)}" target="_blank" rel="noopener">${esc(r.audited_homer_concept)} ↗</a>` : '<span style="color:var(--muted)">—</span>'}</td>
+      <td>${esc(r.rationale_tr)}<div style="font-size:11.5px;color:var(--muted);margin-top:3px">Sigla: ${esc(r.corpus_sigla)}</div></td>
+    </tr>
+  `).join('');
+}
+
+function renderPerTimeline() {
+  const minY = 1914, maxY = 1928, span = maxY - minY + 1;
+  document.getElementById('per-timeline').innerHTML = state.per.map(p => {
+    const y1 = parseInt(p.year_start, 10) || 1914;
+    const y2 = parseInt(p.year_end, 10) || y1;
+    const left = ((y1 - minY) / span) * 100;
+    const width = Math.max(((y2 - y1 + 0.85) / span) * 100, 4.5);
+    const cls = p.pilot_critical_edition.startsWith('yes') ? 'pilot' : (p.local_availability_status === 'missing_in_local_collection' ? 'missing' : '');
+    return `
+      <div class="tl-row">
+        <div><strong>${esc(p.title_ottoman_tr)}</strong>${p.title_french_alt ? ' <span style="color:var(--muted)">/ ' + esc(p.title_french_alt) + '</span>' : ''}</div>
+        <div class="tl-track" title="${esc(p.title_ottoman_tr)} (${y1}–${y2})"><div class="tl-bar ${cls}" style="left:${left}%;width:${width}%"></div></div>
+        <div class="mono" style="text-align:right">${y1}${y2 !== y1 ? '–' + y2 : ''}</div>
+      </div>
+    `;
+  }).join('');
+}
+
+function filterPer(val, btn) {
+  state.perFilter = val;
+  document.querySelectorAll('#per-chips .chip').forEach(c => c.classList.remove('active'));
+  btn.classList.add('active');
+  renderPerTable();
+}
+
+function renderPerTable() {
+  const q = (document.getElementById('per-search').value || '').toLowerCase();
+  const rows = state.per.filter(p => {
+    if (state.perFilter === 'bilingual' && !p.languages.includes('French')) return false;
+    if (state.perFilter !== 'ALL' && state.perFilter !== 'bilingual' && p.local_availability_status !== state.perFilter) return false;
+    if (q && !Object.values(p).join(' ').toLowerCase().includes(q)) return false;
+    return true;
+  });
+  document.getElementById('per-tbody').innerHTML = rows.map(p => `
+    <tr>
+      <td class="mono">${esc(p.periodical_id)}</td>
+      <td><strong>${esc(p.title_ottoman_tr)}</strong>${p.title_french_alt ? '<br><em>' + esc(p.title_french_alt) + '</em>' : ''}</td>
+      <td class="mono">${esc(p.year_start)}–${esc(p.year_end)}<br><span style="color:var(--muted)">${esc(p.first_known_issue_date)}</span></td>
+      <td>${esc(p.languages)}</td>
+      <td>${p.local_availability_status === 'present_in_local_collection'
+        ? `<span class="tag tag-verified">Local (${esc(p.local_file_count)} files)</span>`
+        : `<span class="tag tag-missing">Archival Gap</span>`}${p.pilot_critical_edition.startsWith('yes') ? '<br><span class="tag tag-correct" style="margin-top:4px">Pilot SH-1-67</span>' : ''}</td>
+      <td>${esc(p.holding_institutions)}<br><span class="mono" style="color:var(--muted)">${esc(p.call_numbers)}</span></td>
+      <td style="font-size:12.5px">${esc(p.epistemic_notes)}</td>
+    </tr>
+  `).join('');
+}
+
+function populateSrVenues() {
+  const sel = document.getElementById('sr-venue');
+  const seen = new Set();
+  state.sr.forEach(r => {
+    if (!seen.has(r.venue_id)) {
+      seen.add(r.venue_id);
+      const opt = document.createElement('option');
+      opt.value = r.venue_id;
+      opt.textContent = `${r.venue_name_printed} (${r.district_approx})`;
+      sel.appendChild(opt);
+    }
+  });
+}
+
+function renderSrTable() {
+  const dt = document.getElementById('sr-date').value;
+  const ven = document.getElementById('sr-venue').value;
+  const q = (document.getElementById('sr-search').value || '').toLowerCase();
+  const rows = state.sr.filter(r => {
+    if (dt !== 'ALL' && r.date_iso !== dt) return false;
+    if (ven !== 'ALL' && r.venue_id !== ven) return false;
+    if (q && !Object.values(r).join(' ').toLowerCase().includes(q)) return false;
+    return true;
+  });
+  document.getElementById('sr-count').textContent = `${rows.length} / ${state.sr.length} rows`;
+  document.getElementById('sr-tbody').innerHTML = rows.map(r => `
+    <tr>
+      <td class="mono"><strong>${esc(r.date_iso)}</strong><br>No. ${esc(r.issue_number)}</td>
+      <td><strong>${esc(r.venue_name_printed)}</strong><br><span class="mono" style="color:var(--muted)">${esc(r.venue_id)}</span></td>
+      <td>${esc(r.district_approx)}</td>
+      <td><strong>${esc(r.programme_text_tr)}</strong></td>
+      <td>${esc(r.stated_parts_or_format || '—')}</td>
+      <td><span class="tag tag-scope">reported_programme</span> ${r.uncertain_reading === 'true' ? '<span class="tag tag-correct">uncertain [?]</span>' : ''}<div style="font-size:12px;color:var(--muted);margin-top:3px">${esc(r.epistemic_note)}</div></td>
+    </tr>
+  `).join('');
+}
+
+// ==================== MAP (LEAFLET) ====================
+const CAT_COLOR = {
+  dedicated_cinema: '#a13b27',
+  mixed_venue_or_theater: '#14383d',
+  palace_or_institutional: '#9a6e22',
+  open_air_or_garden: '#2d6a4f'
+};
+
+function initMap() {
+  mapInitialized = true;
+  if (typeof L === 'undefined') {
+    document.getElementById('map').innerHTML = '<div style="padding:24px;color:var(--muted)">Leaflet CDN unavailable offline — see the full cross-linked Istanbul venues table below.</div>';
+    renderVenuesTable();
+    return;
+  }
+  leafletMap = L.map('map').setView([41.022, 28.982], 12);
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    attribution: '&copy; OpenStreetMap contributors',
+    maxZoom: 18
+  }).addTo(leafletMap);
+  markersLayer = L.layerGroup().addTo(leafletMap);
+  renderMapAndVenues();
+}
+
+function filterMap(layer, btn) {
+  state.mapFilter = layer;
+  document.querySelectorAll('#map-chips .chip').forEach(c => c.classList.remove('active'));
+  btn.classList.add('active');
+  renderMapAndVenues();
+}
+
+function renderMapAndVenues() {
+  if (!state.venuesGeo) return;
+  const feats = state.venuesGeo.features.filter(f => {
+    if (state.mapFilter === 'ALL') return true;
+    return (f.properties.source_layers || '').includes(state.mapFilter);
+  });
+  document.getElementById('map-count').textContent = `${feats.length} / ${state.venuesGeo.features.length} venues shown`;
+
+  if (markersLayer) {
+    markersLayer.clearLayers();
+    feats.forEach(f => {
+      const p = f.properties;
+      const [lon, lat] = f.geometry.coordinates;
+      const color = CAT_COLOR[p.venue_category] || '#14383d';
+      L.circleMarker([lat, lon], {
+        radius: 7, fillColor: color, color: '#fff', weight: 1.5, fillOpacity: 0.9
+      }).bindPopup(`
+        <div style="font-family:Inter,sans-serif;font-size:13px;max-width:260px">
+          <strong style="color:#14383d">${esc(p.venue_name_canonical)}</strong><br>
+          <span style="color:#666;font-size:12px">${esc(p.multilingual_variants)}</span>
+          <hr style="border:0;border-top:1px solid #ddd;margin:6px 0">
+          <div><b>District:</b> ${esc(p.district)} (${esc(p.neighborhood_or_street)})</div>
+          <div><b>Years:</b> ${esc(p.first_attested_year)}–${esc(p.last_attested_year)}</div>
+          <div><b>Layers:</b> ${esc(p.source_layers)}</div>
+          <div><b>Coord Precision:</b> <code>${esc(p.coord_precision)}</code></div>
+          <div style="margin-top:5px;color:#444;font-size:12px">${esc(p.epistemic_note)}</div>
+        </div>
+      `).addTo(markersLayer);
+    });
+  }
+
+  document.getElementById('venues-tbody').innerHTML = feats.map(f => {
+    const p = f.properties;
+    return `
+      <tr>
+        <td class="mono">${esc(p.venue_id)}</td>
+        <td><strong>${esc(p.venue_name_canonical)}</strong><br><span style="font-size:12px;color:var(--muted)">${esc(p.multilingual_variants)}</span></td>
+        <td>${esc(p.district)}</td>
+        <td><span class="tag tag-local">${esc(p.venue_category)}</span></td>
+        <td class="mono">${esc(p.first_attested_year)}–${esc(p.last_attested_year)}</td>
+        <td style="font-size:12px">${esc(p.source_layers)}</td>
+        <td class="mono">${esc(p.coord_precision)}</td>
+      </tr>
+    `;
+  }).join('');
+}
+
+// ==================== GALLICA / LA TURQUIE VISUAL STRIP ====================
+function filterGallery(mode, btn) {
+  state.galMode = mode;
+  state.galPage = 1;
+  document.querySelectorAll('#gal-chips .chip').forEach(c => c.classList.remove('active'));
+  btn.classList.add('active');
+  renderGallery();
+}
+
+function renderGallery() {
+  const q = (document.getElementById('gal-search').value || '').toLowerCase();
+  let items = [];
+  if (state.galMode === 'verified') {
+    const gVer = state.gallica.filter(r => r.visually_verified === 'true').map(r => ({
+      date: r.date, title: r.title, sub: r.note, url: r.gallica_ark_url,
+      thumb: r.iiif_thumbnail_url, badge: 'Gallica · Verified'
+    }));
+    const ltVer = state.laturquie.filter(r => r.visually_verified === 'true').map(r => ({
+      date: r.date, title: `${r.venue_or_subject} (${r.folio})`, sub: r.topic_tr,
+      url: r.gallica_page_url, thumb: r.iiif_thumbnail_url, badge: 'La Turquie · Verified'
+    }));
+    items = [...gVer, ...ltVer];
+  } else if (state.galMode === 'laturquie_all') {
+    items = state.laturquie.map(r => ({
+      date: r.date, title: `${r.venue_or_subject || r.gallica_ark_id} (${r.folio})`,
+      sub: r.topic_tr || r.excerpt_or_ocr_quote, url: r.gallica_page_url,
+      thumb: r.iiif_thumbnail_url, badge: r.visually_verified === 'true' ? 'Verified Clipping' : 'OCR Candidate'
+    }));
+  } else {
+    items = state.gallica.map(r => ({
+      date: r.date, title: r.title, sub: r.note || r.creator,
+      url: r.gallica_ark_url, thumb: r.iiif_thumbnail_url, badge: r.category_label_tr || 'Gallica'
+    }));
+  }
+  if (q) items = items.filter(it => `${it.date} ${it.title} ${it.sub} ${it.badge}`.toLowerCase().includes(q));
+
+  const perPage = 16;
+  const totalPages = Math.max(1, Math.ceil(items.length / perPage));
+  if (state.galPage > totalPages) state.galPage = 1;
+  const slice = items.slice((state.galPage - 1) * perPage, state.galPage * perPage);
+  document.getElementById('gal-count').textContent = `${items.length} records`;
+
+  document.getElementById('gal-grid').innerHTML = slice.map(it => `
+    <div class="gal-card">
+      <a class="gal-thumb" href="${esc(it.url)}" target="_blank" rel="noopener">
+        ${it.thumb ? `<img src="${esc(it.thumb)}" alt="${esc(it.title)}" loading="lazy" onerror="this.style.display='none'">` : '<span style="color:var(--muted);font-size:12px">BnF Gallica Record</span>'}
+      </a>
+      <div class="gal-body">
+        <div style="display:flex;justify-content:space-between;gap:6px;align-items:center">
+          <span class="mono" style="color:var(--vermilion);font-weight:700">${esc(it.date || 'n.d.')}</span>
+          <span class="tag tag-verified" style="font-size:10.5px">${esc(it.badge)}</span>
+        </div>
+        <div class="gal-title"><a href="${esc(it.url)}" target="_blank" rel="noopener" style="text-decoration:none;color:inherit">${esc(it.title)} ↗</a></div>
+        <div style="color:var(--muted);font-size:12px">${esc((it.sub || '').slice(0, 140))}</div>
+      </div>
+    </div>
+  `).join('');
+
+  document.getElementById('gal-pager').innerHTML = `
+    <button ${state.galPage <= 1 ? 'disabled' : ''} onclick="state.galPage--;renderGallery()">← Prev</button>
+    <span>Page ${state.galPage} / ${totalPages}</span>
+    <button ${state.galPage >= totalPages ? 'disabled' : ''} onclick="state.galPage++;renderGallery()">Next →</button>
+  `;
+}
+
+// ==================== BOA / BCA ARCHIVES TABLE ====================
+function renderBoaTable() {
+  const arc = document.getElementById('boa-archive').value;
+  const sc = document.getElementById('boa-scope').value;
+  const q = (document.getElementById('boa-search').value || '').toLowerCase();
+  const rows = state.boa.filter(r => {
+    if (arc !== 'ALL' && r.archive_code !== arc) return false;
+    if (sc !== 'ALL' && r.geographic_scope_en !== sc) return false;
+    if (q && !`${r.fonds} ${r.catalog_abstract_tr} ${r.matched_queries} ${r.gregorian_year_est}`.toLowerCase().includes(q)) return false;
+    return true;
+  });
+  const totalPages = Math.max(1, Math.ceil(rows.length / PAGE_SIZE));
+  if (boaPage > totalPages) boaPage = 1;
+  const slice = rows.slice((boaPage - 1) * PAGE_SIZE, boaPage * PAGE_SIZE);
+  document.getElementById('boa-count').textContent = `${rows.length} / ${state.boa.length} records`;
+
+  document.getElementById('boa-tbody').innerHTML = slice.map(r => `
+    <tr>
+      <td><span class="tag ${r.archive_code === 'BCA' ? 'tag-broader' : 'tag-scope'}">${esc(r.archive_code)}</span></td>
+      <td class="mono">${esc(r.gregorian_year_est || '—')}</td>
+      <td class="mono">${esc(r.original_date)}<br><span style="color:var(--muted)">${esc(r.calendar_type)}</span></td>
+      <td class="mono"><strong>${esc(r.fonds)}</strong><br>${esc(r.box_kutu)}/${esc(r.folder_gomlek)}/${esc(r.item_sira)}</td>
+      <td style="font-size:12px">${esc(r.geographic_scope_en)}</td>
+      <td style="font-size:13px">${esc(r.catalog_abstract_tr)}</td>
+    </tr>
+  `).join('');
+
+  document.getElementById('boa-pager').innerHTML = `
+    <button ${boaPage <= 1 ? 'disabled' : ''} onclick="boaPage--;renderBoaTable()">← Prev</button>
+    <span>Page ${boaPage} / ${totalPages}</span>
+    <button ${boaPage >= totalPages ? 'disabled' : ''} onclick="boaPage++;renderBoaTable()">Next →</button>
+  `;
+}
+
+// ==================== HOLDINGS & OCV ISSUE LINKS ====================
+let holdFilter = 'ALL';
+function filterHold(val, btn) {
+  holdFilter = val;
+  document.querySelectorAll('#hold-chips .chip').forEach(c => c.classList.remove('active'));
+  btn.classList.add('active');
+  renderHoldTable();
+}
+function renderHoldTable() {
+  const q = (document.getElementById('hold-search')?.value || '').toLowerCase();
+  const rows = (state.holdings || []).filter(r => {
+    if (holdFilter !== 'ALL' && r.status !== holdFilter) return false;
+    if (q && !Object.values(r).join(' ').toLowerCase().includes(q)) return false;
+    return true;
+  });
+  const cnt = document.getElementById('hold-count');
+  if (cnt) cnt.textContent = `${rows.length} / ${(state.holdings || []).length} issues`;
+  document.getElementById('hold-tbody').innerHTML = rows.map(r => {
+    const cls = r.status === 'PDF var' ? 'tag-verified' : (r.status === 'Bulunamadı' ? 'tag-missing' : 'tag-broader');
+    return `
+      <tr>
+        <td class="mono"><strong>${esc(r.id)}</strong></td>
+        <td><strong>${esc(r.title)}</strong><br><span style="font-size:11.5px;color:var(--muted)">Year ${esc(r.year)} · No. ${esc(r.number)}</span></td>
+        <td class="mono">${esc(r.date || '—')}</td>
+        <td><span class="tag ${cls}">${esc(r.status)}</span></td>
+        <td class="mono">${esc(r.locator || '—')}</td>
+        <td style="font-size:12px">${r.lexicon_ids ? '<div class="mono" style="color:var(--vermilion)">' + esc(r.lexicon_ids) + '</div>' : ''}${esc(r.note)}</td>
+      </tr>
+    `;
+  }).join('');
+}
+function renderOcvLinksTable() {
+  document.getElementById('ocvlinks-tbody').innerHTML = (state.ocvLinks || []).map(r => `
+    <tr>
+      <td class="mono"><strong>${esc(r.issue_id)}</strong></td>
+      <td>${esc(r.periodical)} No. ${esc(r.issue_no)}<br><span class="mono" style="color:var(--muted)">${esc(r.source)} · ${esc(r.location)}</span></td>
+      <td><strong>${esc(r.observed_form)}</strong></td>
+      <td><span class="mono" style="color:var(--vermilion)">${esc(r.ocv_id)}</span> → ${esc(r.lexicon_form)}</td>
+      <td><span class="tag tag-pending">${esc(r.review)}</span></td>
+    </tr>
+  `).join('');
+}
+
+// ==================== BOOTSTRAP ALL DATA ====================
+async function boot() {
+  try {
+    const [summaryRes, ocp, ocv, per, holdings, ocvLinks, sr, venuesRes, lt, gal, boa] = await Promise.all([
+      fetch('./data/dataset_summary.json').then(r => r.json()),
+      fetchCSV('./data/pilot_edition_sh67/ocp_epistemic_audit_en.csv'),
+      fetchCSV('./data/pilot_edition_sh67/ocv_homer_alignment.csv'),
+      fetchCSV('./data/corpus/periodicals.csv'),
+      fetchCSV('./data/corpus/OCP_Holdings.csv'),
+      fetchCSV('./data/corpus/OCV_Issue_Links.csv'),
+      fetchCSV('./data/samples/sinema_rehberi_1924_programmes.csv'),
+      fetch('./data/corpus/istanbul_venues.geojson').then(r => r.json()),
+      fetchCSV('./data/archives/la_turquie_1908_1911.csv'),
+      fetchCSV('./data/archives/gallica_francophone_press_1896_1928.csv'),
+      fetchCSV('./data/archives/state_archives_boa_bca_1896_1928.csv')
+    ]);
+
+    if (summaryRes && summaryRes.counts) {
+      document.getElementById('kpi-total').textContent = summaryRes.counts.total_structured_rows.toLocaleString('en-US');
+      document.getElementById('kpi-per').textContent = summaryRes.counts.periodicals_catalogued;
+      document.getElementById('kpi-venues').textContent = summaryRes.counts.istanbul_venues_master;
+      document.getElementById('kpi-sr').textContent = summaryRes.counts.sinema_rehberi_1924_programme_rows;
+    }
+
+    state.ocp = ocp;
+    state.ocv = ocv;
+    state.per = per;
+    state.holdings = holdings;
+    state.ocvLinks = ocvLinks;
+    state.sr = sr;
+    state.venuesGeo = venuesRes;
+    state.laturquie = lt;
+    state.gallica = gal;
+    state.boa = boa;
+
+    renderOcpTable();
+    renderOcvTable();
+    renderPerTimeline();
+    renderPerTable();
+    renderHoldTable();
+    renderOcvLinksTable();
+    populateSrVenues();
+    renderSrTable();
+    renderGallery();
+    renderBoaTable();
+    renderMapAndVenues();
+  } catch (err) {
+    console.error('OCP Portal data load error:', err);
+  }
+}
+
+boot();
+</script>
+</body>
+</html>

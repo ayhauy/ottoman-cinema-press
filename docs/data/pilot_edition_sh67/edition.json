@@ -1,0 +1,702 @@
+{
+  "pages": [
+    {
+      "issue": "SH-1-67",
+      "year": 1,
+      "number": 67,
+      "date_print": "26 Teşrîn-i sânî 330",
+      "date_iso": "1914-12-09",
+      "source": "D173",
+      "pdf": 1,
+      "printed_page": "",
+      "file": "sinema haberleri 1. sene numara 67.pdf",
+      "sha256": "1c2d23aaa441aefa1eb9191df8560c0d2b42a19fc54cddf65373e7e1418a605d",
+      "blocks": 8
+    },
+    {
+      "issue": "SH-1-67",
+      "year": 1,
+      "number": 67,
+      "date_print": "26 Teşrîn-i sânî 330",
+      "date_iso": "1914-12-09",
+      "source": "D173",
+      "pdf": 2,
+      "printed_page": "",
+      "file": "sinema haberleri 1. sene numara 67.pdf",
+      "sha256": "1c2d23aaa441aefa1eb9191df8560c0d2b42a19fc54cddf65373e7e1418a605d",
+      "blocks": 12
+    }
+  ],
+  "blocks": [
+    {
+      "issue": "SH-1-67",
+      "pdf": 1,
+      "id": "A01",
+      "xyxy": "170,25,1360,510",
+      "title": "Künye",
+      "translit": "Birinci sene / Çehârşenbe / 26 Teşrîn-i s̱ânî 330 / Ṣâḥib ve müdîri M. Kemâl / Sinema Ḫaberleri / Adres Bâb-ı Âlî Caddesinde dâʾire-i maḫṣûṣadır / Numara 67 / Sinemaya ʿâʾid şuʾûndan baḥs̱ ider ve haftada üç defʿa neşr olunur ġazetedir / Nüsḫası 5 pâre.",
+      "tr": "Birinci yıl, 67. sayı. 9 Aralık 1914 Çarşamba. Sahibi ve müdürü M. Kemal. Gazetenin idarehanesi Bâbıâli Caddesi’nde. Sinema haberleri veren gazete haftada üç kez çıkar. Nüshası 5 para.",
+      "en": "Year one, no. 67, Wednesday, 9 December 1914. Proprietor and manager M. Kemal. Office on Bâbıâli Street. A newspaper covering cinema affairs, published three times a week. Five para per copy.",
+      "note": "330, Rûmî 1330 olarak açıldı. Yayın sıklığı gazetenin beyanı. Nüsha fiyatı salon tarifesinden ayrı.",
+      "review": "pending"
+    },
+    {
+      "issue": "SH-1-67",
+      "pdf": 1,
+      "id": "A02",
+      "xyxy": "180,510,1350,811",
+      "title": "Âferin · Millî temâşâhâne",
+      "translit": "Âferin / Pâyitaḫtımızda, sevgili İstanbulumuzda bütün sinemalar ile reḳābet iden ve onlarıñ hepsine tefevvuḳ eyleyen millî bir temâşâḫâne vardır. «ʿAlî Efendi Sineması»!..",
+      "tr": "Başkentimizde, sevgili İstanbul’umuzda bütün sinemalarla yarışan ve hepsini geride bırakan millî bir gösteri yeri var. Ali Efendi Sineması!",
+      "en": "Bravo! In our capital, our beloved Istanbul, there is a national place of entertainment that rivals and surpasses every cinema. The Ali Efendi Cinema!",
+      "note": "OCP-001. Bahçekapı okuması bu satırdan çıkarıldı. Adres için B01’e bakınız. Millî, yazarın değerlendirmesi.",
+      "review": "pending"
+    },
+    {
+      "issue": "SH-1-67",
+      "pdf": 1,
+      "id": "A03",
+      "xyxy": "180,800,1350,918",
+      "title": "İlk gösterim iddiası",
+      "translit": "Bu ismi duymadıḳ bir Türk, bir vaṭandaş ḳalmadı. [Buña emîniz?] İstanbul’a gelen şerîṭleriñ eñ müstes̱nâları birinci defʿa olaraḳ bu Türk müʾessesesinde gösteriliyor, alḳışlara, taḳdîrlere maẓhar oluyor.",
+      "tr": "Bu adı duymayan tek bir Türk, tek bir vatandaş kalmadı. [Bundan eminiz?] İstanbul’a gelen en seçkin filmler ilk kez bu Türk işletmesinde gösteriliyor ve alkışlanıp takdir ediliyor.",
+      "en": "No Turk, no citizen remains who has not heard the name. [Of this we are certain?] The finest films reaching Istanbul are first shown at this Turkish establishment and win applause and acclaim.",
+      "note": "Ara ifade denetlenmeli. Belirli bir filmin ilk gösterim kaydı kurulamaz.",
+      "review": "pending"
+    },
+    {
+      "issue": "SH-1-67",
+      "pdf": 1,
+      "id": "A04",
+      "xyxy": "180,852,1350,1017",
+      "title": "Savaş görüntüleri ve rağbet",
+      "translit": "Hele her hafta eñ yeñi Ḥarb-i ʿUmûmî manẓaralarını ḥâvî şerîṭleriñ gösterilmesi ḫalḳıñ raġbet ve hücûmunu bir ḳat daha artırdı. Her gün, her gice temâşâḫâneniñ ṣalonu erkenden doluyor. Bu, ġayretli müʾessisleriñ çalışmaları mükâfâtıdır.",
+      "tr": "Özellikle her hafta en yeni dünya savaşı görüntülerini içeren filmlerin gösterilmesi halkın ilgisini ve akınını daha da artırdı. Salon her gün, her gece erkenden doluyor. Bu, gayretli kurucuların çalışmalarının ödülüdür.",
+      "en": "The weekly showing of films with the latest scenes of the Great War has drawn even greater crowds. The hall fills early every day and night. This rewards the efforts of its enterprising founders.",
+      "note": "Doluluk anlatısı yazara ait. Seyirci sayısı, doluluk oranı veya nedensel etki ölçülmüyor.",
+      "review": "pending"
+    },
+    {
+      "issue": "SH-1-67",
+      "pdf": 1,
+      "id": "A05",
+      "xyxy": "180,954,1350,1225",
+      "title": "Takdirci’nin imzası",
+      "translit": "Faḳaṭ tevâlî iden muvaffaḳiyetlerine [baḳaraḳ?] biz bu ġayûr ve müteşebbis vaṭandaşlarımıza burada ʿalenen «Âferin» dimegi ḳadirşinâslıḳ borcı ʿadd itdik. Bu millî sinemayı görenleriñ bize iştirâk ideceklerine şübhemiz yoḳdur. (Taḳdîrci)",
+      "tr": "Art arda gelen başarılarını [göz önüne alarak?] bu gayretli ve girişimci vatandaşlarımıza burada açıkça “Âferin” demeyi bir kadirşinaslık borcu saydık. Bu millî sinemayı görenlerin bize katılacaklarından kuşkumuz yok. (Takdirci)",
+      "en": "In view of their successive achievements, we felt bound to say “Bravo!” publicly to these energetic and enterprising fellow citizens. We have no doubt that those who have seen this national cinema will join us in this judgment. (Takdirci)",
+      "note": "OCP-009 için düzeltme önerisi. “Bize iştirâk” önceki övgüye katılma anlamına elverişli. Gazeteye abonelik açıkça geçmiyor. Ücretli tanıtım ilişkisi de kanıtlanmıyor.",
+      "review": "pending"
+    },
+    {
+      "issue": "SH-1-67",
+      "pdf": 1,
+      "id": "A06",
+      "xyxy": "180,1227,1350,1517",
+      "title": "Tebşîr · Başlık",
+      "translit": "Tebşîr / Teẓâhürât-ı Milliyye — Mosḳof Âbidesiniñ Taḫrîbi / ʿAlî Efendi Sinemasında",
+      "tr": "Müjde. Millî gösteriler ve “Moskof Abidesi”nin yıkılışı Ali Efendi Sineması’nda.",
+      "en": "Good news. National demonstrations and the destruction of the “Muscovite Monument” at the Ali Efendi Cinema.",
+      "note": "Başlık iki konuyu yan yana getiriyor. Birleşik veya ayrı film kimliği atanmadı. Dönemin savaş dili korundu.",
+      "review": "pending"
+    },
+    {
+      "issue": "SH-1-67",
+      "pdf": 1,
+      "id": "A07",
+      "xyxy": "180,1500,1350,1732",
+      "title": "Çekim ve ortaklık",
+      "translit": "İslâmiyet düşmanı devletlere ḳarşı cihâd iʿlânını [tebcîlen?] Fâtiḥ Câmiʿ-i Şerîfi ḥavlîsinde tertîb idilen teẓâhürât-ı milliyyeniñ birçok ṣafḥâtı ile Ayastefanos civârında Mosḳoflar ṭarafından vaḳtiyle dikilmiş olan heykel-i melʿûnuñ taḫrîbine müteʿalliḳ birçok menâẓır (ʿAlî Efendi Sineması) şerîki operatör ʿAlî Fuʾâd Beg ile Mösyö Mordo ṭarafından pek büyük fedâkârlıḳ iḫtiyârıyla şerîṭlere alınmış ve icrâ ḳılınan ʿameliyât muvaffaḳiyetle netîcelenmişdir.",
+      "tr": "Gazetenin “İslamiyet düşmanı” diye andığı devletlere karşı cihat ilanını [yüceltmek üzere?] Fatih Camii avlusunda düzenlenen millî gösterilerin birçok evresiyle Rusların vaktiyle Ayastefanos yakınında diktikleri “lanetli heykel”in yıkılışından birçok sahne filme alındı. Habere göre Ali Efendi Sineması ortağı kameraman Ali Fuad Bey ile Mösyö Mordo büyük özveride bulundular ve işlem başarıyla sonuçlandı.",
+      "en": "The paper reports that many stages of the demonstrations in the courtyard of Fatih Mosque, [honouring?] the declaration of jihad against states it calls enemies of Islam, and scenes of the destruction of the “accursed statue” erected by the Russians near Ayastefanos were filmed with great personal effort by Ali Fuad Bey, camera operator and partner in the Ali Efendi Cinema, and Monsieur Mordo. It reports that the work succeeded.",
+      "note": "Şerîki, ortaklık bildiriyor. Mordo/Murdo seslendirmesi açık. Cümle iki kişiyi birlikte anıyor. Kimin hangi sahneyi çektiği belirlenemiyor.",
+      "review": "pending"
+    },
+    {
+      "issue": "SH-1-67",
+      "pdf": 1,
+      "id": "A08",
+      "xyxy": "170,1670,1360,1900",
+      "title": "Budapeşte ve gelecek zaman",
+      "translit": "[Devolopman?] idilmek üzere Budapeşte’ye gönderilen meẕkûr şerîṭler birḳaç güne ḳadar şehrimize vürûd ve ilk defʿa olaraḳ ʿAlî Efendi Sinemasında gösterilecegi ʿazîz ve ḳadirşinâs ḫalḳımıza tebşîr olunur. (Müjdeci)",
+      "tr": "Banyo işlemi için Budapeşte’ye gönderilen bu filmlerin birkaç gün içinde şehrimize geleceğini ve ilk kez Ali Efendi Sineması’nda gösterileceğini değerli ve kadirşinas halkımıza müjdeleriz. (Müjdeci)",
+      "en": "We are pleased to announce to our dear and appreciative public that these films, sent to Budapest for developing, will arrive in our city within a few days and will be shown for the first time at the Ali Efendi Cinema. (Müjdeci)",
+      "note": "Teknik terimin seslendirmesi açık. Budapeşte’ye sevk bildirilmiş. Banyonun tamamlanması, dönüş ve gösterim ayrıca doğrulanmalı.",
+      "review": "pending"
+    },
+    {
+      "issue": "SH-1-67",
+      "pdf": 2,
+      "id": "B01",
+      "xyxy": "225,130,1205,388",
+      "title": "Salonun adresi",
+      "translit": "ʿAlî Efendi Sineması / Bâb-ı Âlî Caddesinde Ṣabâḥ Maṭbaʿası ḳarşısında",
+      "tr": "Ali Efendi Sineması, Bâbıâli Caddesi’nde Sabah Matbaası’nın karşısında.",
+      "en": "Ali Efendi Cinema, on Bâbıâli Street opposite the Sabah printing house.",
+      "note": "Adresin kaynağı program ilanı. Gazetenin idarehanesiyle aynı bina olduğu varsayılamaz.",
+      "review": "pending"
+    },
+    {
+      "issue": "SH-1-67",
+      "pdf": 2,
+      "id": "B02",
+      "xyxy": "230,381,1208,570",
+      "title": "Günler ve saatler",
+      "translit": "Teşrîn-i s̱ânîniñ 26’ncı Çehârşenbe ve 27’nci Pençşenbe günlerine maḫṣûṣ fevḳalʿâde program / Oyunlar gündüz sâʿat alafranga ikide ve giceleri sâʿat yedide ve doḳuzda / Yalñız Cumʿa günleri sâʿat birde, [biri çeyrek geçe?] ve giceleri sâʿat yedi ve doḳuzda.",
+      "tr": "9 Aralık Çarşamba ve 10 Aralık Perşembe için özel program. Gösteriler alafranga saatle gündüz ikide, akşam yedi ve dokuzda. Cuma günleri birde, [ikinci saat belirsiz], akşam yedi ve dokuzda.",
+      "en": "Special programme for Wednesday 9 and Thursday 10 December. Shows at 2 pm, 7 pm and 9 pm by Western time. Fridays at 1 pm, [second time uncertain], 7 pm and 9 pm.",
+      "note": "Cuma satırındaki ikinci gündüz saati normalleştirilmedi. Cuma için ayrı bir takvim tarihi basılmamış.",
+      "review": "pending"
+    },
+    {
+      "issue": "SH-1-67",
+      "pdf": 2,
+      "id": "B03",
+      "xyxy": "730,570,1200,1010",
+      "title": "İki büyük dram · Peçe",
+      "translit": "Bu programda iki büyük dram / Peçe / Ḥissî, ġarîb bir sergüẕeşti muṣavvir büyük dram 2 ḳısım / 1600 metro",
+      "tr": "Bu programda iki büyük dram. Peçe, duygusal ve sıra dışı bir macerayı anlatan iki kısımlık büyük dram. 1600 metre.",
+      "en": "Two major dramas in this programme. The Veil, a two-part drama portraying a strange, emotional adventure. 1,600 metres.",
+      "note": "Çeviri başlıkları açıklama amaçlı. Metrajdan süre türetilmedi.",
+      "review": "pending"
+    },
+    {
+      "issue": "SH-1-67",
+      "pdf": 2,
+      "id": "B04",
+      "xyxy": "240,570,770,1010",
+      "title": "Sanat ve Masumiyet",
+      "translit": "Ṣanʿat ve Maʿṣûmiyet / Pek ḥazîn ve acıḳlı bir mâcerâ-yı sevdâyı muṣavvir büyük dram — 2 ḳısım / [1?]450 metro",
+      "tr": "Sanat ve Masumiyet. Çok hüzünlü, acıklı bir aşk macerasını anlatan iki kısımlık büyük dram. [1?]450 metre.",
+      "en": "Art and Innocence. A two-part drama depicting a deeply sorrowful love affair. [1?]450 metres.",
+      "note": "Metrajın ilk basamağı silik. Sayısal analiz dışında tutulmalı.",
+      "review": "pending"
+    },
+    {
+      "issue": "SH-1-67",
+      "pdf": 2,
+      "id": "B05",
+      "xyxy": "706,1002,1210,1450",
+      "title": "Program · Sağ sütun",
+      "translit": "Program / Birinci ḳısım / 1 Piyano / 2 [V…?] nehri, pek laṭîf ṭabîʿî manẓaralar / 3 Doḳtoruñ [ẕevḳ gicesi?], pek eglenceli ḳomedi / On daḳîḳa istirâḥat / İkinci ḳısım / 4 Piyano / 5 Ṣanʿat ve Maʿṣûmiyet (2 ḳısım)",
+      "tr": "Birinci bölüm. 1 Piyano. 2 [Adı belirsiz] nehir, çok hoş doğa manzaraları. 3 Doktorun [zevk gecesi?], çok eğlenceli komedi. On dakika ara. İkinci bölüm. 4 Piyano. 5 Sanat ve Masumiyet (iki kısım).",
+      "en": "Part one. 1 Piano. 2 The [unidentified] river, delightful natural views. 3 The Doctor’s [Night of Pleasure?], a very entertaining comedy. Ten-minute interval. Part two. 4 Piano. 5 Art and Innocence (two parts).",
+      "note": "Nehir ve komedi adı kontrol edilmeli. Piyano ibaresinden icracı veya eşlik biçimi çıkarmıyoruz.",
+      "review": "pending"
+    },
+    {
+      "issue": "SH-1-67",
+      "pdf": 2,
+      "id": "B06",
+      "xyxy": "224,1012,729,1450",
+      "title": "Program · Sol sütun",
+      "translit": "6 İkinci ḳısım / 7 [K…?] (eglenceli ḳomedi) / On daḳîḳa istirâḥat / Üçüncü ḳısım / 8 Piyano / 9 Peçe (birinci ḳısım) / 10 İkinci ḳısım / 11 17 Nîsânda güneş ṭutulması (ḳomiḳ)",
+      "tr": "6 İkinci kısım. 7 [Başlık okunamadı] (eğlenceli komedi). On dakika ara. Üçüncü bölüm. 8 Piyano. 9 Peçe (birinci kısım). 10 İkinci kısım. 11 17 Nisan’da Güneş Tutulması (komik).",
+      "en": "6 Second part. 7 [Title unresolved] (entertaining comedy). Ten-minute interval. Part three. 8 Piano. 9 The Veil (first part). 10 Second part. 11 Solar Eclipse on 17 April (comic).",
+      "note": "6 ve 10 önceki başlığa dizilişten bağlanıyor. 17 Nisan başlıktaki tarih. Gösterim tarihi olarak kodlanmamalı.",
+      "review": "pending"
+    },
+    {
+      "issue": "SH-1-67",
+      "pdf": 2,
+      "id": "B07",
+      "xyxy": "220,1430,1220,1550",
+      "title": "İlan koşulları",
+      "translit": "[…] / Müdîriyet lede’l-îcâb programı kâmilen veya ḳısmen tebdîl itmek ḥaḳ ve ṣalâḥiyetine mâlikdir.",
+      "tr": "[İlk satır çözülemedi.] Yönetim gerektiğinde programı bütünüyle veya kısmen değiştirme hakkına ve yetkisine sahiptir.",
+      "en": "[First line unresolved.] Management reserves the right to change the programme in whole or in part if necessary.",
+      "note": "Değişiklik kaydı, ilan ile fiilî gösterimi ayrı tutmak için kaynağın kendi sunduğu gerekçe.",
+      "review": "pending"
+    },
+    {
+      "issue": "SH-1-67",
+      "pdf": 2,
+      "id": "B08",
+      "xyxy": "222,1535,1218,1660",
+      "title": "Bilet tarifesi",
+      "translit": "Fiyâtlar / Birinci mevḳiʿ 5 ġuruş, ikinci mevḳiʿ 3 ġuruş 10 pâre. ʿUmûm mekâtib ṭalebesiyle on yaşına ḳadar olan çoçuḳlar içün birinci mevḳiʿ 3 ġuruş 10 pâre, ikinci mevḳiʿ 2 ġuruş 10 pâre.",
+      "tr": "Birinci mevki 5 kuruş, ikinci mevki 3 kuruş 10 para. Tüm okulların öğrencileriyle on yaşına kadar çocuklar için birinci mevki 3 kuruş 10 para, ikinci mevki 2 kuruş 10 para.",
+      "en": "First class, 5 kuruş. Second class, 3 kuruş 10 para. For pupils of all schools and children up to age ten, first class costs 3 kuruş 10 para and second class 2 kuruş 10 para.",
+      "note": "Öğrenciler ve çocuklar aynı tarifede anılıyor. Yaş sınırının dahil olup olmadığı açık bırakıldı.",
+      "review": "pending"
+    },
+    {
+      "issue": "SH-1-67",
+      "pdf": 2,
+      "id": "B09",
+      "xyxy": "224,1660,1210,1770",
+      "title": "Cuma duyurusu",
+      "translit": "Diḳḳat / Cumʿa programımızda [eñ yeñi ḥarb-i ʿumûmî manẓaraları]",
+      "tr": "Dikkat! Cuma programımızda en yeni dünya savaşı görüntüleri.",
+      "en": "Attention! The latest scenes of the Great War in our Friday programme.",
+      "note": "Köşeli ayraç ilanda basılı. A07’deki görüntülerle özdeşlik kurulamadı.",
+      "review": "pending"
+    },
+    {
+      "issue": "SH-1-67",
+      "pdf": 2,
+      "id": "B10",
+      "xyxy": "215,1780,1230,1870",
+      "title": "Alt künye",
+      "translit": "Ṣâḥib ve müdîri [M. Kemâl?] / Kütübci [Bedrosyan?] Maṭbaʿası",
+      "tr": "Sahibi ve müdürü [M. Kemal?]. Kitapçı [Bedrosyan?] Matbaası.",
+      "en": "Proprietor and manager [M. Kemal?]. Bookseller [Bedrosyan?] Press.",
+      "note": "Silik dizgi. Matbaa adı otorite kaydına aktarılmadı.",
+      "review": "pending"
+    },
+    {
+      "issue": "SH-1-67",
+      "pdf": 2,
+      "id": "B11",
+      "xyxy": "50,50,226,1850",
+      "title": "Sol kenar",
+      "translit": "Cumʿa programını ḳaçırmayınız. Avrupa ḥarb-i ʿumûmîsine ʿâʾid menâẓır ve müdhiş dramlar.",
+      "tr": "Cuma programını kaçırmayın. Avrupa’daki genel savaştan görüntüler ve müthiş dramlar.",
+      "en": "Do not miss Friday’s programme. Scenes from the European war and thrilling dramas.",
+      "note": "Kenar ilanı B09 ile aynı günü tanıtıyor. İki ayrı gösterim sayılmadı.",
+      "review": "pending"
+    },
+    {
+      "issue": "SH-1-67",
+      "pdf": 2,
+      "id": "B12",
+      "xyxy": "1210,40,1435,1850",
+      "title": "Sağ kenar",
+      "translit": "Sinemamız ṣûret-i maḫṣûṣada tesḫîn idilmekdedir. / Fevḳalʿâde iki program / Çocuḳ Dünyâsı, çoçuḳlarımızıñ fikir [çiḳolatasıdır?].",
+      "tr": "Sinemamız özel olarak ısıtılmaktadır. İki olağanüstü program. Çocuk Dünyası çocuklarımızın [fikir çikolatasıdır?].",
+      "en": "Our cinema is specially heated. Two extraordinary programmes. Children’s World is [chocolate for our children’s minds?].",
+      "note": "Kenar yazıları ayrı ifadeler. Son slogan denetlenmeli. Isıtma vaadi mekân konforuna ilişkin bir tanıtım unsuru.",
+      "review": "pending"
+    }
+  ],
+  "programme": [
+    {
+      "no": "1",
+      "bolum": "1",
+      "kalem": "Piyano",
+      "tur": "müzik",
+      "blok": "B05"
+    },
+    {
+      "no": "2",
+      "bolum": "1",
+      "kalem": "[…] nehri",
+      "tur": "manzara",
+      "blok": "B05"
+    },
+    {
+      "no": "3",
+      "bolum": "1",
+      "kalem": "Doktorun [zevk gecesi?]",
+      "tur": "komedi",
+      "blok": "B05"
+    },
+    {
+      "no": "4",
+      "bolum": "2",
+      "kalem": "Piyano",
+      "tur": "müzik",
+      "blok": "B05"
+    },
+    {
+      "no": "5",
+      "bolum": "2",
+      "kalem": "Sanat ve Masumiyet",
+      "tur": "dram",
+      "blok": "B05"
+    },
+    {
+      "no": "6",
+      "bolum": "2",
+      "kalem": "İkinci kısım",
+      "tur": "devam (5?)",
+      "blok": "B06"
+    },
+    {
+      "no": "7",
+      "bolum": "2",
+      "kalem": "[…]",
+      "tur": "komedi",
+      "blok": "B06"
+    },
+    {
+      "no": "8",
+      "bolum": "3",
+      "kalem": "Piyano",
+      "tur": "müzik",
+      "blok": "B06"
+    },
+    {
+      "no": "9",
+      "bolum": "3",
+      "kalem": "Peçe",
+      "tur": "dram",
+      "blok": "B06"
+    },
+    {
+      "no": "10",
+      "bolum": "3",
+      "kalem": "İkinci kısım",
+      "tur": "devam (9?)",
+      "blok": "B06"
+    },
+    {
+      "no": "11",
+      "bolum": "3",
+      "kalem": "17 Nisan’da Güneş Tutulması",
+      "tur": "komik",
+      "blok": "B06"
+    }
+  ],
+  "prices": [
+    {
+      "tarife": "Genel",
+      "mevki": "1",
+      "kurus": "5",
+      "para": "0",
+      "blok": "B08"
+    },
+    {
+      "tarife": "Genel",
+      "mevki": "2",
+      "kurus": "3",
+      "para": "10",
+      "blok": "B08"
+    },
+    {
+      "tarife": "Öğrenci ve çocuk",
+      "mevki": "1",
+      "kurus": "3",
+      "para": "10",
+      "blok": "B08"
+    },
+    {
+      "tarife": "Öğrenci ve çocuk",
+      "mevki": "2",
+      "kurus": "2",
+      "para": "10",
+      "blok": "B08"
+    }
+  ],
+  "entities": [
+    {
+      "ad": "Sinema Haberleri",
+      "tur": "yayın",
+      "rol": "gazete",
+      "blok": "A01"
+    },
+    {
+      "ad": "M. Kemâl",
+      "tur": "kişi",
+      "rol": "sahip ve müdür",
+      "blok": "A01"
+    },
+    {
+      "ad": "İstanbul",
+      "tur": "yer",
+      "rol": "başkent",
+      "blok": "A02"
+    },
+    {
+      "ad": "Ali Efendi Sineması",
+      "tur": "salon",
+      "rol": "övgünün konusu",
+      "blok": "A02"
+    },
+    {
+      "ad": "Takdirci",
+      "tur": "imza",
+      "rol": "yazarın kimliği açık",
+      "blok": "A05"
+    },
+    {
+      "ad": "Fatih Camii",
+      "tur": "yer",
+      "rol": "gösterilerin yapıldığı avlu",
+      "blok": "A07"
+    },
+    {
+      "ad": "Ayastefanos",
+      "tur": "yer",
+      "rol": "anıtın yakın çevresi",
+      "blok": "A07"
+    },
+    {
+      "ad": "Ali Fuad Bey",
+      "tur": "kişi",
+      "rol": "ortak ve operatör",
+      "blok": "A07"
+    },
+    {
+      "ad": "Mösyö Mordo",
+      "tur": "kişi",
+      "rol": "çekim haberinde anılır, seslendirme belirsiz",
+      "blok": "A07"
+    },
+    {
+      "ad": "Budapeşte",
+      "tur": "yer",
+      "rol": "banyo için bildirilen sevk yeri",
+      "blok": "A08"
+    },
+    {
+      "ad": "Müjdeci",
+      "tur": "imza",
+      "rol": "yazarın kimliği açık",
+      "blok": "A08"
+    },
+    {
+      "ad": "Bâbıâli Caddesi",
+      "tur": "yer",
+      "rol": "salon adresi",
+      "blok": "B01"
+    },
+    {
+      "ad": "Sabah Matbaası",
+      "tur": "kurum",
+      "rol": "adres tarifi",
+      "blok": "B01"
+    },
+    {
+      "ad": "Peçe",
+      "tur": "ilan başlığı",
+      "rol": "özgün film kimliği açık",
+      "blok": "B03"
+    },
+    {
+      "ad": "Sanat ve Masumiyet",
+      "tur": "ilan başlığı",
+      "rol": "özgün film kimliği açık",
+      "blok": "B04"
+    },
+    {
+      "ad": "Çocuk Dünyası",
+      "tur": "ad",
+      "rol": "kenar ilanı",
+      "blok": "B12"
+    }
+  ],
+  "contexts": [
+    {
+      "issue": "SH-1-67",
+      "source": "173",
+      "location": "PDF 1 · 14",
+      "form": "millî bir temâşâ-ḫâne",
+      "context": "Mekânı millî sıfatıyla öven editoryal ifade",
+      "layer": "V1-A alıntısı",
+      "ocv": "OCV-0011",
+      "review": "Görüntü ve uzman kontrolü bekliyor",
+      "excerpt": "",
+      "locator": "sinema haberleri 1. sene numara 67.pdf",
+      "block": "A02"
+    },
+    {
+      "issue": "SH-1-67",
+      "source": "173",
+      "location": "PDF 1 · 19",
+      "form": "şerîṭleriñ gösterilmesi",
+      "context": "Savaş görüntülerinin gösterimi",
+      "layer": "V1-A alıntısı",
+      "ocv": "OCV-0010",
+      "review": "Görüntü ve uzman kontrolü bekliyor",
+      "excerpt": "",
+      "locator": "sinema haberleri 1. sene numara 67.pdf",
+      "block": "A04"
+    },
+    {
+      "issue": "SH-1-67",
+      "source": "173",
+      "location": "PDF 1 · 30",
+      "form": "operatör",
+      "context": "Çekim yapan kişi için meslek adı",
+      "layer": "V1-A alıntısı",
+      "ocv": "OCV-0012",
+      "review": "Görüntü ve uzman kontrolü bekliyor",
+      "excerpt": "",
+      "locator": "sinema haberleri 1. sene numara 67.pdf",
+      "block": "A07"
+    },
+    {
+      "issue": "SH-1-67",
+      "source": "173",
+      "location": "PDF 2 · Ali Efendi Sineması",
+      "form": "fevkalâde program",
+      "context": "İlanın programı tanıtma biçimi.",
+      "layer": "Program ilanı · ön okuma",
+      "ocv": "",
+      "review": "Uzman kontrolü bekliyor",
+      "excerpt": "fevkalâde program",
+      "locator": "sinema haberleri 1. sene numara 67.pdf",
+      "block": "B02"
+    },
+    {
+      "issue": "SH-1-67",
+      "source": "173",
+      "location": "PDF 2 · Ali Efendi Sineması",
+      "form": "dram",
+      "context": "Programın tanıtımında tür etiketi.",
+      "layer": "Program ilanı · ön okuma",
+      "ocv": "",
+      "review": "Uzman kontrolü bekliyor",
+      "excerpt": "bu programda iki büyük dram",
+      "locator": "sinema haberleri 1. sene numara 67.pdf",
+      "block": "B03"
+    },
+    {
+      "issue": "SH-1-67",
+      "source": "173",
+      "location": "PDF 2 · Ali Efendi Sineması",
+      "form": "kısım",
+      "context": "İki film kutusunda da bölümlenme belirtilmiş.",
+      "layer": "Program ilanı · ön okuma",
+      "ocv": "",
+      "review": "Uzman kontrolü bekliyor",
+      "excerpt": "2 kısım",
+      "locator": "sinema haberleri 1. sene numara 67.pdf",
+      "block": "B05"
+    },
+    {
+      "issue": "SH-1-67",
+      "source": "173",
+      "location": "PDF 2 · Ali Efendi Sineması",
+      "form": "metro",
+      "context": "Film uzunluğu için kullanılan birim. Süreye çevrilmedi.",
+      "layer": "Program ilanı · ön okuma",
+      "ocv": "",
+      "review": "Uzman kontrolü bekliyor",
+      "excerpt": "1600 metro",
+      "locator": "sinema haberleri 1. sene numara 67.pdf",
+      "block": "B03"
+    },
+    {
+      "issue": "SH-1-67",
+      "source": "173",
+      "location": "PDF 2 · Ali Efendi Sineması",
+      "form": "piyano",
+      "context": "Programda 1, 4 ve 8. sıralarda yer alıyor. İcra biçimi belirsiz.",
+      "layer": "Program ilanı · ön okuma",
+      "ocv": "",
+      "review": "Uzman kontrolü bekliyor",
+      "excerpt": "piyano",
+      "locator": "sinema haberleri 1. sene numara 67.pdf",
+      "block": "B05"
+    },
+    {
+      "issue": "SH-1-67",
+      "source": "173",
+      "location": "PDF 2 · Ali Efendi Sineması",
+      "form": "istirahat",
+      "context": "Program akışında iki ara ilan ediliyor.",
+      "layer": "Program ilanı · ön okuma",
+      "ocv": "",
+      "review": "Uzman kontrolü bekliyor",
+      "excerpt": "on dakika istirahat",
+      "locator": "sinema haberleri 1. sene numara 67.pdf",
+      "block": "B05"
+    },
+    {
+      "issue": "SH-1-67",
+      "source": "173",
+      "location": "PDF 2 · Ali Efendi Sineması",
+      "form": "komedi",
+      "context": "Programda tür bildiren sözcük.",
+      "layer": "Program ilanı · ön okuma",
+      "ocv": "",
+      "review": "Uzman kontrolü bekliyor",
+      "excerpt": "komedi",
+      "locator": "sinema haberleri 1. sene numara 67.pdf",
+      "block": "B05"
+    },
+    {
+      "issue": "SH-1-67",
+      "source": "173",
+      "location": "PDF 2 · Ali Efendi Sineması",
+      "form": "müdüriyet",
+      "context": "Programı değiştirme yetkisi işletmeye atfediliyor.",
+      "layer": "Program ilanı · ön okuma",
+      "ocv": "",
+      "review": "Uzman kontrolü bekliyor",
+      "excerpt": "müdüriyet",
+      "locator": "sinema haberleri 1. sene numara 67.pdf",
+      "block": "B07"
+    },
+    {
+      "issue": "SH-1-67",
+      "source": "173",
+      "location": "PDF 2 · Ali Efendi Sineması",
+      "form": "tebdil",
+      "context": "İlanın sonundaki değişiklik kaydı.",
+      "layer": "Program ilanı · ön okuma",
+      "ocv": "",
+      "review": "Uzman kontrolü bekliyor",
+      "excerpt": "kâmilen veya kısmen tebdil",
+      "locator": "sinema haberleri 1. sene numara 67.pdf",
+      "block": "B07"
+    },
+    {
+      "issue": "SH-1-67",
+      "source": "173",
+      "location": "PDF 2 · Ali Efendi Sineması",
+      "form": "birinci mevki",
+      "context": "Fiyat kategorisi. Salondaki konumu belirtilmiyor.",
+      "layer": "Program ilanı · ön okuma",
+      "ocv": "",
+      "review": "Uzman kontrolü bekliyor",
+      "excerpt": "birinci mevki 5 kuruş",
+      "locator": "sinema haberleri 1. sene numara 67.pdf",
+      "block": "B08"
+    },
+    {
+      "issue": "SH-1-67",
+      "source": "173",
+      "location": "PDF 2 · Ali Efendi Sineması",
+      "form": "ikinci mevki",
+      "context": "Fiyat kategorisi.",
+      "layer": "Program ilanı · ön okuma",
+      "ocv": "",
+      "review": "Uzman kontrolü bekliyor",
+      "excerpt": "ikinci mevki 3 kuruş 10 para",
+      "locator": "sinema haberleri 1. sene numara 67.pdf",
+      "block": "B08"
+    },
+    {
+      "issue": "SH-1-67",
+      "source": "173",
+      "location": "PDF 2 · Ali Efendi Sineması",
+      "form": "mekâtib talebesi",
+      "context": "Özel tarifenin muhataplarından biri.",
+      "layer": "Program ilanı · ön okuma",
+      "ocv": "",
+      "review": "Uzman kontrolü bekliyor",
+      "excerpt": "umum mekâtib talebesi",
+      "locator": "sinema haberleri 1. sene numara 67.pdf",
+      "block": "B08"
+    },
+    {
+      "issue": "SH-1-67",
+      "source": "173",
+      "location": "PDF 2 · Ali Efendi Sineması",
+      "form": "çocuklar",
+      "context": "Yaş sınırı içeren tarife.",
+      "layer": "Program ilanı · ön okuma",
+      "ocv": "",
+      "review": "Uzman kontrolü bekliyor",
+      "excerpt": "on yaşına kadar olan çocuklar",
+      "locator": "sinema haberleri 1. sene numara 67.pdf",
+      "block": "B08"
+    },
+    {
+      "issue": "SH-1-67",
+      "source": "173",
+      "location": "PDF 2 · Ali Efendi Sineması",
+      "form": "harb-i umumî",
+      "context": "Cuma programına yönelik duyuru. Gösterildiği kesinleştirilemez.",
+      "layer": "Program ilanı · ön okuma",
+      "ocv": "",
+      "review": "Uzman kontrolü bekliyor",
+      "excerpt": "harb-i umumî manzaraları",
+      "locator": "sinema haberleri 1. sene numara 67.pdf",
+      "block": "B09"
+    }
+  ]
+}

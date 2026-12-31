@@ -1,0 +1,1091 @@
+{
+  "type": "FeatureCollection",
+  "name": "ottoman_cinema_press_istanbul_venues_1896_1928",
+  "metadata": {
+    "epistemic_warning": "All coordinates are street_approx or district_centroid approximations. Exact cadastral parcel mapping is pending archival blueprint verification.",
+    "source": "Ottoman Cinema Press (OCP) v1.0",
+    "repository": "https://github.com/ayhauy/ottoman-cinema-press"
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          28.985,
+          41.0525
+        ]
+      },
+      "properties": {
+        "venue_id": "IST-VEN-01",
+        "venue_name_canonical": "Pangaltı Sineması",
+        "multilingual_variants": "Pangaltı; Cinéma Pangalti",
+        "district": "Şişli / Pangaltı",
+        "neighborhood_or_street": "Pangaltı",
+        "venue_category": "dedicated_cinema",
+        "first_attested_year": 1924,
+        "last_attested_year": 1924,
+        "source_layers": "SR-1924",
+        "coord_precision": "district_centroid",
+        "epistemic_note": "Listed first in Sinema Rehberi April 1924; hosted both films and Istanbul Operet Heyeti.",
+        "review_status": "pending"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          28.9845,
+          41.0365
+        ]
+      },
+      "properties": {
+        "venue_id": "IST-VEN-02",
+        "venue_name_canonical": "Majik (Magic) Sineması",
+        "multilingual_variants": "Majik; Magic; Ciné Magic; Yeni Melek context unmerged",
+        "district": "Beyoğlu",
+        "neighborhood_or_street": "Taksim / Sıraselviler",
+        "venue_category": "dedicated_cinema",
+        "first_attested_year": 1920,
+        "last_attested_year": 1928,
+        "source_layers": "SR-1924; BOA/BCA; Gallica",
+        "coord_precision": "street_approx",
+        "epistemic_note": "Prominent Taksim/Beyoğlu cinema attested across Sinema Rehberi 1924, BOA/BCA, and Francophone press.",
+        "review_status": "pending"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          28.9785,
+          41.0338
+        ]
+      },
+      "properties": {
+        "venue_id": "IST-VEN-03",
+        "venue_name_canonical": "Etual (Étoile) Sineması",
+        "multilingual_variants": "Etual; Ciné Étoile; Étoile",
+        "district": "Beyoğlu",
+        "neighborhood_or_street": "Grand-Rue de Péra (İstiklal Cad.)",
+        "venue_category": "dedicated_cinema",
+        "first_attested_year": 1919,
+        "last_attested_year": 1928,
+        "source_layers": "SR-1924; Gallica; BOA/BCA",
+        "coord_precision": "street_approx",
+        "epistemic_note": "Pera cinema attested in Sinema Rehberi 1924, Gallica (Ciné-journal / French press), and state archives.",
+        "review_status": "pending"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          28.9775,
+          41.033
+        ]
+      },
+      "properties": {
+        "venue_id": "IST-VEN-04",
+        "venue_name_canonical": "Kozmograf (Cosmographe) Sineması",
+        "multilingual_variants": "Kozmograf; Cosmographe",
+        "district": "Beyoğlu",
+        "neighborhood_or_street": "Grand-Rue de Péra",
+        "venue_category": "dedicated_cinema",
+        "first_attested_year": 1914,
+        "last_attested_year": 1924,
+        "source_layers": "SR-1924; Gallica",
+        "coord_precision": "street_approx",
+        "epistemic_note": "Listed in Sinema Rehberi 1924 screening 15-part serial Arslan Yürekli Jak.",
+        "review_status": "pending"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          28.979,
+          41.0342
+        ]
+      },
+      "properties": {
+        "venue_id": "IST-VEN-05",
+        "venue_name_canonical": "Rus Amerikan Sineması",
+        "multilingual_variants": "Rus Amerikan; Ciné Russe-Américain",
+        "district": "Beyoğlu",
+        "neighborhood_or_street": "Pera / Beyoğlu",
+        "venue_category": "dedicated_cinema",
+        "first_attested_year": 1920,
+        "last_attested_year": 1924,
+        "source_layers": "SR-1924; BOA/BCA",
+        "coord_precision": "district_centroid",
+        "epistemic_note": "Attested in Sinema Rehberi 1924 and early 1920s Beyoğlu listings.",
+        "review_status": "pending"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          28.9765,
+          41.0322
+        ]
+      },
+      "properties": {
+        "venue_id": "IST-VEN-06",
+        "venue_name_canonical": "Elektra (Électra) Sineması",
+        "multilingual_variants": "Elektra; Électra",
+        "district": "Beyoğlu",
+        "neighborhood_or_street": "Pera / Beyoğlu",
+        "venue_category": "dedicated_cinema",
+        "first_attested_year": 1922,
+        "last_attested_year": 1926,
+        "source_layers": "SR-1924; Gallica",
+        "coord_precision": "district_centroid",
+        "epistemic_note": "Listed in Sinema Rehberi April 1924.",
+        "review_status": "pending"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          28.98,
+          41.0348
+        ]
+      },
+      "properties": {
+        "venue_id": "IST-VEN-07",
+        "venue_name_canonical": "Lüksemburg (Luxembourg) Sineması",
+        "multilingual_variants": "Lüksemburg; Cinéma Luxembourg",
+        "district": "Beyoğlu",
+        "neighborhood_or_street": "Grand-Rue de Péra",
+        "venue_category": "dedicated_cinema",
+        "first_attested_year": 1914,
+        "last_attested_year": 1926,
+        "source_layers": "SR-1924; BOA/BCA; Gallica",
+        "coord_precision": "street_approx",
+        "epistemic_note": "Major Pera cinema attested in Sinema Rehberi 1924 and BOA/BCA.",
+        "review_status": "pending"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          28.978,
+          41.0335
+        ]
+      },
+      "properties": {
+        "venue_id": "IST-VEN-08",
+        "venue_name_canonical": "Ekler (Éclair) Sineması",
+        "multilingual_variants": "Ekler; Ciné Éclair; Éclair",
+        "district": "Beyoğlu",
+        "neighborhood_or_street": "Grand-Rue de Péra",
+        "venue_category": "dedicated_cinema",
+        "first_attested_year": 1911,
+        "last_attested_year": 1926,
+        "source_layers": "SR-1924; Gallica; BOA/BCA",
+        "coord_precision": "street_approx",
+        "epistemic_note": "Attested in Francophone press, BOA/BCA, and Sinema Rehberi 1924.",
+        "review_status": "pending"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          28.9585,
+          41.0138
+        ]
+      },
+      "properties": {
+        "venue_id": "IST-VEN-09",
+        "venue_name_canonical": "Şark Sineması",
+        "multilingual_variants": "Şark; Şark Sineması",
+        "district": "Fatih",
+        "neighborhood_or_street": "Şehzadebaşı / Direklerarası",
+        "venue_category": "dedicated_cinema",
+        "first_attested_year": 1914,
+        "last_attested_year": 1928,
+        "source_layers": "SR-1924; BOA/BCA",
+        "coord_precision": "street_approx",
+        "epistemic_note": "Historic peninsula cinema attested in Sinema Rehberi 1924 and BOA/BCA.",
+        "review_status": "pending"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          28.9805,
+          41.0352
+        ]
+      },
+      "properties": {
+        "venue_id": "IST-VEN-10",
+        "venue_name_canonical": "Palas (Palace) Sineması",
+        "multilingual_variants": "Palas; Sinema Palas; Ciné-Palace",
+        "district": "Beyoğlu",
+        "neighborhood_or_street": "Pera / Beyoğlu",
+        "venue_category": "dedicated_cinema",
+        "first_attested_year": 1914,
+        "last_attested_year": 1928,
+        "source_layers": "SR-1924; BOA/BCA; Gallica",
+        "coord_precision": "street_approx",
+        "epistemic_note": "Note: multiple Istanbul venues bore 'Palas/Palace' (incl. Divanyolu Sinema Palas 1914); keep Pera and Divanyolu records distinct pending deed audit.",
+        "review_status": "pending"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          28.9742,
+          41.0312
+        ]
+      },
+      "properties": {
+        "venue_id": "IST-VEN-11",
+        "venue_name_canonical": "Anfi (Amphithéâtre / Pathé) Sineması",
+        "multilingual_variants": "Anfi; Pathé-Théâtre; Cinéma Pathé; Amphithéâtre de Péra; Cinémathéâtre de Péra (context)",
+        "district": "Beyoğlu",
+        "neighborhood_or_street": "Tepebaşı (Petits-Champs)",
+        "venue_category": "dedicated_cinema",
+        "first_attested_year": 1908,
+        "last_attested_year": 1928,
+        "source_layers": "La Turquie; Gallica; SR-1924; BOA/BCA",
+        "coord_precision": "street_approx",
+        "epistemic_note": "Direct continuity with the landmark 1908 Tepebaşı Pathé / Amphithéâtre permanent cinema hall; verified in La Turquie 1908-1911 and Sinema Rehberi 1924.",
+        "review_status": "pending"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          28.9795,
+          41.0345
+        ]
+      },
+      "properties": {
+        "venue_id": "IST-VEN-12",
+        "venue_name_canonical": "Majestik (Majestic) Sineması",
+        "multilingual_variants": "Majestik; Ciné Majestic; Majestic",
+        "district": "Beyoğlu",
+        "neighborhood_or_street": "Grand-Rue de Péra",
+        "venue_category": "dedicated_cinema",
+        "first_attested_year": 1914,
+        "last_attested_year": 1928,
+        "source_layers": "SR-1924; Gallica; BOA/BCA",
+        "coord_precision": "street_approx",
+        "epistemic_note": "Prominent Beyoğlu cinema attested across Sinema Rehberi 1924, Gallica, and BOA/BCA.",
+        "review_status": "pending"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          28.9772,
+          41.0332
+        ]
+      },
+      "properties": {
+        "venue_id": "IST-VEN-13",
+        "venue_name_canonical": "Elhamra (Alhambra) Sineması",
+        "multilingual_variants": "Elhamra; Ciné Alhambra; Alhambra",
+        "district": "Beyoğlu",
+        "neighborhood_or_street": "Grand-Rue de Péra (İstiklal Cad.)",
+        "venue_category": "dedicated_cinema",
+        "first_attested_year": 1922,
+        "last_attested_year": 1928,
+        "source_layers": "SR-1924; Gallica; BOA/BCA",
+        "coord_precision": "street_approx",
+        "epistemic_note": "Flagship Beyoğlu cinema (İpekçi context) attested across Sinema Rehberi 1924, Gallica, and BCA.",
+        "review_status": "pending"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          28.9592,
+          41.0132
+        ]
+      },
+      "properties": {
+        "venue_id": "IST-VEN-14",
+        "venue_name_canonical": "Şehbal Sineması",
+        "multilingual_variants": "Şehbal; Şehbal Sineması",
+        "district": "Fatih",
+        "neighborhood_or_street": "Şehzadebaşı / Historic Peninsula",
+        "venue_category": "dedicated_cinema",
+        "first_attested_year": 1922,
+        "last_attested_year": 1925,
+        "source_layers": "SR-1924",
+        "coord_precision": "district_centroid",
+        "epistemic_note": "Listed in Sinema Rehberi 1924; alternated film screenings (Parizet) with live theater (Bülbül).",
+        "review_status": "pending"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          29.0285,
+          40.9885
+        ]
+      },
+      "properties": {
+        "venue_id": "IST-VEN-15",
+        "venue_name_canonical": "Hale Sineması",
+        "multilingual_variants": "Hale; Hale Sineması (Kadıköy)",
+        "district": "Kadıköy",
+        "neighborhood_or_street": "Kadıköy (Bahariye / Altıyol area)",
+        "venue_category": "dedicated_cinema",
+        "first_attested_year": 1919,
+        "last_attested_year": 1928,
+        "source_layers": "SR-1924; BOA/BCA",
+        "coord_precision": "district_centroid",
+        "epistemic_note": "Key Anatolian-side cinema listed in Sinema Rehberi April 1924.",
+        "review_status": "pending"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          28.9752,
+          41.0132
+        ]
+      },
+      "properties": {
+        "venue_id": "IST-VEN-16",
+        "venue_name_canonical": "Ali Efendi Sineması",
+        "multilingual_variants": "Ali Efendi; ʿAlî Efendi Sineması",
+        "district": "Fatih",
+        "neighborhood_or_street": "Bâb-ı Âlî Caddesi (opposite Sabah Matbaası), Sirkeci/Cağaloğlu",
+        "venue_category": "dedicated_cinema",
+        "first_attested_year": 1914,
+        "last_attested_year": 1926,
+        "source_layers": "SH-1-67; SR-1924; BOA/BCA",
+        "coord_precision": "street_approx",
+        "epistemic_note": "Primary subject of OCP Pilot Critical Edition SH-1-67 (9 Dec 1914); still operating actively in Sinema Rehberi April 1924.",
+        "review_status": "pending"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          28.976,
+          41.014
+        ]
+      },
+      "properties": {
+        "venue_id": "IST-VEN-17",
+        "venue_name_canonical": "Kemal Bey Sineması",
+        "multilingual_variants": "Kemal Bey; Kemal Bey Sineması",
+        "district": "Fatih",
+        "neighborhood_or_street": "Sirkeci / Bâbıâli",
+        "venue_category": "dedicated_cinema",
+        "first_attested_year": 1914,
+        "last_attested_year": 1926,
+        "source_layers": "SR-1924; BOA/BCA",
+        "coord_precision": "street_approx",
+        "epistemic_note": "Listed in Sinema Rehberi April 1924 screening domestic feature Boğaziçi Esrarı (Millî Facia).",
+        "review_status": "pending"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          28.9772,
+          41.0118
+        ]
+      },
+      "properties": {
+        "venue_id": "IST-VEN-18",
+        "venue_name_canonical": "Alemdar Sineması",
+        "multilingual_variants": "Alemdar; Alemdar Sineması",
+        "district": "Fatih",
+        "neighborhood_or_street": "Sirkeci / Alemdar Caddesi",
+        "venue_category": "dedicated_cinema",
+        "first_attested_year": 1914,
+        "last_attested_year": 1926,
+        "source_layers": "SR-1924; BOA/BCA",
+        "coord_precision": "street_approx",
+        "epistemic_note": "Historic peninsula cinema in Sirkeci/Alemdar; listed in Sinema Rehberi 1924.",
+        "review_status": "pending"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          28.9578,
+          41.0142
+        ]
+      },
+      "properties": {
+        "venue_id": "IST-VEN-19",
+        "venue_name_canonical": "Millî Sinema",
+        "multilingual_variants": "Millî; Millî Sinema (Şehzadebaşı)",
+        "district": "Fatih",
+        "neighborhood_or_street": "Şehzadebaşı / Direklerarası",
+        "venue_category": "dedicated_cinema",
+        "first_attested_year": 1914,
+        "last_attested_year": 1928,
+        "source_layers": "SR-1924; Periodicals (Film Mecmuası); BOA/BCA",
+        "coord_precision": "street_approx",
+        "epistemic_note": "Major Şehzadebaşı cinema; also housed Year 1 editorial office of Film Mecmuası / Le Film (1925).",
+        "review_status": "pending"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          28.9565,
+          41.0135
+        ]
+      },
+      "properties": {
+        "venue_id": "IST-VEN-20",
+        "venue_name_canonical": "Felek Sineması",
+        "multilingual_variants": "Felek; Felek Sineması",
+        "district": "Fatih",
+        "neighborhood_or_street": "Şehzadebaşı / Historic Peninsula",
+        "venue_category": "dedicated_cinema",
+        "first_attested_year": 1922,
+        "last_attested_year": 1925,
+        "source_layers": "SR-1924",
+        "coord_precision": "district_centroid",
+        "epistemic_note": "Listed in Sinema Rehberi April 1924 screening Zorro'nun İşareti and Jackie Coogan's Piç Kurusu.",
+        "review_status": "pending"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          28.981,
+          41.0095
+        ]
+      },
+      "properties": {
+        "venue_id": "IST-VEN-21",
+        "venue_name_canonical": "Müze-i Askerî (Askerî Müze) Sineması",
+        "multilingual_variants": "Müze-i Askerî; Askerî Müze Sineması; Cinéma du Musée Militaire",
+        "district": "Fatih",
+        "neighborhood_or_street": "Sultanahmet (Aya İrini / Topkapı outer courtyard)",
+        "venue_category": "palace_or_institutional",
+        "first_attested_year": 1914,
+        "last_attested_year": 1926,
+        "source_layers": "SR-1924; Gallica; BOA/BCA",
+        "coord_precision": "street_approx",
+        "epistemic_note": "Military Museum cinema attested in Tasvir-i Efkâr (1914), BOA, Gallica, and Sinema Rehberi April 1924.",
+        "review_status": "pending"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          28.9725,
+          41.0082
+        ]
+      },
+      "properties": {
+        "venue_id": "IST-VEN-22",
+        "venue_name_canonical": "Zuhal Sineması",
+        "multilingual_variants": "Zuhal Sineması (Divanyolu'nda yeni açıldı)",
+        "district": "Fatih",
+        "neighborhood_or_street": "Divanyolu",
+        "venue_category": "dedicated_cinema",
+        "first_attested_year": 1924,
+        "last_attested_year": 1924,
+        "source_layers": "SR-1924",
+        "coord_precision": "street_approx",
+        "epistemic_note": "Explicitly marked 'Divanyolu'nda yeni açıldı' (newly opened on Divanyolu) on April 1924 Sinema Rehberi covers.",
+        "review_status": "pending"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          29.0265,
+          40.9905
+        ]
+      },
+      "properties": {
+        "venue_id": "IST-VEN-23",
+        "venue_name_canonical": "Mısırlıoğlu Halk Tiyatrosu / Sineması",
+        "multilingual_variants": "Mısırlıoğlu Halk Tiyatrosu; Mısırlıoğlu Halk Sineması",
+        "district": "Kadıköy",
+        "neighborhood_or_street": "Kadıköy (Mısırlıoğlu)",
+        "venue_category": "mixed_venue_or_theater",
+        "first_attested_year": 1924,
+        "last_attested_year": 1924,
+        "source_layers": "SR-1924",
+        "coord_precision": "district_centroid",
+        "epistemic_note": "Hybrid Kadıköy theater listed under Tiyatrolar in Sinema Rehberi 1924 with explicit note 'Bu gece sinemadır'.",
+        "review_status": "pending"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          28.9778,
+          41.0328
+        ]
+      },
+      "properties": {
+        "venue_id": "IST-VEN-24",
+        "venue_name_canonical": "Salle Sponeck (Brasserie Sponeck)",
+        "multilingual_variants": "Salle Sponeck; İsponek Salonu; Brasserie Sponeck",
+        "district": "Beyoğlu",
+        "neighborhood_or_street": "Grand-Rue de Péra (Galatasaray)",
+        "venue_category": "mixed_venue_or_theater",
+        "first_attested_year": 1896,
+        "last_attested_year": 1897,
+        "source_layers": "Gallica (Le Stamboul 12 Dec 1896)",
+        "coord_precision": "street_approx",
+        "epistemic_note": "Site of the earliest verified public cinematograph screenings in Istanbul (Le Stamboul, 12 Dec 1896: 'Photographie vivante. Projections animées de grandeur naturelle').",
+        "review_status": "pending"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          28.9748,
+          41.0315
+        ]
+      },
+      "properties": {
+        "venue_id": "IST-VEN-25",
+        "venue_name_canonical": "Cinémathéâtre de Péra (Weinberg & Pappadopoulos)",
+        "multilingual_variants": "Cinémathéâtre de Péra; Pathé Péra (1908)",
+        "district": "Beyoğlu",
+        "neighborhood_or_street": "Pera / Tepebaşı",
+        "venue_category": "dedicated_cinema",
+        "first_attested_year": 1908,
+        "last_attested_year": 1908,
+        "source_layers": "La Turquie (22 Sep 1908)",
+        "coord_precision": "street_approx",
+        "epistemic_note": "Front-page La Turquie (22 Sep 1908) documents audience protest & ticket refund dispute involving Sigmund Weinberg & Stavro Pappadopoulos. Kept distinct from later Anfi until property continuity is fully audited.",
+        "review_status": "pending"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          29.027,
+          40.9895
+        ]
+      },
+      "properties": {
+        "venue_id": "IST-VEN-26",
+        "venue_name_canonical": "Cinéma de Rome (Kadıköy)",
+        "multilingual_variants": "Cinéma de Rome; Roma Sineması (Kadıköy)",
+        "district": "Kadıköy",
+        "neighborhood_or_street": "Kadıköy",
+        "venue_category": "dedicated_cinema",
+        "first_attested_year": 1908,
+        "last_attested_year": 1911,
+        "source_layers": "La Turquie (1908-1911)",
+        "coord_precision": "district_centroid",
+        "epistemic_note": "Early Anatolian-side cinema visually verified in La Turquie (1908-1911).",
+        "review_status": "pending"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          28.9788,
+          41.034
+        ]
+      },
+      "properties": {
+        "venue_id": "IST-VEN-27",
+        "venue_name_canonical": "Théâtre Odéon (Pera)",
+        "multilingual_variants": "Odéon; Odeon; Théâtre Odéon",
+        "district": "Beyoğlu",
+        "neighborhood_or_street": "Grand-Rue de Péra",
+        "venue_category": "mixed_venue_or_theater",
+        "first_attested_year": 1897,
+        "last_attested_year": 1914,
+        "source_layers": "La Turquie; Gallica; BOA/BCA",
+        "coord_precision": "street_approx",
+        "epistemic_note": "Major Pera theater hosting early cinematograph/projected entertainments; attested in La Turquie, Gallica, and BOA.",
+        "review_status": "pending"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          28.976,
+          41.032
+        ]
+      },
+      "properties": {
+        "venue_id": "IST-VEN-28",
+        "venue_name_canonical": "Théâtre des Variétés (Pera)",
+        "multilingual_variants": "Variétés; Théâtre des Variétés",
+        "district": "Beyoğlu",
+        "neighborhood_or_street": "Grand-Rue de Péra",
+        "venue_category": "mixed_venue_or_theater",
+        "first_attested_year": 1897,
+        "last_attested_year": 1914,
+        "source_layers": "La Turquie; Gallica; BOA/BCA",
+        "coord_precision": "street_approx",
+        "epistemic_note": "Pera variety theater hosting cinematograph programmes and charity galas.",
+        "review_status": "pending"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          29.0112,
+          41.0498
+        ]
+      },
+      "properties": {
+        "venue_id": "IST-VEN-29",
+        "venue_name_canonical": "Théâtre d'Abdul-Hamid / Yıldız Sarayı",
+        "multilingual_variants": "Yıldız Sarayı Tiyatrosu; Théâtre d'Abdul-Hamid",
+        "district": "Beşiktaş",
+        "neighborhood_or_street": "Yıldız Palace",
+        "venue_category": "palace_or_institutional",
+        "first_attested_year": 1896,
+        "last_attested_year": 1909,
+        "source_layers": "La Turquie; Gallica; BOA",
+        "coord_precision": "street_approx",
+        "epistemic_note": "Imperial palace screenings (Bertrand / court projections) and post-1909 reporting in La Turquie & BOA Y.PRK./Y.MTV. fonds.",
+        "review_status": "pending"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          28.9858,
+          41.0372
+        ]
+      },
+      "properties": {
+        "venue_id": "IST-VEN-30",
+        "venue_name_canonical": "Jardin Réchadié / Taksim Bahçesi",
+        "multilingual_variants": "Jardin Réchadié; Taksim Bahçesi",
+        "district": "Beyoğlu",
+        "neighborhood_or_street": "Taksim",
+        "venue_category": "open_air_or_garden",
+        "first_attested_year": 1909,
+        "last_attested_year": 1914,
+        "source_layers": "La Turquie; BOA/BCA",
+        "coord_precision": "district_centroid",
+        "epistemic_note": "Open-air garden screenings attested in La Turquie (1909-1911) and BOA.",
+        "review_status": "pending"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          28.9735,
+          41.0308
+        ]
+      },
+      "properties": {
+        "venue_id": "IST-VEN-31",
+        "venue_name_canonical": "Nouveau-Cirque (Pera)",
+        "multilingual_variants": "Nouveau-Cirque; Pera Sirki",
+        "district": "Beyoğlu",
+        "neighborhood_or_street": "Pera / Tepebaşı",
+        "venue_category": "mixed_venue_or_theater",
+        "first_attested_year": 1908,
+        "last_attested_year": 1914,
+        "source_layers": "La Turquie; Gallica",
+        "coord_precision": "district_centroid",
+        "epistemic_note": "Circus/variety arena attested with cinematograph attractions in La Turquie (1908-1911).",
+        "review_status": "pending"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          28.9812,
+          41.0355
+        ]
+      },
+      "properties": {
+        "venue_id": "IST-VEN-32",
+        "venue_name_canonical": "Opera Sineması (Ciné-Opéra)",
+        "multilingual_variants": "Opera Sineması; Ciné-Opéra",
+        "district": "Beyoğlu",
+        "neighborhood_or_street": "Grand-Rue de Péra (İstiklal Cad.)",
+        "venue_category": "dedicated_cinema",
+        "first_attested_year": 1924,
+        "last_attested_year": 1928,
+        "source_layers": "Periodicals (Opera-Sine); Gallica; BOA/BCA",
+        "coord_precision": "street_approx",
+        "epistemic_note": "Publisher of bilingual weekly Opera-Sine / Opera-Ciné (1924-1925); attested in Gallica and BCA.",
+        "review_status": "pending"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          28.9789,
+          41.0341
+        ]
+      },
+      "properties": {
+        "venue_id": "IST-VEN-33",
+        "venue_name_canonical": "Alkazar (Alcazar) Sineması",
+        "multilingual_variants": "Alkazar; Ciné Alcazar; Alcazar",
+        "district": "Beyoğlu",
+        "neighborhood_or_street": "Grand-Rue de Péra (İstiklal Cad.)",
+        "venue_category": "dedicated_cinema",
+        "first_attested_year": 1920,
+        "last_attested_year": 1928,
+        "source_layers": "Periodicals (Film Mecmuası); Gallica; BOA/BCA",
+        "coord_precision": "street_approx",
+        "epistemic_note": "Beyoğlu cinema; its second floor housed the editorial office of Film Mecmuası / Le Film from Year 2 onward.",
+        "review_status": "pending"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          28.9792,
+          41.035
+        ]
+      },
+      "properties": {
+        "venue_id": "IST-VEN-34",
+        "venue_name_canonical": "Melek Sineması",
+        "multilingual_variants": "Melek; Beyoğlu Melek Sineması; Emek (post-period)",
+        "district": "Beyoğlu",
+        "neighborhood_or_street": "Beyoğlu (Yeşilçam Sokağı / Pera)",
+        "venue_category": "dedicated_cinema",
+        "first_attested_year": 1924,
+        "last_attested_year": 1928,
+        "source_layers": "BCA (030.0.010, 85-567-1); Literature",
+        "coord_precision": "street_approx",
+        "epistemic_note": "Attested in 1926 BCA censorship dossier (030.0.010, 85-567-1, Yakub'un Kuyusu ban).",
+        "review_status": "pending"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          28.9582,
+          41.0139
+        ]
+      },
+      "properties": {
+        "venue_id": "IST-VEN-35",
+        "venue_name_canonical": "Ferah Tiyatrosu / Sineması",
+        "multilingual_variants": "Ferah; Ferah Tiyatrosu; Şehzadebaşı Ferah",
+        "district": "Fatih",
+        "neighborhood_or_street": "Şehzadebaşı / Direklerarası",
+        "venue_category": "mixed_venue_or_theater",
+        "first_attested_year": 1914,
+        "last_attested_year": 1928,
+        "source_layers": "Periodicals (Ferah F57); SR-1924; BOA/BCA",
+        "coord_precision": "street_approx",
+        "epistemic_note": "Publisher of Ferah / Spacious (1914-1915); hosted Darülbedayi in Sinema Rehberi April 1924.",
+        "review_status": "pending"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          28.9574,
+          41.0144
+        ]
+      },
+      "properties": {
+        "venue_id": "IST-VEN-36",
+        "venue_name_canonical": "Müdafaa-i Milliye Cemiyeti Sineması",
+        "multilingual_variants": "Müdafaa-i Milliye Sineması; Şehzadebaşı Müdafaa-i Milliye",
+        "district": "Fatih",
+        "neighborhood_or_street": "Şehzadebaşı",
+        "venue_category": "palace_or_institutional",
+        "first_attested_year": 1914,
+        "last_attested_year": 1918,
+        "source_layers": "Periodicals (Sinema 1974 SA 189); BOA",
+        "coord_precision": "district_centroid",
+        "epistemic_note": "Associated with Sinema periodical (1914-1915); documented in BOA Dahiliye/Harbiye files.",
+        "review_status": "pending"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          28.977,
+          41.0124
+        ]
+      },
+      "properties": {
+        "venue_id": "IST-VEN-37",
+        "venue_name_canonical": "Türk Sineması (Sirkeci, 1914)",
+        "multilingual_variants": "Türk Sineması (Alemdar Oteli bitişiği)",
+        "district": "Fatih",
+        "neighborhood_or_street": "Sirkeci, Tramvay Caddesi (adjacent to Alemdar Oteli)",
+        "venue_category": "dedicated_cinema",
+        "first_attested_year": 1914,
+        "last_attested_year": 1914,
+        "source_layers": "Periodicals (Türk Sineması 1914); Literature",
+        "coord_precision": "street_approx",
+        "epistemic_note": "Issuer of the earliest surviving Turkish cinema newspaper (7 May 1914); first proceeds donated to Donanma Cemiyeti.",
+        "review_status": "pending"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          29.029,
+          40.989
+        ]
+      },
+      "properties": {
+        "venue_id": "IST-VEN-38",
+        "venue_name_canonical": "Apollon Tiyatrosu / Sineması (Kadıköy)",
+        "multilingual_variants": "Apollon; Kadıköy Apollon; Rexx (post-period)",
+        "district": "Kadıköy",
+        "neighborhood_or_street": "Kadıköy (Bahariye)",
+        "venue_category": "mixed_venue_or_theater",
+        "first_attested_year": 1909,
+        "last_attested_year": 1928,
+        "source_layers": "BOA/BCA; Gallica",
+        "coord_precision": "street_approx",
+        "epistemic_note": "Key Kadıköy theater and cinema venue; keep distinct from Şişhane/Pera Apollon records in BOA.",
+        "review_status": "pending"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          28.874,
+          40.978
+        ]
+      },
+      "properties": {
+        "venue_id": "IST-VEN-39",
+        "venue_name_canonical": "Makriköy (Bakırköy) Belediye Bahçesi & Sinema TAŞ",
+        "multilingual_variants": "Makriköy Belediye Bahçesi; Makriköy Sinema Türk Anonim Şirketi",
+        "district": "Bakırköy",
+        "neighborhood_or_street": "Bakırköy (Makriköy)",
+        "venue_category": "open_air_or_garden",
+        "first_attested_year": 1915,
+        "last_attested_year": 1928,
+        "source_layers": "BOA/BCA",
+        "coord_precision": "district_centroid",
+        "epistemic_note": "Documented across BOA (municipal garden cinema) and BCA corporate/decree files (Makriköy Sinema TAŞ).",
+        "review_status": "pending"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          28.9781,
+          41.0337
+        ]
+      },
+      "properties": {
+        "venue_id": "IST-VEN-40",
+        "venue_name_canonical": "Halep Çarşısı Tiyatrosu / Sineması",
+        "multilingual_variants": "Halep Çarşısı; Passage d'Alep; Théâtre du Passage d'Alep",
+        "district": "Beyoğlu",
+        "neighborhood_or_street": "Grand-Rue de Péra (Halep Pasajı)",
+        "venue_category": "mixed_venue_or_theater",
+        "first_attested_year": 1909,
+        "last_attested_year": 1928,
+        "source_layers": "SR-1924; BOA/BCA; Gallica",
+        "coord_precision": "street_approx",
+        "epistemic_note": "Attested in BOA licensing/safety records and Sinema Rehberi 1924 (hosting Italian Opera / French Operetta).",
+        "review_status": "pending"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          28.9875,
+          41.0538
+        ]
+      },
+      "properties": {
+        "venue_id": "IST-VEN-41",
+        "venue_name_canonical": "Osmanbey Gazinosu ve Sineması",
+        "multilingual_variants": "Osmanbey Gazinosu; Osmanbey Sineması",
+        "district": "Şişli",
+        "neighborhood_or_street": "Osmanbey",
+        "venue_category": "mixed_venue_or_theater",
+        "first_attested_year": 1914,
+        "last_attested_year": 1928,
+        "source_layers": "BOA/BCA",
+        "coord_precision": "district_centroid",
+        "epistemic_note": "Attested in BOA/BCA licensing, tax, and public-order dossiers.",
+        "review_status": "pending"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          29.1285,
+          40.8715
+        ]
+      },
+      "properties": {
+        "venue_id": "IST-VEN-42",
+        "venue_name_canonical": "Büyükada Otel Dö Plaj / Prinkipo Sineması",
+        "multilingual_variants": "Otel Dö Plaj; Büyükada Sineması; Prinkipo",
+        "district": "Adalar",
+        "neighborhood_or_street": "Büyükada (Prinkipo)",
+        "venue_category": "open_air_or_garden",
+        "first_attested_year": 1912,
+        "last_attested_year": 1928,
+        "source_layers": "BOA/BCA; Gallica",
+        "coord_precision": "district_centroid",
+        "epistemic_note": "Princes' Islands seasonal cinema screenings attested in BOA/BCA dossiers.",
+        "review_status": "pending"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          28.9588,
+          41.0136
+        ]
+      },
+      "properties": {
+        "venue_id": "IST-VEN-43",
+        "venue_name_canonical": "Fevziye Kıraathanesi Bahçesi (Şehzadebaşı)",
+        "multilingual_variants": "Fevziye Kıraathanesi; Direklerarası Fevziye",
+        "district": "Fatih",
+        "neighborhood_or_street": "Şehzadebaşı / Direklerarası",
+        "venue_category": "open_air_or_garden",
+        "first_attested_year": 1897,
+        "last_attested_year": 1908,
+        "source_layers": "Literature (Sabah 9 Feb 1897); BOA",
+        "coord_precision": "street_approx",
+        "epistemic_note": "Earliest historic-peninsula Ramadan public 'canlı fotoğraf' venue moved from Sponeck (Sabah, 28 Kânûn-ı sânî 1312 / 9 Feb 1897).",
+        "review_status": "pending"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          28.9776,
+          41.0334
+        ]
+      },
+      "properties": {
+        "venue_id": "IST-VEN-44",
+        "venue_name_canonical": "Olympia / Olimpiya (Beyoğlu)",
+        "multilingual_variants": "Olympia; Olimpiya",
+        "district": "Beyoğlu",
+        "neighborhood_or_street": "Pera / Beyoğlu",
+        "venue_category": "mixed_venue_or_theater",
+        "first_attested_year": 1910,
+        "last_attested_year": 1926,
+        "source_layers": "BOA/BCA; Gallica",
+        "coord_precision": "district_centroid",
+        "epistemic_note": "Pera music-hall/cinema attested in BOA police/licensing files and Gallica Francophone press.",
+        "review_status": "pending"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          28.9742,
+          41.0092
+        ]
+      },
+      "properties": {
+        "venue_id": "IST-VEN-45",
+        "venue_name_canonical": "Türk Ocağı Sineması / Salonu",
+        "multilingual_variants": "Türk Ocağı; Dârülfünun / Türk Ocağı gösterimleri",
+        "district": "Fatih",
+        "neighborhood_or_street": "Divanyolu / Cağaloğlu",
+        "venue_category": "palace_or_institutional",
+        "first_attested_year": 1914,
+        "last_attested_year": 1928,
+        "source_layers": "BOA/BCA; Literature",
+        "coord_precision": "district_centroid",
+        "epistemic_note": "Institutional venue hosting educational, nationalist, and women-only screenings attested in BOA/BCA.",
+        "review_status": "pending"
+      }
+    }
+  ]
+}
